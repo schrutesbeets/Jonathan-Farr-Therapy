@@ -201,10 +201,116 @@
   flex-wrap: wrap;
 }
 
-.ds-variant-pill {
+.ds-variant-switcher {
+  width: 100%;
+}
+
+.ds-variant-select {
+  inline-size: 100%;
+  padding: 0.4rem 0.6rem;
+  font-family: var(--ds-ui-mono);
+  font-size: 0.75rem;
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
+  color: var(--ds-ui-ink);
+  background-color: var(--ds-ui-bg);
+  border: 1px solid var(--ds-ui-border);
+  border-radius: 0;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.ds-variant-select:hover {
+  border-color: var(--ds-ui-border-strong);
+  background-color: var(--ds-ui-surface-hover);
+}
+
+.ds-variant-select:focus-visible {
+  outline: 2px solid var(--ds-ui-ink);
+  outline-offset: 2px;
+}
+
+@supports (appearance: base-select) {
+  .ds-variant-select,
+  .ds-variant-select::picker(select) {
+    appearance: base-select;
+  }
+
+  .ds-variant-select {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 0.5rem;
+  }
+
+  .ds-variant-select::picker-icon {
+    color: var(--ds-ui-muted);
+    margin-inline-start: auto;
+    font-size: 0.75rem;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .ds-variant-select::picker-icon {
+      transition: rotate 0.15s ease;
+    }
+  }
+
+  .ds-variant-select:open::picker-icon {
+    rotate: 180deg;
+  }
+
+  .ds-variant-select::picker(select) {
+    margin-block-start: 0.25rem;
+    padding: 0.25rem;
+    min-inline-size: anchor-size(width);
+    background-color: var(--ds-ui-bg, #ffffff);
+    color: var(--ds-ui-ink, #111111);
+    border: 1px solid var(--ds-ui-border-strong, #111111);
+    border-radius: 0;
+    box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.22);
+  }
+
+  .ds-variant-select option {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.45rem 0.6rem;
+    font-family: var(--ds-ui-mono, ui-monospace, monospace);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+    color: var(--ds-ui-ink, #111111);
+    background-color: var(--ds-ui-bg, #ffffff);
+    cursor: pointer;
+  }
+
+  .ds-variant-select option:hover,
+  .ds-variant-select option:focus-visible {
+    background-color: var(--ds-ui-surface-hover, #eaeaea);
+  }
+
+  .ds-variant-select option:checked {
+    background-color: var(--ds-ui-surface, #f5f5f5);
+    font-weight: 600;
+  }
+
+  .ds-variant-select option::checkmark {
+    color: var(--ds-ui-ink, #111111);
+    font-size: 0.75rem;
+  }
+
+  .ds-variant-select option[value="main-menu"] {
+    margin-block-start: 0.25rem;
+    padding-block-start: 0.5rem;
+    border-top: 1px solid var(--ds-ui-border, #d4d4d4);
+  }
+}
+
+.ds-status-pill {
   display: inline-flex;
   align-items: center;
-  gap: 0.4rem;
   font-family: var(--ds-ui-mono);
   font-size: 0.6875rem;
   text-transform: uppercase;
@@ -212,7 +318,13 @@
   padding: 0.2rem 0.5rem;
   background-color: var(--ds-ui-bg);
   border: 1px solid var(--ds-ui-border);
-  color: var(--ds-ui-ink);
+  color: var(--ds-ui-muted);
+}
+
+.ds-status-pill.is-edited {
+  background-color: var(--ds-ui-ink);
+  border-color: var(--ds-ui-ink);
+  color: var(--ds-ui-bg);
 }
 
 .ds-toolbar-actions {

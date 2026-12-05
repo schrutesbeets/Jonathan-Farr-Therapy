@@ -7,7 +7,7 @@ import {
   useState,
   type ChangeEvent,
 } from 'react';
-import { Link } from 'react-router-dom';
+import { useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
   Check,
@@ -100,6 +100,59 @@ function supportsTopLayerExit(): boolean {
     Boolean(window.CSS?.supports?.('overlay', 'auto')) &&
     canTransitionDisplay()
   );
+}
+
+const VARIANT_OPTIONS: readonly { id: VariantId; label: string }[] = [
+  { id: 'v1', label: 'V1 · Minimal Grid' },
+  { id: 'v2', label: 'V2 · Meriden Bold' },
+  { id: 'v3', label: 'V3 · Fletcher Editorial' },
+];
+
+const V1_SUPPORTED_SUBPATHS = new Set([
+  '',
+  '/about',
+  '/services',
+  '/aviation-professionals',
+]);
+
+const V2_V3_SUPPORTED_SUBPATHS = new Set([
+  '',
+  '/about',
+  '/services',
+  '/aviation-professionals',
+  '/blog',
+  '/contact',
+]);
+
+function resolveVariantPath(
+  currentPathname: string,
+  targetVariant: VariantId,
+): string {
+  const withoutVariant = currentPathname.replace(/^\/v[123](?=\/|$)/, '');
+  const normalized =
+    withoutVariant === '/'
+      ? ''
+      : withoutVariant.replace(/\/+$/, '');
+
+  if (targetVariant === 'v1') {
+    return V1_SUPPORTED_SUBPATHS.has(normalized)
+      ? `/v1${normalized}`
+      : '/v1';
+  }
+
+  const isSupported =
+    V2_V3_SUPPORTED_SUBPATHS.has(normalized) ||
+    normalized.startsWith('/blog/');
+  return isSupported ? `/${targetVariant}${normalized}` : `/${targetVariant}`;
+}
+
+function hasOpenSelect(container: HTMLElement | null): boolean {
+  if (!container) return false;
+  try {
+    return Boolean(container.querySelector('select:open'));
+  } catch {
+    return false;
+  }
 }
 
 interface DesignSystemPanelProps {
@@ -239,10 +292,14 @@ export function DesignSystemPanel({
   const drawerId = useId();
   const titleId = useId();
   const fileInputId = useId();
+  const variantSelectId = useId();
   const dialogRef = useRef<HTMLDivElement>(null);
   const fabRef = useRef<HTMLButtonElement>(null);
   const closeBtnRef = useRef<HTMLButtonElement>(null);
+  const variantSelectRef = useRef<HTMLSelectElement>(null);
   const fileInputRef = useRef<HTMLInputElement>(null);
+  const location = useLocation();
+  const navigate = useNavigate();
 
   const [isOpen, setIsOpen] = useState(false);
   const [copiedRecently, setCopiedRecently] = useState(false);
@@ -268,7 +325,7 @@ export function DesignSystemPanel({
     [openSections],
   );
 
-  const openDrawer = useCallback(async () => {
+  const openDrawer = useCallback(async (focusTarget?: HTMLElement | null) => {
     const dialog = dialogRef.current as
       | (HTMLDivElement & { showPopover?: () => void })
       | null;
@@ -286,7 +343,7 @@ export function DesignSystemPanel({
     }
     setIsOpen(true);
     requestAnimationFrame(() => {
-      closeBtnRef.current?.focus({ preventScroll: true });
+      (focusTarget ?? closeBtnRef.current)?.focus({ preventScroll: true });
     });
   }, []);
 
@@ -326,11 +383,33 @@ export function DesignSystemPanel({
     }
   }, [isOpen, openDrawer, closeDrawer]);
 
+  // Reopen drawer and restore focus to the variant select after switching variants
+  const shouldReopen = Boolean(
+    (location.state as { keepDsDrawerOpen?: boolean } | null)?.keepDsDrawerOpen,
+  );
+
+  useEffect(() => {
+    if (!shouldReopen) return;
+    void openDrawer(variantSelectRef.current);
+    navigate(`${location.pathname}${location.search}${location.hash}`, {
+      replace: true,
+      state: null,
+    });
+  }, [
+    shouldReopen,
+    openDrawer,
+    navigate,
+    location.pathname,
+    location.search,
+    location.hash,
+  ]);
+
   // Escape closes non-modal drawer and restores focus to FAB
   useEffect(() => {
     if (!isOpen) return;
     const onKeyDown = (event: KeyboardEvent) => {
       if (event.key === 'Escape') {
+        if (event.defaultPrevented || hasOpenSelect(dialogRef.current)) return;
         event.preventDefault();
         void closeDrawer();
       }
@@ -338,6 +417,19 @@ export function DesignSystemPanel({
     document.addEventListener('keydown', onKeyDown);
     return () => document.removeEventListener('keydown', onKeyDown);
   }, [isOpen, closeDrawer]);
+
+  const handleVariantChange = (event: ChangeEvent<HTMLSelectElement>) => {
+    const value = event.target.value;
+    if (value === 'main-menu') {
+      navigate('/');
+      return;
+    }
+    const nextVariant = value as VariantId;
+    if (nextVariant === variantId) return;
+    navigate(resolveVariantPath(location.pathname, nextVariant), {
+      state: { keepDsDrawerOpen: true },
+    });
+  };
 
   const handleToggleAll = () => {
     const next = !allExpanded;
@@ -421,16 +513,30 @@ export function DesignSystemPanel({
             </button>
           </div>
 
+          <div className="ds-variant-switcher">
+            <label htmlFor={variantSelectId} className="ds-sr-only">
+              Design Variant
+            </label>
+            <select
+              ref={variantSelectRef}
+              id={variantSelectId}
+              name="design-variant"
+              className="ds-variant-select"
+              value={variantId}
+              onChange={handleVariantChange}
+            >
+              {VARIANT_OPTIONS.map((opt) => (
+                <option key={opt.id} value={opt.id}>
+                  {opt.label}
+                </option>
+              ))}
+              <option value="main-menu">Main Menu</option>
+            </select>
+          </div>
+
           <div className="ds-drawer-toolbar">
-            <span className="ds-variant-pill">
-              <span>
-                {variantId === 'v1'
-                  ? 'V1 · Minimal Grid'
-                  : variantId === 'v2'
-                    ? 'V2 · Meriden Bold'
-                    : 'V3 · Fletcher Editorial'}
-              </span>
-              {isCustomized ? '· Edited' : '· Default'}
+            <span className={`ds-status-pill ${isCustomized ? 'is-edited' : ''}`}>
+              {isCustomized ? 'Edited' : 'Default'}
             </span>
 
             <div className="ds-toolbar-actions">
@@ -442,9 +548,6 @@ export function DesignSystemPanel({
               >
                 {allExpanded ? 'Collapse all' : 'Expand all'}
               </button>
-              <Link to="/" className="ds-text-btn">
-                Switch Variant
-              </Link>
             </div>
           </div>
         </header>
