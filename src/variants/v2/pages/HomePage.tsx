@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useEffect, useRef, useState, type CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import {
   ArrowLeft,
@@ -27,8 +27,26 @@ import { assetUrl } from '../../../lib/assetUrl';
 export function HomePage() {
   const [autocrossView, setAutocrossView] = useState<'car' | 'track'>('car');
   const [activeTippingIdx, setActiveTippingIdx] = useState(0);
+  const [tippingDir, setTippingDir] = useState<'next' | 'prev'>('next');
   const [vinylPaused, setVinylPaused] = useState(false);
   const videoRef = useRef<HTMLVideoElement>(null);
+
+  const selectTippingIdx = (idx: number) => {
+    setTippingDir(idx >= activeTippingIdx ? 'next' : 'prev');
+    setActiveTippingIdx(idx);
+  };
+
+  const prevTipping = () => {
+    setTippingDir('prev');
+    setActiveTippingIdx(
+      (prev) => (prev - 1 + TIPPING_POINTS.length) % TIPPING_POINTS.length,
+    );
+  };
+
+  const nextTipping = () => {
+    setTippingDir('next');
+    setActiveTippingIdx((prev) => (prev + 1) % TIPPING_POINTS.length);
+  };
 
   useEffect(() => {
     const video = videoRef.current;
@@ -72,15 +90,19 @@ export function HomePage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           {/* Asymmetric Editorial Portrait Frame */}
-          <div className="lg:col-span-5 relative">
-            <div className="relative overflow-hidden ds-media-frame bg-[var(--meriden-terracotta)]/20">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5 relative"
+          >
+            <div className="v2-media-frame-zoom relative overflow-hidden ds-media-frame bg-[var(--meriden-terracotta)]/20">
               <img
                 src={assetUrl('media/jonathan-hero.jpg')}
                 alt="Jonathan Farr, LMHC, smiling in a blue sweater and striped tie"
                 width={1066}
                 height={1600}
                 {...({ fetchpriority: 'high' } as Record<string, string>)}
-                className="w-full h-auto object-cover aspect-[4/5]"
+                className="w-full h-auto object-cover aspect-[4/5] v2-media-zoom"
               />
             </div>
             <div
@@ -98,11 +120,19 @@ export function HomePage() {
 
           {/* Massive Editorial Headline + Condensed Keywords + Outline Pill CTA */}
           <div className="lg:col-span-7 space-y-6 lg:pl-4">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               MASSACHUSETTS ONLINE TELEHEALTH · LMHC #{PRACTICE_CONFIG.licenseNumber}
             </p>
 
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               Jonathan
               <br />
               Farr
@@ -111,6 +141,8 @@ export function HomePage() {
             </h1>
 
             <ul
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
               aria-label="Core Specialties"
               className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-condensed text-lg sm:text-xl tracking-[0.18em] uppercase text-[var(--meriden-cream)] list-none p-0 m-0"
             >
@@ -119,12 +151,20 @@ export function HomePage() {
               ))}
             </ul>
 
-            <p className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
+            >
               Online therapy in Massachusetts for high-achievers spinning on the
               broken record of imposter syndrome.
             </p>
 
-            <div className="pt-3 flex flex-wrap items-center gap-4">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 4 } as CSSProperties}
+              className="pt-3 flex flex-wrap items-center gap-4"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -132,11 +172,11 @@ export function HomePage() {
                 className="btn-pill-light"
               >
                 <span>Schedule Free 15-Min Consult</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <Link
                 to="/v2/about"
-                className="font-condensed uppercase tracking-widest text-sm text-[var(--meriden-cream)] underline underline-offset-8 hover:text-white transition-colors px-2 py-2"
+                className="v2-link-interactive font-condensed uppercase tracking-widest text-sm text-[var(--meriden-cream)] underline underline-offset-8 hover:text-white transition-colors px-2 py-2"
               >
                 Why “I Was an Imposter, Too” →
               </Link>
@@ -147,12 +187,12 @@ export function HomePage() {
 
       {/* SECTION 2 — Warm Cream Floating-Scallop Manifesto + Vinyl Loop */}
       <section className="bg-[var(--meriden-cream)] ds-section">
-        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto relative flex flex-col items-center text-center reveal-on-scroll">
+        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto relative flex flex-col items-center text-center">
           <div
             className="relative w-full py-10 sm:py-16 flex items-center justify-center"
           >
             <div
-              className="absolute inset-0 flex items-center justify-center pointer-events-none"
+              className="v2-scroll-float absolute inset-0 flex items-center justify-center pointer-events-none"
               aria-hidden="true"
             >
               <ScallopBadgeShape
@@ -163,7 +203,7 @@ export function HomePage() {
               />
             </div>
 
-            <div className="relative z-10 max-w-3xl space-y-5">
+            <div className="relative z-10 max-w-3xl space-y-5 reveal-on-scroll">
               <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-terracotta)]">
                 THIS GUY’S DIFFERENT
               </p>
@@ -180,7 +220,10 @@ export function HomePage() {
           </div>
 
           {/* "Broken Record" Vinyl Loop Card with Accessible Pause/Play Toggle */}
-          <div className="mt-10 w-full max-w-4xl ds-card bg-[var(--meriden-cream-tint)] border-[var(--meriden-vermilion)]/20 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 ds-grid-gap items-center text-left">
+          <div
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="v2-card-lift mt-10 w-full max-w-4xl ds-card bg-[var(--meriden-cream-tint)] border-[var(--meriden-vermilion)]/20 p-6 sm:p-8 grid grid-cols-1 md:grid-cols-12 ds-grid-gap items-center text-left reveal-on-scroll"
+          >
             <div className="md:col-span-5 relative overflow-hidden rounded-xl bg-[var(--meriden-espresso)] aspect-[4/3]">
               <video
                 ref={videoRef}
@@ -250,12 +293,19 @@ export function HomePage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap">
-            {METHOD_PILLARS.map((pillar) => (
+            {METHOD_PILLARS.map((pillar, idx) => (
               <article
                 key={pillar.id}
-                className="flex flex-col items-center text-center space-y-5 reveal-on-scroll"
+                style={{ '--scroll-stagger': idx } as CSSProperties}
+                className="v2-pillar-card flex flex-col items-center text-center space-y-5 reveal-on-scroll"
               >
-                <div className="w-28 h-28 flex items-center justify-center">
+                <div
+                  className={`w-28 h-28 flex items-center justify-center ${
+                    pillar.shape === 'scallop'
+                      ? 'v2-pillar-emblem-alt'
+                      : 'v2-pillar-emblem'
+                  }`}
+                >
                   {pillar.shape === 'starburst' && (
                     <StarburstShape className="w-24 h-24" />
                   )}
@@ -303,7 +353,7 @@ export function HomePage() {
                 </div>
                 <Link
                   to="/v2/services"
-                  className="font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4"
+                  className="v2-link-interactive font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4 transition-colors"
                 >
                   Explore Services &amp; Out-of-Network Checker →
                 </Link>
@@ -311,7 +361,7 @@ export function HomePage() {
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {CLIENT_ARCHETYPES.map((item) => (
-                  <div key={item.id} className="space-y-1">
+                  <div key={item.id} className="v2-archetype-item space-y-1">
                     <p className="font-condensed uppercase tracking-wider text-base text-[var(--meriden-vermilion)] font-medium">
                       {item.label}
                     </p>
@@ -373,42 +423,53 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="lg:col-span-7 reveal-on-scroll">
+          <div
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="lg:col-span-7 reveal-on-scroll v2-scroll-media"
+          >
             <figure className="relative overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
-              {autocrossView === 'car' ? (
+              <div className="relative aspect-[4/3] overflow-hidden">
                 <img
                   src={assetUrl('media/autocross-car.jpg')}
                   alt="Silver convertible #99 driven by Jonathan Farr hard around autocross cones"
                   width={1600}
                   height={1067}
                   loading="lazy"
-                  className="w-full h-auto aspect-[4/3] object-cover"
+                  aria-hidden={autocrossView !== 'car'}
+                  className={`v2-autocross-layer ${
+                    autocrossView === 'car' ? 'is-active' : ''
+                  }`}
                 />
-              ) : (
                 <img
                   src={assetUrl('media/autocross-track.jpg')}
                   alt="Aerial view of Moore Army Air Field in Ayer, Mass. with green autocross driving line around orange cones"
                   width={1600}
                   height={1297}
                   loading="lazy"
-                  className="w-full h-auto aspect-[4/3] object-cover"
+                  aria-hidden={autocrossView !== 'track'}
+                  className={`v2-autocross-layer ${
+                    autocrossView === 'track' ? 'is-active' : ''
+                  }`}
                 />
-              )}
 
-              {/* Asymmetric Overlaid White Poster Type (Meriden "self / love" visual signature) */}
-              <div
-                className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/35 pointer-events-none flex flex-col justify-between p-6 sm:p-10"
-                aria-hidden="true"
-              >
-                <span className="font-display text-4xl sm:text-6xl text-white tracking-tight">
-                  AT THE
-                </span>
-                <span className="font-display text-5xl sm:text-7xl text-white text-right tracking-tight">
-                  LIMIT
-                </span>
+                {/* Asymmetric Overlaid White Poster Type (Meriden "self / love" visual signature) */}
+                <div
+                  className="absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/35 pointer-events-none flex flex-col justify-between p-6 sm:p-10 z-10"
+                  aria-hidden="true"
+                >
+                  <span className="v2-poster-top font-display text-4xl sm:text-6xl text-white tracking-tight">
+                    AT THE
+                  </span>
+                  <span className="v2-poster-bottom font-display text-5xl sm:text-7xl text-white text-right tracking-tight">
+                    LIMIT
+                  </span>
+                </div>
               </div>
 
-              <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-5 py-3 font-condensed text-xs uppercase tracking-widest">
+              <figcaption
+                key={autocrossView}
+                className="v2-swap-in bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-5 py-3 font-condensed text-xs uppercase tracking-widest"
+              >
                 {autocrossView === 'car'
                   ? 'Me, finding the limit · Photo: Paul Buckley, IG @thepaulbuckley'
                   : 'Moore Army Air Field, Ayer, Mass. · Green line marks the autocross course'}
@@ -423,7 +484,7 @@ export function HomePage() {
         aria-label="Client Tipping Points"
         className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section"
       >
-        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-8">
+        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-8 reveal-on-scroll">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/25 pb-4">
             <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
               THE TIPPING POINT // WHY PEOPLE FINALLY REACH OUT
@@ -433,11 +494,12 @@ export function HomePage() {
                 <button
                   key={tp.id}
                   type="button"
-                  onClick={() => setActiveTippingIdx(idx)}
-                  className={`font-condensed text-xs uppercase tracking-wider px-3 py-1 rounded-full border transition-colors cursor-pointer ${
+                  aria-pressed={idx === activeTippingIdx}
+                  onClick={() => selectTippingIdx(idx)}
+                  className={`font-condensed text-xs uppercase tracking-wider px-3 py-1 rounded-full border transition-all duration-200 cursor-pointer ${
                     idx === activeTippingIdx
                       ? 'bg-white text-[var(--meriden-vermilion)] border-white'
-                      : 'border-white/50 text-[var(--ds-on-accent)] hover:border-white'
+                      : 'border-white/50 text-[var(--ds-on-accent)] hover:border-white hover:bg-white/10'
                   }`}
                 >
                   {tp.tag}
@@ -446,48 +508,56 @@ export function HomePage() {
             </div>
           </div>
 
-          <div className="min-h-[14rem] flex flex-col justify-center space-y-5">
-            <blockquote className="font-display-quote text-2xl sm:text-4xl lg:text-5xl text-[var(--ds-on-accent)] leading-tight">
-              {currentTipping.quote}
-            </blockquote>
-            <p className="font-prose text-base sm:text-lg text-[var(--meriden-cream)] max-w-2xl">
-              {currentTipping.subline}
-            </p>
+          <div className="min-h-[14rem] flex flex-col justify-center overflow-hidden">
+            <div
+              key={currentTipping.id}
+              className={`space-y-5 ${
+                tippingDir === 'next' ? 'v2-quote-in-next' : 'v2-quote-in-prev'
+              }`}
+            >
+              <blockquote className="font-display-quote text-2xl sm:text-4xl lg:text-5xl text-[var(--ds-on-accent)] leading-tight">
+                {currentTipping.quote}
+              </blockquote>
+              <p className="font-prose text-base sm:text-lg text-[var(--meriden-cream)] max-w-2xl">
+                {currentTipping.subline}
+              </p>
+            </div>
           </div>
 
-          <div className="flex items-center justify-between pt-2">
-            <div className="flex items-center gap-3">
-              <button
-                type="button"
-                aria-label="Previous tipping point"
-                onClick={() =>
-                  setActiveTippingIdx(
-                    (prev) =>
-                      (prev - 1 + TIPPING_POINTS.length) %
-                      TIPPING_POINTS.length,
-                  )
-                }
-                className="w-11 h-11 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[var(--meriden-vermilion)] transition-colors cursor-pointer"
-              >
-                <ArrowLeft className="w-5 h-5" aria-hidden="true" />
-              </button>
-              <button
-                type="button"
-                aria-label="Next tipping point"
-                onClick={() =>
-                  setActiveTippingIdx(
-                    (prev) => (prev + 1) % TIPPING_POINTS.length,
-                  )
-                }
-                className="w-11 h-11 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[var(--meriden-vermilion)] transition-colors cursor-pointer"
-              >
-                <ArrowRight className="w-5 h-5" aria-hidden="true" />
-              </button>
+          <div className="space-y-4 pt-2">
+            <div className="v2-quote-progress-track" aria-hidden="true">
+              <div
+                className="v2-quote-progress-fill"
+                style={{
+                  transform: `scaleX(${(activeTippingIdx + 1) / TIPPING_POINTS.length})`,
+                }}
+              />
             </div>
 
-            <span className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-cream)]">
-              0{activeTippingIdx + 1} / 0{TIPPING_POINTS.length}
-            </span>
+            <div className="flex items-center justify-between">
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  aria-label="Previous tipping point"
+                  onClick={prevTipping}
+                  className="v2-carousel-btn w-11 h-11 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[var(--meriden-vermilion)] transition-colors cursor-pointer"
+                >
+                  <ArrowLeft className="w-5 h-5 v2-icon-l" aria-hidden="true" />
+                </button>
+                <button
+                  type="button"
+                  aria-label="Next tipping point"
+                  onClick={nextTipping}
+                  className="v2-carousel-btn w-11 h-11 rounded-full border-2 border-white flex items-center justify-center hover:bg-white hover:text-[var(--meriden-vermilion)] transition-colors cursor-pointer"
+                >
+                  <ArrowRight className="w-5 h-5 v2-icon-r" aria-hidden="true" />
+                </button>
+              </div>
+
+              <span className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-cream)] tabular-nums">
+                0{activeTippingIdx + 1} / 0{TIPPING_POINTS.length}
+              </span>
+            </div>
           </div>
         </div>
       </section>
@@ -531,7 +601,7 @@ export function HomePage() {
               className="btn-pill-light"
             >
               <span>Schedule a Free 15-Minute Consultation</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
             </a>
           </div>
         </div>

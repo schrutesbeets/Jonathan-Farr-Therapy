@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
@@ -87,17 +87,24 @@ export function BlogPostPage() {
 
   return (
     <article className="overflow-x-clip">
+      <div className="v3-read-progress" aria-hidden="true" />
       <header className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-6">
           <Link
             to="/v3/blog"
-            className="inline-flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4"
+            data-hero-enter=""
+            style={{ '--stagger': 0 } as CSSProperties}
+            className="v3-link-interactive inline-flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 v3-icon-l" aria-hidden="true" />
             <span>Back to All Writing</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3 fletcher-meta text-xs sm:text-sm uppercase text-[var(--fletcher-on-pine-muted)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 1 } as CSSProperties}
+            className="flex flex-wrap items-center gap-3 fletcher-meta text-xs sm:text-sm uppercase text-[var(--fletcher-on-pine-muted)]"
+          >
             <span>{post.category}</span>
             <span aria-hidden="true">·</span>
             <span>{post.dateLabel}</span>
@@ -105,11 +112,19 @@ export function BlogPostPage() {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="fletcher-h2 text-[var(--fletcher-on-pine)]">
+          <h1
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="fletcher-h2 text-[var(--fletcher-on-pine)]"
+          >
             {post.title}
           </h1>
 
-          <p className="fletcher-meta text-xs uppercase tracking-widest text-[var(--fletcher-on-pine-muted)]">
+          <p
+            data-hero-enter=""
+            style={{ '--stagger': 3 } as CSSProperties}
+            className="fletcher-meta text-xs uppercase tracking-widest text-[var(--fletcher-on-pine-muted)]"
+          >
             Written by Jonathan Farr, LMHC
           </p>
         </div>
@@ -117,7 +132,7 @@ export function BlogPostPage() {
 
       <div className="fletcher-band-white ds-section">
         <div className="max-w-3xl mx-auto space-y-10">
-          <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border)] bg-[var(--fletcher-pine)]">
+          <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border)] bg-[var(--fletcher-pine)] reveal-on-scroll">
             {post.coverVideo ? (
               <AmbientLoopVideo
                 src={post.coverVideo}
@@ -183,7 +198,7 @@ export function BlogPostPage() {
 
       {/* Closing Slate Cypress Consultation Invitation */}
       <aside className="fletcher-band-dark ds-section">
-        <div className="max-w-3xl mx-auto space-y-4">
+        <div className="max-w-3xl mx-auto space-y-4 reveal-on-scroll">
           <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
             Work With Jonathan
           </p>
@@ -201,7 +216,7 @@ export function BlogPostPage() {
               className="fletcher-btn-primary"
             >
               <span>Schedule Free 15-Minute Consultation</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
             </a>
           </div>
         </div>

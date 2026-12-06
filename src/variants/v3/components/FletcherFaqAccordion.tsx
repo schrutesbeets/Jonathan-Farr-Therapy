@@ -87,14 +87,14 @@ export function FletcherFaqAccordion({
       className={`fletcher-accordion divide-y border-t border-b ${borderClass}`}
     >
       {items.map((item) => (
-        <details key={item.question} className="group py-5 sm:py-6">
+        <details key={item.question} className="group py-5 sm:py-6 reveal-on-scroll">
           <summary>
             <Plus
               className={`fletcher-acc-icon w-5 h-5 ${iconClass}`}
               aria-hidden="true"
             />
             <span
-              className={`fletcher-display text-xl sm:text-2xl transition-colors ${questionClass}`}
+              className={`fletcher-acc-question fletcher-display text-xl sm:text-2xl ${questionClass}`}
             >
               {item.question}
             </span>

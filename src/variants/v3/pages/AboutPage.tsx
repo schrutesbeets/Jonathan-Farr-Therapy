@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, Check, Minus, ShieldCheck } from 'lucide-react';
 import {
   EDUCATION_CREDENTIALS,
@@ -13,16 +14,28 @@ export function AboutPage() {
       <section className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
           <div className="lg:col-span-7 space-y-6">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+            >
               About Jonathan Farr, LMHC · Signal Over Noise
             </p>
-            <h1 className="fletcher-h1 text-[var(--fletcher-on-pine)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="fletcher-h1 text-[var(--fletcher-on-pine)]"
+            >
               I was an
               <br />
               imposter, too.
             </h1>
 
-            <div className="space-y-4 text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] leading-relaxed max-w-2xl">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="space-y-4 text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] leading-relaxed max-w-2xl"
+            >
               <p>
                 I have a bachelor’s degree in film production, but that was the
                 beginning of my own imposter syndrome. Directors had “vision,” I
@@ -59,8 +72,12 @@ export function AboutPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5 space-y-6">
-            <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5 space-y-6"
+          >
+            <figure className="v3-media-frame-zoom overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
               <img
                 src={assetUrl('media/jonathan-glasses.jpg')}
                 alt="Jonathan Farr portrait in April 2026 wearing clear-frame glasses and patterned shirt"
@@ -73,7 +90,7 @@ export function AboutPage() {
               </figcaption>
             </figure>
 
-            <figure className="sm:w-3/4 sm:ml-auto overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
+            <figure className="v3-media-frame-zoom sm:w-3/4 sm:ml-auto overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
               <img
                 src={assetUrl('media/jonathan-1997.jpg')}
                 alt="Jonathan Farr in 1997 filming with a camera in a college dorm room"
@@ -92,7 +109,7 @@ export function AboutPage() {
 
       {/* BAND 2 — Full-Bleed 50/50 Celadon Mist Clinical Philosophy */}
       <section className="fletcher-band-white fletcher-split-50">
-        <div className="relative overflow-hidden bg-[var(--fletcher-mist-alt)] min-h-[24rem] lg:min-h-full">
+        <div className="v3-split-media relative overflow-clip bg-[var(--fletcher-mist-alt)] min-h-[24rem] lg:min-h-full">
           <img
             src={assetUrl('media/jonathan-seated.jpg')}
             alt="Jonathan Farr seated casually on a chair with boots and plaid shirt"
@@ -104,7 +121,7 @@ export function AboutPage() {
         </div>
 
         <div className="flex items-center justify-center px-6 py-16 sm:px-12 lg:px-20 lg:py-24">
-          <div className="max-w-lg space-y-6 reveal-on-scroll">
+          <div className="max-w-lg space-y-6 reveal-on-scroll v3-reveal-from-right">
             <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
               Clinical Voice &amp; Integrative Approach
             </p>
@@ -131,7 +148,7 @@ export function AboutPage() {
                 className="fletcher-btn-primary"
               >
                 <span>Schedule Free 15-Minute Consultation</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -151,7 +168,10 @@ export function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-            <article className="ds-card border-[var(--fletcher-border-dark)] p-7 sm:p-10 space-y-5 reveal-on-scroll">
+            <article
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v3-card-interactive ds-card border-[var(--fletcher-border-dark)] p-7 sm:p-10 space-y-5 reveal-on-scroll"
+            >
               <h3 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
                 I work best with clients who…
               </h3>
@@ -168,7 +188,10 @@ export function AboutPage() {
               </ul>
             </article>
 
-            <article className="ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/45 p-7 sm:p-10 space-y-5 reveal-on-scroll">
+            <article
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="v3-card-interactive ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/45 p-7 sm:p-10 space-y-5 reveal-on-scroll"
+            >
               <h3 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
                 I’m probably not the therapist for you if…
               </h3>
@@ -190,8 +213,8 @@ export function AboutPage() {
 
       {/* BAND 4 — Celadon Mist Education & Licensure Ledger */}
       <section className="fletcher-band-white ds-section">
-        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-10 reveal-on-scroll">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--fletcher-border)] pb-5">
+        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--fletcher-border)] pb-5 reveal-on-scroll">
             <div className="space-y-1">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                 Credentials &amp; Licensure
@@ -213,10 +236,11 @@ export function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 ds-grid-gap">
-            {EDUCATION_CREDENTIALS.map((edu) => (
+            {EDUCATION_CREDENTIALS.map((edu, idx) => (
               <div
                 key={edu.year}
-                className="ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-6 space-y-1.5"
+                style={{ '--scroll-stagger': idx % 2 } as CSSProperties}
+                className="v3-card-interactive ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-6 space-y-1.5 reveal-on-scroll"
               >
                 <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-rust)]">
                   {edu.year}

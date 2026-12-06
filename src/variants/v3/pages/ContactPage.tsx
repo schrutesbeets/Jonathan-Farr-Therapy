@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type FormEvent } from 'react';
+import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 'react';
 import { ArrowUpRight, Calendar, CheckCircle2, Copy, Lock, Mail, Phone } from 'lucide-react';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { assetUrl } from '../../../lib/assetUrl';
@@ -261,19 +261,35 @@ export function ContactPage() {
       <section className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+            >
               Accepting New Clients · {PRACTICE_CONFIG.availability}
             </p>
-            <h1 className="fletcher-h1 text-[var(--fletcher-on-pine)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="fletcher-h1 text-[var(--fletcher-on-pine)]"
+            >
               Make an
               <br />
               Appointment
             </h1>
-            <p className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-xl leading-relaxed"
+            >
               Schedule a free, 15-minute consultation to talk through what
               brought you here and make sure we’re the right fit.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="pt-2 flex flex-wrap gap-4"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -281,7 +297,7 @@ export function ContactPage() {
                 className="fletcher-btn-primary"
               >
                 <span>Request Intro Call</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
               <a
                 href={PRACTICE_CONFIG.contactWidgetUrl}
@@ -294,8 +310,12 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-6"
+          >
+            <figure className="v3-media-frame-zoom overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
               <img
                 src={assetUrl('media/runway-28.jpg')}
                 alt="Runway 28 stretching toward the horizon at twilight"
@@ -337,7 +357,7 @@ export function ContactPage() {
                   className="fletcher-btn-primary"
                 >
                   <span>TherapyFinder Calendar</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
                 </a>
                 <a
                   href={PRACTICE_CONFIG.bookingUrl}
@@ -385,7 +405,10 @@ export function ContactPage() {
           </div>
 
           {/* Right Column: Accessible .ds-form Non-Clinical Inquiry Builder */}
-          <div className="lg:col-span-7 ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/35 p-6 sm:p-10 space-y-6 reveal-on-scroll">
+          <div
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="lg:col-span-7 ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/35 p-6 sm:p-10 space-y-6 reveal-on-scroll"
+          >
             <div className="space-y-2">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
                 Non-Clinical Consultation Draft
@@ -597,7 +620,7 @@ export function ContactPage() {
             {draft && (
               <div
                 role="status"
-                className="ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)] p-5 space-y-4 text-[var(--fletcher-on-pine)]"
+                className="v3-panel-enter ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)] p-5 space-y-4 text-[var(--fletcher-on-pine)]"
               >
                 <div className="flex items-center gap-2 font-medium text-sm">
                   <CheckCircle2 className="w-4 h-4 text-[var(--fletcher-on-pine)]" aria-hidden="true" />

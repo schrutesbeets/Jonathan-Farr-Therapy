@@ -3,7 +3,7 @@ import { Link, NavLink, Outlet, useLocation } from 'react-router-dom';
 import { Menu, ShieldCheck, ArrowUpRight } from 'lucide-react';
 import { PRACTICE_CONFIG } from './data/siteContent';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
-import { assetUrl } from '../../lib/assetUrl';
+import { BrandLogoMark } from '../../components/BrandLogoMark';
 import { useDesignSystem } from '../../design-system/useDesignSystem';
 import { DesignSystemPanel } from '../../design-system/DesignSystemPanel';
 
@@ -46,6 +46,15 @@ export function V2Layout() {
       }
     }
   }, [location.pathname]);
+
+  // Ensure anchor jumps clear sticky header (WCAG 2.4.11)
+  useEffect(() => {
+    const prevScrollPadding = document.documentElement.style.scrollPaddingTop;
+    document.documentElement.style.scrollPaddingTop = '5.25rem';
+    return () => {
+      document.documentElement.style.scrollPaddingTop = prevScrollPadding;
+    };
+  }, []);
 
   // Subtle shadow on scroll
   useEffect(() => {
@@ -132,7 +141,7 @@ export function V2Layout() {
     >
       <header
         ref={headerRef}
-        className={`site-header py-4 ${isScrolled ? 'is-scrolled' : ''}`}
+        className={`site-header ${isScrolled ? 'is-scrolled' : ''}`}
         style={{ paddingInline: 'clamp(1.25rem, 4vw, var(--ds-site-margin, 2.5rem))' }}
       >
         <div ref={innerRef} className="header-inner ds-container">
@@ -140,13 +149,7 @@ export function V2Layout() {
             to="/v2"
             className="flex items-center gap-3 text-[var(--ds-on-accent,var(--meriden-white))] no-underline group"
           >
-            <img
-              src={assetUrl('media/jft-logo-white.png')}
-              alt=""
-              width={1473}
-              height={1360}
-              className="w-8 h-8 object-contain"
-            />
+            <BrandLogoMark className="w-8 h-8 v2-brand-mark" />
             <span className="font-display text-lg sm:text-xl tracking-tight">
               Jonathan Farr Therapy
             </span>
@@ -186,7 +189,7 @@ export function V2Layout() {
                   className="v2-header-cta"
                 >
                   <span>Free Consult</span>
-                  <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowUpRight className="w-3.5 h-3.5 v2-icon-ur" aria-hidden="true" />
                 </a>
               </li>
             </ul>
@@ -221,7 +224,7 @@ export function V2Layout() {
                 href={PRACTICE_CONFIG.licenseVerifyUrl}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4"
+                className="v2-link-interactive inline-flex items-center gap-1.5 font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4 transition-colors"
               >
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                 <span>Verify MA License #{PRACTICE_CONFIG.licenseNumber}</span>
@@ -232,19 +235,19 @@ export function V2Layout() {
           <div className="md:col-span-4 grid grid-cols-2 gap-6 font-condensed uppercase tracking-widest text-sm text-[var(--meriden-vermilion)]">
             <ul className="space-y-2.5 list-none p-0 m-0">
               <li>
-                <Link to="/v2/about" className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline">
+                <Link to="/v2/about" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
                   About
                 </Link>
               </li>
               <li>
-                <Link to="/v2/services" className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline">
+                <Link to="/v2/services" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
                   Services
                 </Link>
               </li>
               <li>
                 <Link
                   to="/v2/aviation-professionals"
-                  className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline"
+                  className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors"
                 >
                   Aviation
                 </Link>
@@ -252,12 +255,12 @@ export function V2Layout() {
             </ul>
             <ul className="space-y-2.5 list-none p-0 m-0">
               <li>
-                <Link to="/v2/blog" className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline">
+                <Link to="/v2/blog" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
                   Writing
                 </Link>
               </li>
               <li>
-                <Link to="/v2/contact" className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline">
+                <Link to="/v2/contact" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
                   Contact
                 </Link>
               </li>
@@ -266,7 +269,7 @@ export function V2Layout() {
                   href={PRACTICE_CONFIG.bookingUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline"
+                  className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors"
                 >
                   Client Portal
                 </a>

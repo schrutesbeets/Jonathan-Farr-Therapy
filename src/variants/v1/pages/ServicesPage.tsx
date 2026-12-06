@@ -1,14 +1,29 @@
-import { ArrowUpRight, Receipt, Lock } from 'lucide-react';
-import { PRACTICE_CONFIG } from '../data/siteContent';
+import type { CSSProperties } from 'react';
+import { Link } from 'react-router-dom';
+import { ArrowDown, ArrowUpRight, Lock, Receipt } from 'lucide-react';
+import {
+  PRACTICE_CONFIG,
+  SERVICES_SPECIALTIES,
+  V1_MEDIA,
+} from '../data/siteContent';
+import { V1MediaFigure } from '../components/V1MediaLightbox';
+import { V1ReimbursementCalculator } from '../components/V1ReimbursementCalculator';
 
 export function ServicesPage() {
+  const specialtyGallery = SERVICES_SPECIALTIES.map((item) => item.media);
+
   return (
     <div>
+      {/* Hero Split */}
       <section className="border-b border-[var(--border-hairline)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
-          <div className="lg:col-span-7 space-y-6 reveal-on-scroll">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 0 } as CSSProperties}
+            className="lg:col-span-7 space-y-6"
+          >
             <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1.5 rounded-sm">
-              <span>SERVICES, FEES & OUT-OF-NETWORK REIMBURSEMENT</span>
+              <span>SERVICES, FEES &amp; OUT-OF-NETWORK REIMBURSEMENT</span>
             </div>
 
             <h1 className="heading-display font-bold tracking-tight">
@@ -23,11 +38,20 @@ export function ServicesPage() {
               isn’t constrained by insurance quotas, arbitrary session caps, or
               forced diagnostic labels.
             </p>
+
+            <V1MediaFigure
+              media={V1_MEDIA.studioMic}
+              gallery={[V1_MEDIA.studioMic, V1_MEDIA.jonathanSeated]}
+              priority="high"
+              aspectClassName="aspect-[16/9]"
+            />
           </div>
 
           <aside
             aria-label="Fee Breakdown"
-            className="lg:col-span-5 ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-5 reveal-on-scroll"
+            data-hero-enter=""
+            style={{ '--stagger': 1 } as CSSProperties}
+            className="lg:col-span-5 ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-5"
           >
             <div className="flex items-baseline justify-between border-b border-[var(--border-hairline)] pb-4">
               <span className="font-technical text-xs uppercase tracking-widest text-[var(--ink-muted)]">
@@ -37,15 +61,19 @@ export function ServicesPage() {
                 ${PRACTICE_CONFIG.sessionFee}
               </span>
             </div>
-            <ul className="space-y-2.5 text-sm text-[var(--ink-secondary)]">
-              <li className="flex items-center gap-2">
+
+            <ul className="space-y-3 text-sm text-[var(--ink-secondary)]">
+              <li className="flex items-center gap-2.5">
                 <Lock
                   className="w-4 h-4 text-[var(--accent-signal)] shrink-0"
                   aria-hidden="true"
                 />
-                <span>55-minute 1-on-1 telehealth session (Massachusetts)</span>
+                <span>
+                  {PRACTICE_CONFIG.sessionMinutes}-minute 1-on-1 telehealth
+                  session (Massachusetts)
+                </span>
               </li>
-              <li className="flex items-center gap-2">
+              <li className="flex items-center gap-2.5">
                 <Receipt
                   className="w-4 h-4 text-[var(--accent-signal)] shrink-0"
                   aria-hidden="true"
@@ -55,21 +83,44 @@ export function ServicesPage() {
                 </span>
               </li>
             </ul>
-            <a
-              href={PRACTICE_CONFIG.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="w-full v1-btn-primary"
-            >
-              <span>Schedule Free 15-Minute Consultation</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
+
+            <div className="space-y-2.5 pt-2">
+              <a
+                href={PRACTICE_CONFIG.bookingUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-full v1-btn-primary"
+              >
+                <span>Schedule Free 15-Minute Consultation</span>
+                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              </a>
+              <a
+                href="#v1-oon-estimator"
+                className="w-full v1-btn-secondary"
+              >
+                <span>Estimate Your Net Cost</span>
+                <ArrowDown className="w-4 h-4" aria-hidden="true" />
+              </a>
+            </div>
           </aside>
         </div>
       </section>
 
+      {/* Interactive OON Reimbursement Estimator */}
+      <section
+        id="v1-oon-estimator"
+        className="border-b border-[var(--border-hairline)] ds-section"
+      >
+        <div className="ds-container">
+          <V1ReimbursementCalculator />
+        </div>
+      </section>
+
       {/* Mentaya Out-of-Network Benefits Eligibility Section */}
-      <section className="ds-section">
+      <section
+        id="v1-mentaya-checker"
+        className="border-b border-[var(--border-hairline)] ds-section"
+      >
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-6 reveal-on-scroll">
           <div className="space-y-2">
             <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
@@ -95,6 +146,92 @@ export function ServicesPage() {
               loading="lazy"
               className="w-full border-0"
             />
+          </div>
+        </div>
+      </section>
+
+      {/* Specialties Visual Grid + Direct Consult Callout */}
+      <section className="ds-section">
+        <div className="ds-container space-y-12">
+          <div className="space-y-3 reveal-on-scroll">
+            <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
+              WHO I WORK WITH // SPECIALTIES
+            </p>
+            <h2 className="heading-section font-bold">
+              Focused support around your actual world.
+            </h2>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
+            {SERVICES_SPECIALTIES.map((spec, idx) => (
+              <article
+                key={spec.id}
+                style={{ '--scroll-stagger': idx % 2 } as CSSProperties}
+                className="ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-5 sm:p-6 flex flex-col justify-between gap-5 reveal-on-scroll"
+              >
+                <V1MediaFigure
+                  media={spec.media}
+                  gallery={specialtyGallery}
+                  aspectClassName="aspect-[16/10]"
+                />
+                <div className="space-y-2">
+                  <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
+                    {spec.kicker}
+                  </p>
+                  <h3 className="text-xl font-bold">{spec.title}</h3>
+                  <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
+                    {spec.summary}
+                  </p>
+                </div>
+                <div>
+                  <Link
+                    to={spec.to}
+                    className="inline-flex items-center gap-1.5 font-technical text-xs uppercase tracking-wider text-[var(--ink-primary)] hover:text-[var(--accent-signal)] underline underline-offset-4"
+                  >
+                    <span>{spec.linkLabel} →</span>
+                  </Link>
+                </div>
+              </article>
+            ))}
+          </div>
+
+          {/* Compact Jonathan Seated Consult Callout */}
+          <div className="ds-card border-[var(--border-hairline)] bg-[var(--surface-dark)] text-[var(--surface-dark-ink)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
+            <div className="lg:col-span-4">
+              <V1MediaFigure
+                media={V1_MEDIA.jonathanSeated}
+                gallery={[V1_MEDIA.jonathanSeated, V1_MEDIA.studioMic]}
+                tone="dark"
+                aspectClassName="aspect-[4/5]"
+                showCaption={false}
+              />
+            </div>
+
+            <div className="lg:col-span-8 space-y-4">
+              <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
+                FREE 15-MINUTE INTRO CALL // ZERO OBLIGATION
+              </p>
+              <h3 className="text-2xl sm:text-3xl font-bold">
+                Still wondering whether you’ll get real traction for $
+                {PRACTICE_CONFIG.sessionFee}?
+              </h3>
+              <p className="text-sm sm:text-base text-[var(--surface-dark-muted)] leading-relaxed max-w-2xl">
+                Test the conversation firsthand before paying a dollar. We’ll
+                talk plainly about what brought you here, check schedule fit
+                (Monday–Thursday), and see if my direct style clicks for you.
+              </p>
+              <div className="pt-2">
+                <a
+                  href={PRACTICE_CONFIG.bookingUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="v1-btn-primary"
+                >
+                  <span>Schedule Free 15-Minute Consultation</span>
+                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                </a>
+              </div>
+            </div>
           </div>
         </div>
       </section>

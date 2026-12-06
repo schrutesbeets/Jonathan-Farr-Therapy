@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
@@ -11,29 +12,45 @@ export function BlogPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               ESSAYS &amp; REFLECTIONS · BY JONATHAN FARR, LMHC
             </p>
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               Writing
               <br />
               &amp; Notes
             </h1>
-            <p className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
+            >
               Stories about winning arguments without trying to win them,
               hitting wrong notes on a church Steinway, and flipping how you
               think about motivation and values.
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-6"
+          >
+            <figure className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
               <img
                 src={assetUrl('media/oban-sunset.jpg')}
                 alt="Silhouetted tall ships in harbor at sunset in Oban, Scotland"
                 width={1600}
                 height={1199}
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
               <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest">
                 Above: Oban, Scotland at sunset in August of 2019
@@ -51,21 +68,22 @@ export function BlogPage() {
             return (
               <article
                 key={post.slug}
-                className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center border-b-2 border-[var(--meriden-vermilion)]/15 pb-16 last:border-b-0 last:pb-0 reveal-on-scroll"
+                className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center border-b-2 border-[var(--meriden-vermilion)]/15 pb-16 last:border-b-0 last:pb-0"
               >
                 <div
-                  className={`lg:col-span-6 ${
+                  style={{ '--scroll-stagger': 0 } as CSSProperties}
+                  className={`lg:col-span-6 reveal-on-scroll v2-scroll-media ${
                     reverse ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
                   <Link to={`/v2/blog/${post.slug}`} className="block group">
-                    <div className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+                    <div className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
                       {post.coverVideo ? (
                         <AmbientLoopVideo
                           src={post.coverVideo}
                           poster={post.coverImage}
                           ariaLabel={post.coverAlt}
-                          className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
                         />
                       ) : (
                         <img
@@ -74,7 +92,7 @@ export function BlogPage() {
                           width={post.coverWidth}
                           height={post.coverHeight}
                           loading="lazy"
-                          className="w-full h-auto aspect-[4/3] object-cover transition-transform duration-500 group-hover:scale-105"
+                          className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
                         />
                       )}
                     </div>
@@ -82,7 +100,8 @@ export function BlogPage() {
                 </div>
 
                 <div
-                  className={`lg:col-span-6 space-y-4 ${
+                  style={{ '--scroll-stagger': 1 } as CSSProperties}
+                  className={`lg:col-span-6 space-y-4 reveal-on-scroll ${
                     reverse ? 'lg:order-1' : 'lg:order-2'
                   }`}
                 >
@@ -113,7 +132,7 @@ export function BlogPage() {
                       className="btn-pill-vermilion"
                     >
                       <span>Read Essay</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4 v2-icon-r" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>

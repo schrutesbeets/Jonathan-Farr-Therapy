@@ -50,41 +50,43 @@ interface FaqAccordionProps {
 
 export function FaqAccordion({ items, groupName }: FaqAccordionProps) {
   return (
-    <div className="divide-y-2 divide-[var(--meriden-vermilion)]/25 border-t-2 border-b-2 border-[var(--meriden-vermilion)]/25">
+    <div className="v2-accordion divide-y-2 divide-[var(--meriden-vermilion)]/25 border-t-2 border-b-2 border-[var(--meriden-vermilion)]/25">
       {items.map((item) => (
-        <details key={item.question} name={groupName} className="group py-5 sm:py-6">
+        <details key={item.question} name={groupName} className="group py-5 sm:py-6 reveal-on-scroll">
           <summary className="flex items-center justify-between gap-6 cursor-pointer select-none">
-            <span className="font-display-quote text-xl sm:text-2xl text-[var(--meriden-terracotta)] group-hover:text-[var(--meriden-vermilion)] transition-colors">
+            <span className="v2-acc-question font-display-quote text-xl sm:text-2xl text-[var(--meriden-terracotta)] group-hover:text-[var(--meriden-vermilion)]">
               {item.question}
             </span>
             <Plus
-              className="w-6 h-6 shrink-0 text-[var(--meriden-vermilion)] transition-transform duration-200 group-open:rotate-45"
+              className="v2-acc-icon w-6 h-6 shrink-0 text-[var(--meriden-vermilion)]"
               aria-hidden="true"
             />
           </summary>
 
-          <div className="mt-4 space-y-3.5 text-base text-[var(--meriden-espresso)] leading-relaxed max-w-3xl font-prose">
-            {item.paragraphs.map((para, idx) => (
-              <p key={idx}>
-                <RichTextLine segments={para} />
-              </p>
-            ))}
+          <div className="pt-4">
+            <div className="space-y-3.5 text-base text-[var(--meriden-espresso)] leading-relaxed max-w-3xl font-prose">
+              {item.paragraphs.map((para, idx) => (
+                <p key={idx}>
+                  <RichTextLine segments={para} />
+                </p>
+              ))}
 
-            {item.bullets && item.bullets.length > 0 && (
-              <ul className="list-disc pl-6 space-y-2">
-                {item.bullets.map((bullet, bIdx) => (
-                  <li key={bIdx}>
-                    <RichTextLine segments={bullet} />
-                  </li>
-                ))}
-              </ul>
-            )}
+              {item.bullets && item.bullets.length > 0 && (
+                <ul className="list-disc pl-6 space-y-2">
+                  {item.bullets.map((bullet, bIdx) => (
+                    <li key={bIdx}>
+                      <RichTextLine segments={bullet} />
+                    </li>
+                  ))}
+                </ul>
+              )}
 
-            {item.followUpParagraphs?.map((para, fIdx) => (
-              <p key={fIdx}>
-                <RichTextLine segments={para} />
-              </p>
-            ))}
+              {item.followUpParagraphs?.map((para, fIdx) => (
+                <p key={fIdx}>
+                  <RichTextLine segments={para} />
+                </p>
+              ))}
+            </div>
           </div>
         </details>
       ))}

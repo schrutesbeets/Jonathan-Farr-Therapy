@@ -77,6 +77,13 @@ export const FONT_CATALOG: readonly FontDefinition[] = [
     preloaded: true,
   },
   {
+    family: 'Onest',
+    category: 'Sans-Serif',
+    fallback: 'sans-serif',
+    googleParam: 'Onest:wght@300;400;500;600;700',
+    preloaded: true,
+  },
+  {
     family: 'Plus Jakarta Sans',
     category: 'Sans-Serif',
     fallback: 'sans-serif',

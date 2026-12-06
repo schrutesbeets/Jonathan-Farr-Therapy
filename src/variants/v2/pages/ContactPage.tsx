@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, Calendar, Lock, Mail, MessageSquare, Phone } from 'lucide-react';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { assetUrl } from '../../../lib/assetUrl';
@@ -9,19 +10,35 @@ export function ContactPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               ACCEPTING NEW CLIENTS · {PRACTICE_CONFIG.availability.toUpperCase()}
             </p>
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               Let’s
               <br />
               Chat.
             </h1>
-            <p className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
+            >
               Schedule a free, 15-minute consultation to talk through what
               brought you here and make sure we’re the right fit.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="pt-2 flex flex-wrap gap-4"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -29,7 +46,7 @@ export function ContactPage() {
                 className="btn-pill-light"
               >
                 <span>Request Intro Call</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <a
                 href={PRACTICE_CONFIG.contactWidgetUrl}
@@ -42,14 +59,18 @@ export function ContactPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-6"
+          >
+            <figure className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
               <img
                 src={assetUrl('media/runway-28.jpg')}
                 alt="Runway 28 stretching toward the horizon at twilight"
                 width={1600}
                 height={1044}
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
             </figure>
           </div>
@@ -59,7 +80,10 @@ export function ContactPage() {
       {/* SECTION 2 — Contact & Scheduling Paths */}
       <section className="bg-[var(--meriden-cream)] ds-section">
         <div className="ds-container grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-          <article className="ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 space-y-4 reveal-on-scroll">
+          <article
+            style={{ '--scroll-stagger': 0 } as CSSProperties}
+            className="v2-card-lift ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 space-y-4 reveal-on-scroll"
+          >
             <div className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
               <Calendar className="w-4 h-4" aria-hidden="true" />
               <span>STEP 01 // FREE INTRO CALL</span>
@@ -82,7 +106,7 @@ export function ContactPage() {
                 className="btn-pill-solid"
               >
                 <span>Request Intro Call</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <a
                 href={PRACTICE_CONFIG.contactWidgetUrl}
@@ -95,7 +119,10 @@ export function ContactPage() {
             </div>
           </article>
 
-          <article className="ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 space-y-4 reveal-on-scroll">
+          <article
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="v2-card-lift ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 space-y-4 reveal-on-scroll"
+          >
             <div className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
               <MessageSquare className="w-4 h-4" aria-hidden="true" />
               <span>STEP 02 // DIRECT &amp; PORTAL</span>

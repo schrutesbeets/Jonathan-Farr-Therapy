@@ -5,6 +5,7 @@ import { PRACTICE_CONFIG } from './data/siteContent';
 import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { useDesignSystem } from '../../design-system/useDesignSystem';
 import { DesignSystemPanel } from '../../design-system/DesignSystemPanel';
+import { BrandLogoMark } from '../../components/BrandLogoMark';
 
 export interface V3OutletContext {
   ambientMotion: boolean;
@@ -50,6 +51,14 @@ export function V3Layout() {
   }, [location.pathname]);
 
   const isSubpage = location.pathname !== '/v3' && location.pathname !== '/v3/';
+
+  useEffect(() => {
+    const prevScrollPadding = document.documentElement.style.scrollPaddingTop;
+    document.documentElement.style.scrollPaddingTop = '5.5rem';
+    return () => {
+      document.documentElement.style.scrollPaddingTop = prevScrollPadding;
+    };
+  }, []);
 
   useEffect(() => {
     const onScroll = () => setIsScrolled(window.scrollY > 8);
@@ -145,7 +154,7 @@ export function V3Layout() {
 
       <header
         ref={headerRef}
-        className={`site-header py-5 ${isScrolled ? 'is-scrolled' : ''} ${
+        className={`site-header ${isScrolled ? 'is-scrolled' : ''} ${
           isSubpage ? 'is-solid' : ''
         }`}
         style={{ paddingInline: 'clamp(1.25rem, 4vw, var(--ds-site-margin, 3rem))' }}
@@ -153,13 +162,16 @@ export function V3Layout() {
         <div ref={innerRef} className="header-inner ds-container">
           <Link
             to="/v3"
-            className="inline-flex items-baseline gap-2.5 text-[var(--fletcher-on-pine)] no-underline hover:opacity-85 transition-opacity"
+            className="group inline-flex items-center gap-3 text-[var(--fletcher-on-pine)] no-underline hover:opacity-85 transition-opacity"
           >
-            <span className="fletcher-wordmark text-2xl sm:text-3xl">
-              Jonathan Farr
-            </span>
-            <span className="fletcher-meta text-xs uppercase opacity-75">
-              LMHC
+            <BrandLogoMark className="w-8 h-8 sm:w-9 sm:h-9" />
+            <span className="inline-flex items-baseline gap-2.5">
+              <span className="fletcher-wordmark text-2xl sm:text-3xl">
+                Jonathan Farr
+              </span>
+              <span className="fletcher-meta text-xs uppercase opacity-75">
+                LMHC
+              </span>
             </span>
           </Link>
 
@@ -230,16 +242,16 @@ export function V3Layout() {
                   href={PRACTICE_CONFIG.licenseVerifyUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine)] hover:opacity-80 underline underline-offset-4"
+                  className="v3-link-interactive inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine)] hover:opacity-80 underline underline-offset-4 transition-opacity"
                 >
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
                   <span>Verify MA License #{PRACTICE_CONFIG.licenseNumber}</span>
                 </a>
                 <Link
                   to="/"
-                  className="inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4"
+                  className="v3-link-interactive inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4 transition-colors"
                 >
-                  <ArrowLeft className="w-3.5 h-3.5" aria-hidden="true" />
+                  <ArrowLeft className="w-3.5 h-3.5 v3-icon-l" aria-hidden="true" />
                   <span>All Design Variations</span>
                 </Link>
               </div>
@@ -272,10 +284,10 @@ export function V3Layout() {
                     href={PRACTICE_CONFIG.bookingUrl}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1 hover:opacity-80 underline underline-offset-4"
+                    className="v3-link-interactive inline-flex items-center gap-1 hover:opacity-80 underline underline-offset-4 transition-opacity"
                   >
                     <span>Client Portal</span>
-                    <ArrowUpRight className="w-3.5 h-3.5" aria-hidden="true" />
+                    <ArrowUpRight className="w-3.5 h-3.5 v3-icon-ur" aria-hidden="true" />
                   </a>
                 </p>
               </div>

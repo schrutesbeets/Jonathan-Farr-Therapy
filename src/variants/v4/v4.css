@@ -1,0 +1,1070 @@
+/* Scoped Variant 04 (Devora Modern — Crisp White, Warm Linen, Midnight Navy & Burnt Umber) Styles */
+
+/* Registered custom properties for scroll-driven tablist edge fades (top-level per CSS spec) */
+@property --devora-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --devora-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+[data-variant="v4"] {
+  --devora-white: #ffffff;
+  --devora-linen: #f4eee7;
+  --devora-pearl: #e4dacf;
+  --devora-ink: #00131f;
+  --devora-ink-muted: #3d4f5c;
+  --devora-umber: #84372d;
+  --devora-umber-deep: #6b2b23;
+  --devora-on-umber: #ffffff;
+  --devora-navy: #102a3a;
+  --devora-navy-deep: #071b27;
+  --devora-on-navy: #ffffff;
+  --devora-on-navy-muted: color-mix(in oklab, #ffffff 74%, #102a3a);
+  --devora-border: rgba(0, 19, 31, 0.14);
+  --devora-border-strong: rgba(0, 19, 31, 0.22);
+  --devora-border-dark: rgba(255, 255, 255, 0.18);
+  --devora-card-gradient: linear-gradient(180deg, #102a3a 0%, #84372d 100%);
+  --devora-card-gradient-diag: linear-gradient(135deg, #84372d 0%, #102a3a 100%);
+
+  --font-display: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-prose: 'Onest', system-ui, -apple-system, sans-serif;
+  --font-meta: 'Onest', system-ui, -apple-system, sans-serif;
+
+  background-color: var(--devora-white);
+  color: var(--devora-ink);
+  font-family: var(--font-prose);
+  font-size: var(--ds-body-size, 17px);
+  line-height: var(--ds-body-lh, 1.55);
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Architectural Display & Body Typography */
+[data-variant="v4"] h1,
+[data-variant="v4"] h2,
+[data-variant="v4"] h3,
+[data-variant="v4"] h4,
+[data-variant="v4"] .devora-display {
+  font-family: var(--font-display);
+  font-weight: var(--ds-heading-weight, 400);
+  letter-spacing: var(--ds-heading-ls, -0.04em);
+  line-height: var(--ds-heading-lh, 1.06);
+  text-transform: var(--ds-heading-transform, none);
+}
+
+[data-variant="v4"] .devora-h1 {
+  font-size: calc(clamp(2.6rem, 1.7rem + 3.4vw, 5rem) * var(--ds-heading-scale, 1));
+  line-height: calc(var(--ds-heading-lh, 1.06) * 1.04);
+}
+
+[data-variant="v4"] .devora-h2 {
+  font-size: calc(clamp(2.05rem, 1.3rem + 2.5vw, 4rem) * var(--ds-heading-scale, 1));
+  line-height: calc(var(--ds-heading-lh, 1.06) * 1.08);
+}
+
+[data-variant="v4"] .devora-h3 {
+  font-size: calc(clamp(1.65rem, 1.15rem + 1.45vw, 2.9rem) * var(--ds-heading-scale, 1));
+  line-height: calc(var(--ds-heading-lh, 1.06) * 1.06);
+  letter-spacing: calc(var(--ds-heading-ls, -0.04em) * 0.72);
+}
+
+[data-variant="v4"] .devora-h4 {
+  font-size: calc(clamp(1.35rem, 1.05rem + 0.8vw, 2.15rem) * var(--ds-heading-scale, 1));
+  line-height: calc(var(--ds-heading-lh, 1.06) * 1.1);
+  letter-spacing: calc(var(--ds-heading-ls, -0.04em) * 0.65);
+}
+
+[data-variant="v4"] .devora-h5 {
+  font-size: calc(clamp(1.18rem, 1rem + 0.55vw, 1.7rem) * var(--ds-heading-scale, 1));
+  line-height: calc(var(--ds-heading-lh, 1.06) * 1.14);
+  letter-spacing: calc(var(--ds-heading-ls, -0.04em) * 0.5);
+}
+
+[data-variant="v4"] .devora-lead {
+  font-family: var(--font-prose);
+  font-size: clamp(1.08rem, 0.98rem + 0.4vw, 1.32rem);
+  line-height: 1.45;
+}
+
+[data-variant="v4"] .devora-meta {
+  font-family: var(--font-meta);
+  letter-spacing: var(--ds-accent-ls, 0.02em);
+}
+
+[data-variant="v4"] .devora-wordmark {
+  font-family: var(--font-display);
+  font-weight: 500;
+  letter-spacing: -0.045em;
+  line-height: 1.08;
+}
+
+/* Signature Devora 9px Square Eyebrow Label */
+[data-variant="v4"] .devora-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  font-family: var(--font-meta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  letter-spacing: var(--ds-accent-ls, 0.02em);
+  color: var(--devora-umber);
+}
+
+[data-variant="v4"] .devora-label.is-dark {
+  color: var(--devora-on-navy);
+}
+
+[data-variant="v4"] .devora-label-dot {
+  inline-size: 9px;
+  block-size: 9px;
+  flex-shrink: 0;
+  background-color: var(--devora-umber);
+  border-radius: 1px;
+}
+
+[data-variant="v4"] .devora-label.is-dark .devora-label-dot {
+  background-color: var(--devora-on-navy);
+}
+
+/* Section Color Bands */
+[data-variant="v4"] .devora-band-white {
+  background-color: var(--devora-white);
+  color: var(--devora-ink);
+}
+
+[data-variant="v4"] .devora-band-linen {
+  background-color: var(--devora-linen);
+  color: var(--devora-ink);
+}
+
+[data-variant="v4"] .devora-band-pearl {
+  background-color: var(--devora-pearl);
+  color: var(--devora-ink);
+}
+
+[data-variant="v4"] .devora-band-navy {
+  background-color: var(--devora-navy);
+  color: var(--devora-on-navy);
+}
+
+/* Devora Buttons (Default 10px radius when DS button shape is 'rounded', hovering navy -> burnt umber) */
+[data-variant="v4"] .devora-btn-primary,
+[data-variant="v4"] .devora-btn-white,
+[data-variant="v4"] .devora-btn-umber,
+[data-variant="v4"] .devora-btn-outline-dark,
+[data-variant="v4"] .devora-btn-outline-light {
+  --_devora-btn-r: min(calc(var(--ds-btn-radius, 4px) * 2.5), 9999px);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  border-radius: var(--_devora-btn-r);
+  border-width: var(--ds-btn-border-width, 1px);
+  border-style: solid;
+  padding: var(--ds-btn-py, 0.78rem) var(--ds-btn-px, 1.55rem);
+  font-family: var(--font-meta);
+  font-weight: 500;
+  font-size: 0.95rem;
+  text-transform: var(--ds-btn-transform, none);
+  letter-spacing: calc(var(--ds-accent-ls, 0.02em) - 0.03em);
+  line-height: 1.25;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    background-color 0.22s ease,
+    color 0.22s ease,
+    border-color 0.22s ease,
+    transform 0.18s ease;
+}
+
+[data-variant="v4"] .devora-btn-primary {
+  background-color: var(--devora-navy);
+  border-color: var(--devora-navy);
+  color: var(--devora-on-navy);
+}
+
+[data-variant="v4"] .devora-btn-primary:hover,
+[data-variant="v4"] .devora-btn-primary:focus-visible {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-primary {
+  background-color: transparent;
+  border-color: var(--devora-navy);
+  color: var(--devora-navy);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-primary:hover,
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-primary:focus-visible {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-band-navy .devora-btn-primary,
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-hero-frame .devora-btn-primary {
+  border-color: var(--devora-on-navy);
+  color: var(--devora-on-navy);
+}
+
+[data-variant="v4"] .devora-btn-white {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--devora-navy);
+}
+
+[data-variant="v4"] .devora-btn-white:hover,
+[data-variant="v4"] .devora-btn-white:focus-visible {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-white {
+  background-color: transparent;
+  border-color: #ffffff;
+  color: #ffffff;
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-white:hover,
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-white:focus-visible {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"] .devora-btn-umber {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"] .devora-btn-umber:hover,
+[data-variant="v4"] .devora-btn-umber:focus-visible {
+  background-color: var(--devora-umber-deep);
+  border-color: var(--devora-umber-deep);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-umber {
+  background-color: transparent;
+  border-color: var(--devora-umber);
+  color: var(--devora-umber);
+}
+
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-umber:hover,
+[data-variant="v4"][data-ds-btn-fill="outline"] .devora-btn-umber:focus-visible {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+}
+
+[data-variant="v4"] .devora-btn-outline-dark {
+  background-color: transparent;
+  border-color: var(--devora-border-strong);
+  color: var(--devora-ink);
+}
+
+[data-variant="v4"] .devora-btn-outline-dark:hover,
+[data-variant="v4"] .devora-btn-outline-dark:focus-visible {
+  background-color: var(--devora-navy);
+  border-color: var(--devora-navy);
+  color: var(--devora-on-navy);
+}
+
+[data-variant="v4"] .devora-btn-outline-light {
+  background-color: rgba(255, 255, 255, 0.08);
+  border-color: rgba(255, 255, 255, 0.36);
+  color: #ffffff;
+  backdrop-filter: blur(8px);
+}
+
+[data-variant="v4"] .devora-btn-outline-light:hover,
+[data-variant="v4"] .devora-btn-outline-light:focus-visible {
+  background-color: #ffffff;
+  border-color: #ffffff;
+  color: var(--devora-navy);
+}
+
+[data-variant="v4"] .devora-btn-primary:active,
+[data-variant="v4"] .devora-btn-white:active,
+[data-variant="v4"] .devora-btn-umber:active,
+[data-variant="v4"] .devora-btn-outline-dark:active,
+[data-variant="v4"] .devora-btn-outline-light:active {
+  transform: scale(0.985);
+}
+
+/* Focus Visibility */
+[data-variant="v4"] a:focus-visible,
+[data-variant="v4"] button:focus-visible,
+[data-variant="v4"] summary:focus-visible {
+  outline: 2px solid var(--devora-umber);
+  outline-offset: 3px;
+}
+
+/* Sticky Crisp White Navbar + Responsive Popover Overflow Menu */
+[data-variant="v4"] .site-header {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 40;
+  background-color: color-mix(in oklab, var(--devora-white) 94%, transparent);
+  backdrop-filter: blur(12px);
+  color: var(--devora-ink);
+  border-bottom: 1px solid var(--devora-border);
+  transition:
+    box-shadow 0.2s ease,
+    border-color 0.2s ease,
+    background-color 0.2s ease;
+}
+
+[data-variant="v4"] .site-header.is-scrolled {
+  background-color: var(--devora-white);
+  box-shadow: 0 8px 28px -14px rgba(0, 19, 31, 0.14);
+}
+
+[data-variant="v4"] .site-header .header-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.5rem;
+}
+
+[data-variant="v4"] .site-header .header-inner > * {
+  flex-shrink: 0;
+  white-space: nowrap;
+}
+
+[data-variant="v4"] .site-header .menu-button {
+  anchor-name: --v4-menu-button;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  border: var(--ds-btn-border-width, 1px) solid var(--devora-border-strong);
+  border-radius: min(calc(var(--ds-btn-radius, 4px) * 2.5), 9999px);
+  padding: 0.48rem 1.05rem;
+  font-family: var(--font-meta);
+  font-size: 0.875rem;
+  font-weight: 500;
+  text-transform: var(--ds-btn-transform, none);
+  letter-spacing: var(--ds-accent-ls, 0.02em);
+  color: var(--devora-ink);
+  background: var(--devora-white);
+  cursor: pointer;
+}
+
+[data-variant="v4"] .site-header .site-menu {
+  list-style: none;
+  margin: 0;
+  padding: 1.25rem;
+  position: fixed;
+  inset: auto;
+  inset-block-start: 4.5rem;
+  inset-block-start: anchor(--v4-menu-button bottom);
+  inset-inline-end: 1rem;
+  inline-size: min(86dvw, 22rem);
+  max-inline-size: calc(100dvw - 2rem);
+  block-size: fit-content;
+  max-block-size: calc(100dvh - 6rem);
+  margin-block-start: 0.5rem;
+  overflow: auto;
+  background-color: var(--devora-white);
+  color: var(--devora-ink);
+  border: 1px solid var(--devora-border-strong);
+  border-radius: min(var(--ds-card-radius, 20px), 16px);
+  box-shadow: 0 24px 48px -12px rgba(0, 19, 31, 0.22);
+  display: none;
+  flex-direction: column;
+  gap: 0.9rem;
+  opacity: 0;
+  translate: 0 -8px;
+}
+
+[data-variant="v4"] .site-header .site-menu:is(:popover-open, .\:popover-open) {
+  display: flex;
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v4"] .site-header .site-menu {
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.2s ease-out,
+      display 0.2s ease-out,
+      overlay 0.2s ease-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+[data-variant="v4"] .site-header .site-menu::backdrop {
+  background: rgba(0, 19, 31, 0.36);
+}
+
+[data-variant="v4"] .site-header .nav-link {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-family: var(--font-meta);
+  font-weight: 500;
+  letter-spacing: var(--ds-accent-ls, 0.01em);
+  font-size: 0.95rem;
+  padding: 0.35rem 0;
+  text-decoration: none;
+  color: var(--devora-ink);
+  transition: color 0.18s ease;
+}
+
+[data-variant="v4"] .site-header .nav-link:hover {
+  color: var(--devora-umber);
+}
+
+[data-variant="v4"] .site-header .nav-link[aria-current="page"] {
+  color: var(--devora-umber);
+}
+
+[data-variant="v4"] .site-header .nav-link[aria-current="page"]::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: -2px;
+  block-size: 2px;
+  background-color: var(--devora-umber);
+}
+
+@media (forced-colors: active) {
+  [data-variant="v4"] .site-header .nav-link[aria-current="page"]::after {
+    background-color: Highlight;
+  }
+}
+
+[data-variant="v4"] .site-header.is-wide .menu-button {
+  display: none;
+}
+
+[data-variant="v4"] .site-header.is-wide .site-menu {
+  position: static;
+  display: flex;
+  flex-direction: row;
+  align-items: center;
+  gap: 1.65rem;
+  inline-size: auto;
+  max-inline-size: none;
+  block-size: auto;
+  max-block-size: none;
+  overflow: visible;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: inherit;
+  box-shadow: none;
+  opacity: 1;
+  translate: 0 0;
+}
+
+[data-variant="v4"] .site-header.is-wide .site-menu::backdrop {
+  display: none;
+}
+
+[data-variant="v4"] .site-header.is-measuring * {
+  transition: none !important;
+}
+
+/* Signature Devora Architectural Cards & Frames */
+[data-variant="v4"] .devora-hero-frame {
+  border-radius: var(--ds-card-radius, 20px);
+  position: relative;
+  overflow: hidden;
+  background-color: var(--devora-navy-deep);
+  color: #ffffff;
+}
+
+[data-variant="v4"] .devora-gradient-card {
+  border: 1px solid color-mix(in oklab, var(--devora-linen) 30%, transparent);
+  border-radius: var(--ds-card-radius, 20px);
+  background-image: var(--devora-card-gradient);
+  color: var(--devora-on-navy);
+  box-shadow: var(--ds-card-shadow, none);
+}
+
+[data-variant="v4"] .devora-gradient-card-diag {
+  border: 1px solid color-mix(in oklab, var(--devora-linen) 26%, transparent);
+  border-radius: var(--ds-card-radius, 20px);
+  background-image: var(--devora-card-gradient-diag);
+  color: var(--devora-on-navy);
+  box-shadow: var(--ds-card-shadow, none);
+}
+
+[data-variant="v4"] .devora-glass-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.42rem 1rem;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 9999px;
+  background-color: rgba(255, 255, 255, 0.09);
+  backdrop-filter: blur(10px);
+  color: rgba(255, 255, 255, 0.92);
+  font-size: 0.875rem;
+}
+
+[data-variant="v4"] .devora-action-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 3rem;
+  block-size: 3rem;
+  border-radius: min(var(--ds-card-radius, 20px), 12px);
+  background-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+  transition: transform 0.2s ease, background-color 0.2s ease;
+}
+
+[data-variant="v4"] .group:hover .devora-action-badge:not(.is-pop-hover) {
+  background-color: var(--devora-umber-deep);
+  transform: translate(2px, -2px);
+}
+
+[data-variant="v4"] .devora-stat-card {
+  padding: 1.35rem 1.5rem;
+  border-left: 1px solid var(--devora-border-strong);
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 0.45rem;
+}
+
+[data-variant="v4"] .devora-stat-card.is-dark {
+  border-left-color: rgba(255, 255, 255, 0.36);
+}
+
+/* Accessible Tabbed Interface (Modern Web Guidance `tabs` Pattern) */
+[data-variant="v4"] .devora-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.35rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: inline proximity;
+  scrollbar-width: none;
+  padding-block-end: 0.25rem;
+  --fade-size: 2.25rem;
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--devora-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--devora-fade-end) 100% no-repeat no-clip;
+  animation: devora-reveal-fade-start linear both, devora-hide-fade-end linear both;
+  animation-timeline: scroll(self inline);
+  animation-range: 0 var(--fade-size), calc(100% - var(--fade-size)) 100%;
+}
+
+[data-variant="v4"] .devora-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@keyframes devora-reveal-fade-start {
+  to {
+    --devora-fade-start: 2.25rem;
+  }
+}
+
+@keyframes devora-hide-fade-end {
+  from {
+    --devora-fade-end: 2.25rem;
+  }
+}
+
+[data-variant="v4"] .devora-tab {
+  position: relative;
+  flex: 1 0 auto;
+  white-space: nowrap;
+  scroll-snap-align: start;
+  padding: 0.95rem 1.25rem;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 10px 10px 4px 4px;
+  background-color: rgba(255, 255, 255, 0.04);
+  color: var(--devora-on-navy-muted);
+  font-family: var(--font-meta);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+[data-variant="v4"] .devora-tab:hover {
+  color: var(--devora-on-navy);
+  background-color: rgba(255, 255, 255, 0.09);
+}
+
+[data-variant="v4"] .devora-tab[aria-selected="true"] {
+  background-color: rgba(255, 255, 255, 0.11);
+  color: var(--devora-on-navy);
+}
+
+[data-variant="v4"] .devora-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--devora-umber);
+}
+
+@media (forced-colors: active) {
+  [data-variant="v4"] .devora-tab[aria-selected="true"]::after {
+    border-block-end-color: Highlight;
+  }
+}
+
+[data-variant="v4"] .devora-tabpanels {
+  display: grid;
+}
+
+[data-variant="v4"] .devora-tabpanels > [role="tabpanel"] {
+  grid-area: 1 / 1;
+}
+
+[data-variant="v4"] .devora-tab-panel-inner {
+  border-radius: 4px 4px var(--ds-card-radius, 20px) var(--ds-card-radius, 20px);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background-color: rgba(255, 255, 255, 0.05);
+  padding: clamp(1.5rem, 3vw, 2.75rem);
+}
+
+/* Native <details> Bordered FAQ Card Accordion */
+[data-variant="v4"] .devora-accordion {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+}
+
+[data-variant="v4"] .devora-accordion details {
+  border-width: var(--ds-card-border-width, 1px);
+  border-style: solid;
+  border-color: var(--devora-border-strong);
+  border-radius: min(var(--ds-card-radius, 20px), 14px);
+  padding: 1.25rem 1.4rem;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+[data-variant="v4"] .devora-accordion.is-dark details {
+  border-color: var(--devora-border-dark);
+  background-color: rgba(255, 255, 255, 0.03);
+}
+
+[data-variant="v4"] .devora-accordion details[open] {
+  border-color: var(--devora-umber);
+}
+
+[data-variant="v4"] .devora-accordion details > summary {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1.25rem;
+  cursor: pointer;
+  user-select: none;
+}
+
+[data-variant="v4"] .devora-accordion details > summary::-webkit-details-marker {
+  display: none;
+}
+
+[data-variant="v4"] .devora-accordion .devora-acc-icon {
+  flex-shrink: 0;
+  rotate: 0deg;
+}
+
+[data-variant="v4"] .devora-accordion details[open] .devora-acc-icon {
+  rotate: 45deg;
+}
+
+[data-variant="v4"] .devora-accordion details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+[data-variant="v4"] .devora-accordion details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v4"] .devora-accordion .devora-acc-icon {
+    transition: rotate 0.2s ease;
+  }
+
+  [data-variant="v4"] .devora-accordion details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.3s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* Devora Inset CTA Banner inside Footer */
+[data-variant="v4"] .devora-cta-banner {
+  border-radius: var(--ds-card-radius, 20px) var(--ds-card-radius, 20px) 8px 8px;
+  position: relative;
+  overflow: hidden;
+  background-color: var(--devora-navy-deep);
+  color: #ffffff;
+}
+
+/* Form Validation & Contrast Helpers */
+[data-variant="v4"] .ds-form textarea.ds-field-input {
+  border-radius: min(var(--ds-form-radius, 10px), 14px);
+}
+
+[data-variant="v4"] .devora-field-hint {
+  display: block;
+  font-size: 0.8125rem;
+  line-height: 1.4;
+  color: var(--devora-ink-muted);
+}
+
+[data-variant="v4"] .devora-error-msg {
+  display: none;
+  align-items: flex-start;
+  gap: 0.45rem;
+  font-size: 0.85rem;
+  line-height: 1.35;
+  color: var(--devora-umber);
+  margin-top: 0.25rem;
+}
+
+[data-variant="v4"] .devora-error-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 1.15rem;
+  block-size: 1.15rem;
+  border-radius: 9999px;
+  background-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+  font-size: 0.72rem;
+  font-weight: 700;
+  flex-shrink: 0;
+  margin-top: 0.08rem;
+}
+
+[data-variant="v4"] .ds-field-input:is(:user-invalid, .user-invalid-fallback) {
+  border-color: var(--devora-umber);
+  background-color: color-mix(in oklab, var(--devora-umber) 9%, var(--devora-white));
+}
+
+[data-variant="v4"] .ds-field-input:is(:user-invalid, .user-invalid-fallback) + .devora-error-msg,
+[data-variant="v4"] .ds-field-group:has(input[type="checkbox"]:is(:user-invalid, .user-invalid-fallback)) .devora-error-msg {
+  display: flex;
+}
+
+[data-variant="v4"] .ds-field-input:is(:user-valid, .user-valid-fallback) {
+  border-color: var(--devora-navy);
+}
+
+/* Visually hidden helper for live announcements */
+[data-variant="v4"] .devora-visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+/* ==========================================================================
+   Devora Motion System (Blur-Reveal, Scroll-Scrubbed Color Fill & Hovers)
+   ========================================================================== */
+
+/* Character-by-character scroll-scrubbed color fill */
+[data-variant="v4"] .devora-cf-char {
+  color: color-mix(in oklab, var(--devora-ink) 28%, transparent);
+  transition: color 0.34s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-cf-char.is-filled {
+  color: var(--devora-ink);
+}
+
+[data-variant="v4"] .devora-color-fill.is-dark .devora-cf-char {
+  color: rgba(255, 255, 255, 0.3);
+}
+
+[data-variant="v4"] .devora-color-fill.is-dark .devora-cf-char.is-filled {
+  color: var(--devora-on-navy);
+}
+
+/* Milestone Progressive Timeline Track */
+[data-variant="v4"] .devora-milestone-rail {
+  position: relative;
+  height: 2px;
+  background-color: var(--devora-border);
+  margin-bottom: -1.1rem;
+  overflow: hidden;
+  border-radius: 9999px;
+}
+
+[data-variant="v4"] .devora-milestone-fill {
+  position: absolute;
+  inset: 0;
+  background-color: var(--devora-umber);
+  transform-origin: left center;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-milestone-dot {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  inline-size: 2.15rem;
+  block-size: 2.15rem;
+  border-radius: 9999px;
+  border: 1px solid var(--devora-border-strong);
+  background-color: var(--devora-white);
+  color: var(--devora-ink-muted);
+  font-family: var(--font-meta);
+  font-size: 0.75rem;
+  font-weight: 600;
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-milestone-dot.is-active {
+  background-color: var(--devora-umber);
+  border-color: var(--devora-umber);
+  color: var(--devora-on-umber);
+  transform: scale(1.08);
+}
+
+[data-variant="v4"] .devora-milestone-card {
+  border-color: var(--devora-border);
+  transition: border-color 0.32s ease, transform 0.32s ease;
+}
+
+[data-variant="v4"] .devora-milestone-card.is-active {
+  border-color: color-mix(in oklab, var(--devora-umber) 45%, var(--devora-border));
+}
+
+/* Signature Devora Insight Card Hover Zoom (1.15x) & Badge Pop-In */
+[data-variant="v4"] .devora-insight-media {
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .group:hover .devora-insight-media,
+[data-variant="v4"] .group:focus-visible .devora-insight-media {
+  transform: scale(1.15);
+}
+
+@media (hover: hover) and (pointer: fine) {
+  [data-variant="v4"] .devora-action-badge.is-pop-hover {
+    opacity: 0;
+    transform: scale(0);
+    transition:
+      transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+      opacity 0.25s ease,
+      background-color 0.2s ease;
+  }
+
+  [data-variant="v4"] .group:hover .devora-action-badge.is-pop-hover,
+  [data-variant="v4"] .group:focus-visible .devora-action-badge.is-pop-hover {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Challenge Photo Cards: Image Zoom + Text Lift + Burnt Umber Sweep */
+[data-variant="v4"] .devora-challenge-card {
+  position: relative;
+}
+
+[data-variant="v4"] .devora-challenge-card::after {
+  content: "";
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 3px;
+  background-color: var(--devora-umber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+  z-index: 20;
+}
+
+[data-variant="v4"] .devora-challenge-card:hover::after {
+  transform: scaleX(1);
+}
+
+[data-variant="v4"] .devora-challenge-media {
+  transition: transform 0.6s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-challenge-card:hover .devora-challenge-media {
+  transform: scale(1.08);
+}
+
+[data-variant="v4"] .devora-challenge-copy {
+  transition: transform 0.4s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-challenge-card:hover .devora-challenge-copy {
+  transform: translateY(-6px);
+}
+
+/* Hairline-Divided Population Row Hover Micro-Interaction (zero layout shift) */
+[data-variant="v4"] .devora-population-row {
+  position: relative;
+}
+
+[data-variant="v4"] .devora-population-row > * {
+  position: relative;
+  z-index: 1;
+}
+
+[data-variant="v4"] .devora-population-row::before {
+  content: "";
+  position: absolute;
+  inset: 4px -1rem;
+  border-radius: min(var(--ds-card-radius, 20px), 14px);
+  background-color: transparent;
+  pointer-events: none;
+  z-index: 0;
+  transition: background-color 0.25s ease;
+}
+
+[data-variant="v4"] .devora-population-row:hover::before {
+  background-color: var(--devora-linen);
+}
+
+[data-variant="v4"] .devora-population-thumb {
+  transition: transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-population-row:hover .devora-population-thumb {
+  transform: scale(1.08);
+}
+
+[data-variant="v4"] .devora-population-row:hover .devora-icon-arrow-right {
+  transform: translateX(4px);
+}
+
+/* Button Arrow Micro-Motion */
+[data-variant="v4"] .devora-icon-arrow-right,
+[data-variant="v4"] .devora-icon-arrow-up-right {
+  transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+[data-variant="v4"] .devora-btn-primary:hover .devora-icon-arrow-right,
+[data-variant="v4"] .devora-btn-white:hover .devora-icon-arrow-right,
+[data-variant="v4"] .devora-btn-umber:hover .devora-icon-arrow-right,
+[data-variant="v4"] .devora-btn-outline-dark:hover .devora-icon-arrow-right,
+[data-variant="v4"] .devora-btn-outline-light:hover .devora-icon-arrow-right {
+  transform: translateX(4px);
+}
+
+[data-variant="v4"] .devora-btn-primary:hover .devora-icon-arrow-up-right,
+[data-variant="v4"] .devora-btn-white:hover .devora-icon-arrow-up-right,
+[data-variant="v4"] .devora-btn-umber:hover .devora-icon-arrow-up-right,
+[data-variant="v4"] .devora-btn-outline-dark:hover .devora-icon-arrow-up-right,
+[data-variant="v4"] .devora-btn-outline-light:hover .devora-icon-arrow-up-right {
+  transform: translate(2px, -2px);
+}
+
+/* Staggered Blur-Reveal, Scroll-Reveal & Image-Reveal Transitions */
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-blur-reveal] {
+    opacity: 0;
+    filter: blur(6px);
+    translate: 0 48px;
+    transition:
+      opacity calc(var(--ds-anim-duration, 0.55s) * 1.1) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      filter calc(var(--ds-anim-duration, 0.55s) * 1.1) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      translate calc(var(--ds-anim-duration, 0.55s) * 1.1) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms);
+  }
+
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-scroll-reveal] {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 24px;
+    transition:
+      opacity var(--ds-anim-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      filter var(--ds-anim-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      translate var(--ds-anim-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      scale var(--ds-anim-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      clip-path var(--ds-anim-duration, 0.55s) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms);
+  }
+
+  [data-variant="v4"][data-ds-anim="fade"] [data-scroll-reveal] {
+    translate: 0 0;
+  }
+
+  [data-variant="v4"][data-ds-anim="scale"] [data-scroll-reveal] {
+    translate: 0 0;
+    scale: 0.94;
+  }
+
+  [data-variant="v4"][data-ds-anim="clip"] [data-scroll-reveal] {
+    translate: 0 0;
+    clip-path: inset(-0.25em 0 18% 0);
+  }
+
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-image-reveal] {
+    opacity: 0;
+    filter: blur(6px);
+    scale: 1.03;
+    transition:
+      opacity calc(var(--ds-anim-duration, 0.55s) * 1.15) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      filter calc(var(--ds-anim-duration, 0.55s) * 1.15) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms),
+      scale calc(var(--ds-anim-duration, 0.55s) * 1.15) cubic-bezier(0.22, 1, 0.36, 1) var(--devora-delay, 0ms);
+  }
+
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-blur-reveal].is-revealed,
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-scroll-reveal].is-revealed,
+  [data-variant="v4"]:not([data-ds-anim="none"]) [data-image-reveal].is-revealed {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+    scale: 1;
+  }
+
+  [data-variant="v4"][data-ds-anim="clip"] [data-scroll-reveal].is-revealed {
+    clip-path: inset(-0.25em 0 -0.25em 0);
+  }
+
+  [data-variant="v4"]:not([data-ds-anim="none"]) .devora-panel-animate {
+    animation: devora-panel-in 0.38s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Top-level @keyframes and @starting-style (must remain unscoped per CSS spec) */
+@keyframes devora-panel-in {
+  from {
+    opacity: 0;
+    filter: blur(4px);
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    filter: none;
+    translate: 0 0;
+  }
+}
+
+@starting-style {
+  [data-variant="v4"] .site-header .site-menu:is(:popover-open, .\:popover-open) {
+    opacity: 0;
+    translate: 0 -8px;
+  }
+}

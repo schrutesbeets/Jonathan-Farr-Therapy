@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Receipt, Video } from 'lucide-react';
 import { AVIATION_LINKS, PRACTICE_CONFIG } from '../data/siteContent';
@@ -10,20 +11,36 @@ export function ServicesPage() {
       <section className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-7 space-y-6">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+            >
               1×1 Online Therapy · ${PRACTICE_CONFIG.sessionFee} /{' '}
               {PRACTICE_CONFIG.sessionMinutes} Minutes · Massachusetts
             </p>
-            <h1 className="fletcher-h1 text-[var(--fletcher-on-pine)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="fletcher-h1 text-[var(--fletcher-on-pine)]"
+            >
               Let’s put your unique story into context.
             </h1>
-            <p className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-2xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-2xl leading-relaxed"
+            >
               I specialize in helping high-achieving adults—including aviation
               professionals—struggling with imposter syndrome, family
               relationships, and performance anxiety stop negative self-talk and
               finally ally with helpful beliefs.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="pt-2 flex flex-wrap gap-4"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -31,7 +48,7 @@ export function ServicesPage() {
                 className="fletcher-btn-primary"
               >
                 <span>Schedule Free 15-Min Consult</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
               <a href="#v3-mentaya-checker" className="fletcher-btn-outline-light">
                 <span>Check OON Benefits</span>
@@ -39,8 +56,12 @@ export function ServicesPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5"
+          >
+            <figure className="v3-media-frame-zoom overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
               <img
                 src={assetUrl('media/studio-mic.jpg')}
                 alt="Vintage metallic condenser microphone under warm stage lighting"
@@ -56,7 +77,10 @@ export function ServicesPage() {
       {/* BAND 2 — Celadon Mist Service & Fee Ledger */}
       <section className="fletcher-band-white ds-section">
         <div className="ds-container grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-          <article className="ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-8 sm:p-10 space-y-5 reveal-on-scroll">
+          <article
+            style={{ '--scroll-stagger': 0 } as CSSProperties}
+            className="v3-card-interactive ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-8 sm:p-10 space-y-5 reveal-on-scroll"
+          >
             <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
               Individual Teletherapy · 55 Minutes
             </p>
@@ -87,12 +111,15 @@ export function ServicesPage() {
                 className="fletcher-btn-outline-dark"
               >
                 <span>Client Portal &amp; Scheduling</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </article>
 
-          <article className="ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-8 sm:p-10 space-y-5 reveal-on-scroll">
+          <article
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="v3-card-interactive ds-card border-[var(--fletcher-border)] bg-[var(--fletcher-mist-alt)]/45 p-8 sm:p-10 space-y-5 reveal-on-scroll"
+          >
             <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
               Introductory Call · 15 Minutes
             </p>
@@ -114,7 +141,7 @@ export function ServicesPage() {
                 className="fletcher-btn-primary"
               >
                 <span>Request Intro Call</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </article>
@@ -139,7 +166,7 @@ export function ServicesPage() {
             </p>
           </div>
 
-          <div className="ds-card border-[var(--fletcher-border-dark)] bg-white p-3 sm:p-5">
+          <div className="ds-card border-[var(--fletcher-border-dark)] bg-white p-3 sm:p-5 reveal-on-scroll">
             <iframe
               src={PRACTICE_CONFIG.mentayaWidgetUrl}
               title="Check Mentaya Out-of-Network Eligibility"
@@ -154,7 +181,7 @@ export function ServicesPage() {
 
       {/* BAND 4 — Who I Work Best With (Alternating 50/50 Fletcher Splits) */}
       <section className="fletcher-band-white border-b border-[var(--fletcher-border)]">
-        <div className="ds-section text-center space-y-2 border-b border-[var(--fletcher-border)]">
+        <div className="ds-section text-center space-y-2 border-b border-[var(--fletcher-border)] reveal-on-scroll">
           <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
             Specialties &amp; Populations
           </p>
@@ -165,7 +192,7 @@ export function ServicesPage() {
 
         {/* Row 1: Aviation Personnel */}
         <article className="fletcher-split-50 border-b border-[var(--fletcher-border)]">
-          <figure className="relative overflow-hidden bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
+          <figure className="v3-split-media relative overflow-clip bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
             <img
               src={assetUrl('media/saab-340.jpg')}
               alt="Red and silver Saab 340 turboprop aircraft on tarmac with ramp marshaller"
@@ -180,7 +207,7 @@ export function ServicesPage() {
           </figure>
 
           <div className="flex items-center justify-center px-6 py-14 sm:px-12 lg:px-16">
-            <div className="max-w-lg space-y-4 reveal-on-scroll">
+            <div className="max-w-lg space-y-4 reveal-on-scroll v3-reveal-from-right">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                 Pilots · Controllers · Flight Attendants
               </p>
@@ -230,7 +257,7 @@ export function ServicesPage() {
         {/* Row 2: Musicians, Performers, Artists, Actors */}
         <article className="fletcher-split-50 border-b border-[var(--fletcher-border)]">
           <div className="order-2 lg:order-1 flex items-center justify-center px-6 py-14 sm:px-12 lg:px-16">
-            <div className="max-w-lg space-y-4 reveal-on-scroll">
+            <div className="max-w-lg space-y-4 reveal-on-scroll v3-reveal-from-left">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                 Stage · Broadcast · Studio
               </p>
@@ -259,7 +286,7 @@ export function ServicesPage() {
                   className="fletcher-btn-primary"
                 >
                   <span>Get Started Now</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
                 </a>
                 <Link to="/v3/blog/promoted" className="fletcher-btn-outline-dark">
                   <span>Read “Promoted *”</span>
@@ -268,7 +295,7 @@ export function ServicesPage() {
             </div>
           </div>
 
-          <figure className="order-1 lg:order-2 relative overflow-hidden bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
+          <figure className="v3-split-media order-1 lg:order-2 relative overflow-clip bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
             <img
               src={assetUrl('media/piano-sheet-music.jpg')}
               alt="Open sheet music on an upright piano"
@@ -282,7 +309,7 @@ export function ServicesPage() {
 
         {/* Row 3: University Students & PhD Candidates */}
         <article className="fletcher-split-50 border-b border-[var(--fletcher-border)]">
-          <figure className="relative overflow-hidden bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
+          <figure className="v3-split-media relative overflow-clip bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
             <img
               src={assetUrl('media/phd-books.jpg')}
               alt="Person standing against a brick wall holding a tall stack of encyclopedia volumes in front of their face"
@@ -294,7 +321,7 @@ export function ServicesPage() {
           </figure>
 
           <div className="flex items-center justify-center px-6 py-14 sm:px-12 lg:px-16">
-            <div className="max-w-lg space-y-4 reveal-on-scroll">
+            <div className="max-w-lg space-y-4 reveal-on-scroll v3-reveal-from-right">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                 Higher Education · Graduate Research
               </p>
@@ -321,7 +348,7 @@ export function ServicesPage() {
         {/* Row 4: Managers, Leaders & Adult Children of Narcissistic Parents */}
         <article className="fletcher-split-50">
           <div className="order-2 lg:order-1 flex items-center justify-center px-6 py-14 sm:px-12 lg:px-16">
-            <div className="max-w-lg space-y-4 reveal-on-scroll">
+            <div className="max-w-lg space-y-4 reveal-on-scroll v3-reveal-from-left">
               <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                 Leadership · Family Dynamics · Boundaries
               </p>
@@ -338,7 +365,7 @@ export function ServicesPage() {
             </div>
           </div>
 
-          <figure className="order-1 lg:order-2 relative overflow-hidden bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
+          <figure className="v3-split-media order-1 lg:order-2 relative overflow-clip bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full">
             <img
               src={assetUrl('media/red-seat-fenway.jpg')}
               alt="Lone red stadium seat standing out in a sea of green seats"

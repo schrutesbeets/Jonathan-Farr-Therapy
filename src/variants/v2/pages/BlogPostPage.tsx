@@ -1,4 +1,4 @@
-import { Fragment, type ReactNode } from 'react';
+import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { Link, useParams } from 'react-router-dom';
 import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
@@ -85,17 +85,24 @@ export function BlogPostPage() {
 
   return (
     <article className="overflow-x-clip">
+      <div className="v2-read-progress" aria-hidden="true" />
       <header className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-6">
           <Link
             to="/v2/blog"
-            className="inline-flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)] hover:text-white underline underline-offset-4"
+            data-hero-enter=""
+            style={{ '--stagger': 0 } as CSSProperties}
+            className="v2-link-interactive inline-flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)] hover:text-white underline underline-offset-4 transition-colors"
           >
-            <ArrowLeft className="w-4 h-4" aria-hidden="true" />
+            <ArrowLeft className="w-4 h-4 v2-icon-l" aria-hidden="true" />
             <span>Back to All Writing</span>
           </Link>
 
-          <div className="flex flex-wrap items-center gap-3 font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-cream)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 1 } as CSSProperties}
+            className="flex flex-wrap items-center gap-3 font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-cream)]"
+          >
             <span>{post.category}</span>
             <span aria-hidden="true">·</span>
             <span>{post.dateLabel}</span>
@@ -103,9 +110,19 @@ export function BlogPostPage() {
             <span>{post.readTime}</span>
           </div>
 
-          <h1 className="font-display type-h2 text-[var(--ds-on-accent)]">{post.title}</h1>
+          <h1
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="font-display type-h2 text-[var(--ds-on-accent)]"
+          >
+            {post.title}
+          </h1>
 
-          <p className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-cream)]">
+          <p
+            data-hero-enter=""
+            style={{ '--stagger': 3 } as CSSProperties}
+            className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-cream)]"
+          >
             Written by Jonathan Farr, LMHC
           </p>
         </div>
@@ -113,7 +130,7 @@ export function BlogPostPage() {
 
       <div className="bg-[var(--meriden-cream)] ds-section">
         <div className="max-w-3xl mx-auto space-y-10">
-          <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)] reveal-on-scroll v2-scroll-media">
             {post.coverVideo ? (
               <AmbientLoopVideo
                 src={post.coverVideo}
@@ -176,7 +193,7 @@ export function BlogPostPage() {
           </div>
 
           {/* Closing Conversion Callout */}
-          <aside className="mt-12 ds-card border-transparent bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] p-8 sm:p-10 space-y-4">
+          <aside className="v2-card-lift mt-12 ds-card border-transparent bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] p-8 sm:p-10 space-y-4 reveal-on-scroll">
             <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)]">
               WORK WITH JONATHAN
             </p>
@@ -195,7 +212,7 @@ export function BlogPostPage() {
                 className="btn-pill-light"
               >
                 <span>Schedule Free 15-Minute Consultation</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </aside>
