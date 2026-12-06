@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, Check, Minus, ShieldCheck } from 'lucide-react';
 import {
   EDUCATION_CREDENTIALS,
@@ -17,17 +18,29 @@ export function AboutPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
           <div className="lg:col-span-7 space-y-6">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               ABOUT JONATHAN FARR, LMHC // SIGNAL OVER NOISE
             </p>
 
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               I was an
               <br />
               imposter, too.
             </h1>
 
-            <div className="space-y-4 font-prose text-base sm:text-lg opacity-95 leading-relaxed max-w-2xl">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="space-y-4 font-prose text-base sm:text-lg opacity-95 leading-relaxed max-w-2xl"
+            >
               <p>
                 I have a bachelor’s degree in film production, but that was the
                 beginning of my own imposter syndrome. Directors had “vision,” I
@@ -63,7 +76,11 @@ export function AboutPage() {
           </div>
 
           {/* Stacked Overlapping Portraits + Vintage 1997 Photo */}
-          <div className="lg:col-span-5 relative space-y-6">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5 relative space-y-6"
+          >
             <div className="relative">
               <div
                 className="hidden sm:block absolute -top-8 -right-6 w-28 h-28 z-0 pointer-events-none"
@@ -75,13 +92,13 @@ export function AboutPage() {
                 />
               </div>
 
-              <figure className="relative z-10 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+              <figure className="v2-media-frame-zoom relative z-10 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
                 <img
                   src={assetUrl('media/jonathan-glasses.jpg')}
                   alt="Jonathan Farr portrait in April 2026 wearing clear-frame glasses and patterned shirt"
                   width={1064}
                   height={1600}
-                  className="w-full h-auto object-cover aspect-[4/5]"
+                  className="w-full h-auto object-cover aspect-[4/5] v2-media-zoom"
                 />
                 <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest">
                   April 2026
@@ -89,14 +106,14 @@ export function AboutPage() {
               </figure>
             </div>
 
-            <figure className="sm:w-3/4 sm:ml-auto overflow-hidden ds-media-frame border-4 border-[var(--meriden-cream)] bg-[var(--meriden-cream)] text-[var(--meriden-espresso)]">
+            <figure className="v2-media-frame-zoom sm:w-3/4 sm:ml-auto overflow-hidden ds-media-frame border-4 border-[var(--meriden-cream)] bg-[var(--meriden-cream)] text-[var(--meriden-espresso)]">
               <img
                 src={assetUrl('media/jonathan-1997.jpg')}
                 alt="Jonathan Farr in 1997 filming with a camera in a college dorm room"
                 width={1600}
                 height={1199}
                 loading="lazy"
-                className="w-full h-auto object-cover aspect-[4/3]"
+                className="w-full h-auto object-cover aspect-[4/3] v2-media-zoom"
               />
               <figcaption className="px-4 py-2.5 font-condensed text-xs uppercase tracking-widest text-[var(--meriden-terracotta)]">
                 Me in 1997, trying to find my “vision”
@@ -109,18 +126,26 @@ export function AboutPage() {
       {/* SECTION 2 — Warm Cream Uniqueness & Clinical Philosophy */}
       <section className="bg-[var(--meriden-cream)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
-          <div className="lg:col-span-5 reveal-on-scroll">
-            <img
-              src={assetUrl('media/jonathan-seated.jpg')}
-              alt="Jonathan Farr seated casually on a chair with boots and plaid shirt"
-              width={1066}
-              height={1600}
-              loading="lazy"
-              className="w-full h-auto ds-media-frame object-cover aspect-[4/5]"
-            />
+          <div
+            style={{ '--scroll-stagger': 0 } as CSSProperties}
+            className="lg:col-span-5 reveal-on-scroll v2-scroll-media"
+          >
+            <div className="v2-media-frame-zoom overflow-hidden ds-media-frame">
+              <img
+                src={assetUrl('media/jonathan-seated.jpg')}
+                alt="Jonathan Farr seated casually on a chair with boots and plaid shirt"
+                width={1066}
+                height={1600}
+                loading="lazy"
+                className="w-full h-auto object-cover aspect-[4/5] v2-media-zoom"
+              />
+            </div>
           </div>
 
-          <div className="lg:col-span-7 space-y-6 reveal-on-scroll">
+          <div
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="lg:col-span-7 space-y-6 reveal-on-scroll"
+          >
             <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
               CLINICAL VOICE &amp; INTEGRATIVE APPROACH
             </p>
@@ -147,7 +172,7 @@ export function AboutPage() {
                 className="btn-pill-vermilion"
               >
                 <span>Schedule a Free 15-Minute Consultation</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </div>
@@ -167,7 +192,10 @@ export function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-            <article className="ds-card border-transparent bg-[var(--meriden-cream)] text-[var(--meriden-espresso)] p-7 sm:p-10 space-y-5 reveal-on-scroll">
+            <article
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v2-card-lift ds-card border-transparent bg-[var(--meriden-cream)] text-[var(--meriden-espresso)] p-7 sm:p-10 space-y-5 reveal-on-scroll"
+            >
               <h3 className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]">
                 I work best with clients who…
               </h3>
@@ -184,7 +212,10 @@ export function AboutPage() {
               </ul>
             </article>
 
-            <article className="ds-card border-white/40 bg-[var(--meriden-terracotta)]/25 text-[var(--ds-on-accent)] p-7 sm:p-10 space-y-5 reveal-on-scroll">
+            <article
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="v2-card-lift ds-card border-white/40 bg-[var(--meriden-terracotta)]/25 text-[var(--ds-on-accent)] p-7 sm:p-10 space-y-5 reveal-on-scroll"
+            >
               <h3 className="font-display-quote text-2xl sm:text-3xl text-[var(--ds-on-accent)]">
                 I’m probably not the therapist for you if…
               </h3>
@@ -206,8 +237,8 @@ export function AboutPage() {
 
       {/* SECTION 4 — Education & Licensure Ledger */}
       <section className="bg-[var(--meriden-cream)] ds-section">
-        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-10 reveal-on-scroll">
-          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[var(--meriden-vermilion)]/20 pb-5">
+        <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-10">
+          <div className="flex flex-wrap items-end justify-between gap-4 border-b-2 border-[var(--meriden-vermilion)]/20 pb-5 reveal-on-scroll">
             <div>
               <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
                 CREDENTIALS &amp; LICENSURE
@@ -229,10 +260,11 @@ export function AboutPage() {
           </div>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 ds-grid-gap">
-            {EDUCATION_CREDENTIALS.map((edu) => (
+            {EDUCATION_CREDENTIALS.map((edu, idx) => (
               <div
                 key={edu.year}
-                className="ds-card border-[var(--meriden-vermilion)]/20 bg-[var(--meriden-cream-tint)]/55 p-6 space-y-1.5"
+                style={{ '--scroll-stagger': idx % 2 } as CSSProperties}
+                className="v2-card-lift ds-card border-[var(--meriden-vermilion)]/20 bg-[var(--meriden-cream-tint)]/55 p-6 space-y-1.5 reveal-on-scroll"
               >
                 <p className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-vermilion)]">
                   {edu.year}

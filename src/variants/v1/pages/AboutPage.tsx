@@ -1,17 +1,36 @@
-import { ArrowUpRight, CheckCircle2, XCircle, ShieldCheck } from 'lucide-react';
+import { useState, type CSSProperties } from 'react';
+import { ShieldCheck } from 'lucide-react';
 import {
-  PRACTICE_CONFIG,
   EDUCATION_CREDENTIALS,
-  FIT_CRITERIA,
+  PRACTICE_CONFIG,
+  V1_MEDIA,
 } from '../data/siteContent';
+import { V1MediaFigure } from '../components/V1MediaLightbox';
+import { V1FitChecker } from '../components/V1FitChecker';
 
 export function AboutPage() {
+  // Ordered chronologically (2001 -> 2003 -> 2014 -> 2017) for the interactive signal timeline
+  const timelineSteps = [...EDUCATION_CREDENTIALS].reverse();
+  const [selectedStepIdx, setSelectedStepIdx] = useState(timelineSteps.length - 1);
+  const activeStep = timelineSteps[selectedStepIdx];
+
+  const aboutGallery = [
+    V1_MEDIA.jonathanGlasses,
+    V1_MEDIA.jonathan1997,
+    V1_MEDIA.jonathanSeated,
+    V1_MEDIA.obanSunset,
+  ];
+
   return (
     <div>
-      {/* Hero / Story Lead */}
+      {/* Hero / Story Lead + Dual Archival Photos */}
       <section className="border-b border-[var(--border-hairline)] ds-section">
-        <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap">
-          <div className="lg:col-span-7 space-y-6 reveal-on-scroll">
+        <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 0 } as CSSProperties}
+            className="lg:col-span-7 space-y-6"
+          >
             <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3 py-1.5 rounded-sm">
               <span>ABOUT JONATHAN FARR, LMHC // SIGNAL VS. NOISE</span>
             </div>
@@ -67,69 +86,149 @@ export function AboutPage() {
             </div>
           </div>
 
-          {/* Credentials & Philosophy Sidebar */}
           <aside
-            aria-label="Credentials and Verification"
-            className="lg:col-span-5 space-y-6 reveal-on-scroll"
+            aria-label="Archival Portraits of Jonathan Farr"
+            data-hero-enter=""
+            style={{ '--stagger': 1 } as CSSProperties}
+            className="lg:col-span-5 space-y-5"
           >
-            <div className="ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-6">
-              <div className="border-b border-[var(--border-hairline)] pb-3 flex items-center justify-between">
-                <h2 className="font-technical text-xs uppercase tracking-widest text-[var(--ink-muted)]">
-                  EDUCATION & LICENSURE
-                </h2>
-                <span className="font-technical text-xs text-[var(--accent-signal)]">
-                  VERIFIED
-                </span>
-              </div>
+            <V1MediaFigure
+              media={V1_MEDIA.jonathanGlasses}
+              gallery={aboutGallery}
+              priority="high"
+              aspectClassName="aspect-[4/5]"
+            />
 
-              <ul className="space-y-4">
-                {EDUCATION_CREDENTIALS.map((item) => (
-                  <li
-                    key={item.year}
-                    className="border-b border-[var(--border-hairline)] pb-3 last:border-b-0 last:pb-0"
-                  >
-                    <p className="font-technical text-xs text-[var(--accent-signal)]">
-                      {item.year}
-                    </p>
-                    <p className="font-semibold text-sm sm:text-base">
-                      {item.credential}
-                    </p>
-                    <p className="text-xs text-[var(--ink-secondary)]">
-                      {item.institution}
-                    </p>
-                  </li>
-                ))}
-              </ul>
+            <V1MediaFigure
+              media={V1_MEDIA.jonathan1997}
+              gallery={aboutGallery}
+              aspectClassName="aspect-[4/3]"
+            />
+          </aside>
+        </div>
+      </section>
 
-              <div className="pt-2 border-t border-[var(--border-hairline)] space-y-2">
-                <a
-                  href={PRACTICE_CONFIG.licenseVerifyUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-1.5 text-xs font-technical uppercase tracking-wider text-[var(--ink-primary)] hover:text-[var(--accent-signal)] underline underline-offset-4"
-                >
-                  <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                  <span>
-                    Verify License #{PRACTICE_CONFIG.licenseNumber} on Mass.gov
-                  </span>
-                </a>
-                <p className="text-xs text-[var(--ink-muted)]">
-                  Under “License Board,” choose “Board of Registration of Allied
-                  Mental Health and Human Services Professions” and search
-                  Jonathan Farr.
-                </p>
-              </div>
+      {/* Interactive Career Signal Timeline (2001 -> 2003 -> 2014 -> 2017) */}
+      <section className="border-b border-[var(--border-hairline)] bg-[var(--surface-card)] ds-section">
+        <div className="ds-container space-y-8">
+          <div className="flex flex-wrap items-end justify-between gap-4 reveal-on-scroll">
+            <div className="space-y-3">
+              <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
+                EDUCATION &amp; LICENSURE // SIGNAL TIMELINE
+              </p>
+              <h2 className="heading-section font-bold">
+                From film set PA to Massachusetts LMHC.
+              </h2>
             </div>
 
-            {/* Brief Highlight: What Therapy With Jonathan Actually Feels Like */}
+            <a
+              href={PRACTICE_CONFIG.licenseVerifyUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 text-xs font-technical uppercase tracking-wider text-[var(--ink-primary)] hover:text-[var(--accent-signal)] underline underline-offset-4"
+            >
+              <ShieldCheck className="w-4 h-4" aria-hidden="true" />
+              <span>
+                Verify License #{PRACTICE_CONFIG.licenseNumber} on Mass.gov
+              </span>
+            </a>
+          </div>
+
+          {/* Year Selector Track */}
+          <div
+            className="grid grid-cols-2 sm:grid-cols-4 gap-3 reveal-on-scroll"
+            role="group"
+            aria-label="Select career milestone year"
+          >
+            {timelineSteps.map((step, idx) => {
+              const isSelected = idx === selectedStepIdx;
+              return (
+                <button
+                  key={step.year}
+                  type="button"
+                  aria-pressed={isSelected}
+                  onClick={() => setSelectedStepIdx(idx)}
+                  className={`ds-card p-4 text-left transition-colors cursor-pointer ${
+                    isSelected
+                      ? 'border-[var(--accent-signal)] bg-[var(--surface-dark)] text-[var(--surface-dark-ink)]'
+                      : 'border-[var(--border-hairline)] bg-[var(--surface-bg)] text-[var(--ink-primary)] hover:border-[var(--ink-primary)]'
+                  }`}
+                >
+                  <span
+                    className={`font-technical text-xs block ${
+                      isSelected
+                        ? 'text-[var(--accent-signal)]'
+                        : 'text-[var(--ink-muted)]'
+                    }`}
+                  >
+                    {step.year}
+                  </span>
+                  <span className="font-semibold text-sm block mt-1 leading-snug">
+                    {step.credential}
+                  </span>
+                </button>
+              );
+            })}
+          </div>
+
+          {/* Selected Milestone Detail Readout */}
+          <div
+            aria-live="polite"
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-6 sm:p-8 grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll"
+          >
+            <div className="lg:col-span-5 space-y-2 border-b lg:border-b-0 lg:border-r border-[var(--border-hairline)] pb-4 lg:pb-0 lg:pr-6">
+              <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
+                {activeStep.stageLabel} · {activeStep.year}
+              </p>
+              <h3 className="text-xl sm:text-2xl font-bold">
+                {activeStep.credential}
+              </h3>
+              <p className="text-sm font-medium text-[var(--ink-secondary)]">
+                {activeStep.institution}
+              </p>
+            </div>
+
+            <div className="lg:col-span-7 space-y-3">
+              <p className="text-base text-[var(--ink-primary)] leading-relaxed">
+                {activeStep.signalBeat}
+              </p>
+              <p className="text-xs text-[var(--ink-muted)]">
+                Verification note: On Mass.gov, choose “Board of Registration of
+                Allied Mental Health and Human Services Professions” and search
+                Jonathan Farr.
+              </p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* Clinical Voice Split with Portrait & Atmospheric Photo */}
+      <section className="border-b border-[var(--border-hairline)] ds-section">
+        <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
+          <div
+            style={{ '--scroll-stagger': 0 } as CSSProperties}
+            className="lg:col-span-5 reveal-on-scroll v1-scroll-media"
+          >
+            <V1MediaFigure
+              media={V1_MEDIA.jonathanSeated}
+              gallery={aboutGallery}
+              aspectClassName="aspect-[4/5]"
+            />
+          </div>
+
+          <div
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="lg:col-span-7 space-y-6 reveal-on-scroll"
+          >
             <div className="ds-card border-[var(--border-hairline)] bg-[var(--surface-dark)] text-[var(--surface-dark-ink)] p-6 sm:p-8 space-y-4">
               <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
                 HOW I WORK // WHY CLIENTS STAY
               </p>
-              <h2 className="text-xl font-bold">
+              <h2 className="text-2xl sm:text-3xl font-bold">
                 Colorful, direct, and grounded in what you actually value.
               </h2>
-              <p className="text-sm text-[var(--surface-dark-muted)] leading-relaxed">
+              <p className="text-sm sm:text-base text-[var(--surface-dark-muted)] leading-relaxed">
                 Therapy with me isn’t passive nodding. I reflect your story back
                 to you in my own words and colorful illustrations—comparisons
                 that often make clients laugh and immediately dial down anxiety.
@@ -138,85 +237,33 @@ export function AboutPage() {
                 daily behaviors back to the values that actually sustain you.
               </p>
             </div>
-          </aside>
+
+            <V1MediaFigure
+              media={V1_MEDIA.obanSunset}
+              gallery={aboutGallery}
+              aspectClassName="aspect-[16/9]"
+            />
+          </div>
         </div>
       </section>
 
-      {/* Client Fit Matrix ("I work best with..." vs "Probably not the therapist for you if...") */}
+      {/* Interactive Mutual Fit Diagnostic */}
       <section className="ds-section">
         <div className="ds-container space-y-10">
           <div className="max-w-2xl space-y-3 reveal-on-scroll">
             <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
-              MUTUAL FIT DIAGNOSTIC
+              INTERACTIVE MUTUAL FIT DIAGNOSTIC
             </p>
             <h2 className="heading-section font-bold">
               Is this the right room for you?
             </h2>
+            <p className="text-[var(--ink-secondary)]">
+              Check what sounds true for you to see how our working style lines
+              up before booking.
+            </p>
           </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-            <article className="ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-5 reveal-on-scroll">
-              <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] pb-4">
-                <CheckCircle2
-                  className="w-5 h-5 text-[var(--accent-signal)]"
-                  aria-hidden="true"
-                />
-                <h3 className="text-lg font-bold">
-                  I work best with clients who…
-                </h3>
-              </div>
-              <ul className="space-y-3 text-sm sm:text-base text-[var(--ink-secondary)]">
-                {FIT_CRITERIA.bestWith.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span
-                      className="font-technical text-xs text-[var(--accent-signal)] mt-1"
-                      aria-hidden="true"
-                    >
-                      [+]
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-
-            <article className="ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-6 sm:p-8 space-y-5 reveal-on-scroll">
-              <div className="flex items-center gap-2.5 border-b border-[var(--border-hairline)] pb-4">
-                <XCircle
-                  className="w-5 h-5 text-[var(--ink-muted)]"
-                  aria-hidden="true"
-                />
-                <h3 className="text-lg font-bold">
-                  I’m probably not the therapist for you if…
-                </h3>
-              </div>
-              <ul className="space-y-3 text-sm sm:text-base text-[var(--ink-secondary)]">
-                {FIT_CRITERIA.notForYouIf.map((point) => (
-                  <li key={point} className="flex items-start gap-3">
-                    <span
-                      className="font-technical text-xs text-[var(--ink-muted)] mt-1"
-                      aria-hidden="true"
-                    >
-                      [–]
-                    </span>
-                    <span>{point}</span>
-                  </li>
-                ))}
-              </ul>
-            </article>
-          </div>
-
-          <div className="pt-4">
-            <a
-              href={PRACTICE_CONFIG.bookingUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="v1-btn-primary"
-            >
-              <span>Schedule a Free 15-Minute Consultation</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
-            </a>
-          </div>
+          <V1FitChecker />
         </div>
       </section>
     </div>

@@ -1,3 +1,59 @@
+/* Top-level CSS Custom Properties & Keyframes for V1 (unscoped per CSS spec) */
+@property --v1-fade-start {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@property --v1-fade-end {
+  syntax: "<length>";
+  inherits: false;
+  initial-value: 0px;
+}
+
+@keyframes v1-reveal-fade-start {
+  to {
+    --v1-fade-start: var(--v1-fade-size, 2.5rem);
+  }
+}
+
+@keyframes v1-hide-fade-end {
+  from {
+    --v1-fade-end: var(--v1-fade-size, 2.5rem);
+  }
+}
+
+@keyframes v1-scroll-progress {
+  from {
+    transform: scaleX(0);
+  }
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@keyframes v1-panel-enter {
+  from {
+    opacity: 0;
+    translate: 0 8px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
+@keyframes v1-hero-enter {
+  from {
+    opacity: 0;
+    translate: 0 10px;
+  }
+  to {
+    opacity: 1;
+    translate: 0 0;
+  }
+}
+
 /* Scoped Variant 01 (Braun / Editorial Minimal Grid) Styles */
 [data-variant="v1"] {
   --surface-bg: #f6f5f1;
@@ -153,11 +209,372 @@
   transform: scale(0.98);
 }
 
-/* Native <details> indicator refinement per HTML disclosure guidelines */
+/* Header Reading Progress Hairline (CSS Scroll-Driven progressive enhancement) */
+[data-variant="v1"] .v1-scroll-progress {
+  position: absolute;
+  inset-inline: 0;
+  inset-block-end: 0;
+  block-size: 2px;
+  background-color: var(--accent-signal);
+  transform-origin: left center;
+  transform: scaleX(0);
+  pointer-events: none;
+  opacity: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @supports (animation-timeline: scroll()) {
+    [data-variant="v1"] .v1-scroll-progress {
+      opacity: 1;
+      animation: v1-scroll-progress linear both;
+      animation-timeline: scroll(root);
+    }
+  }
+}
+
+/* Braun Editorial Photos */
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v1"] .v1-figure-img {
+    transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  [data-variant="v1"] .v1-figure-trigger:hover .v1-figure-img,
+  [data-variant="v1"] .v1-figure-trigger:focus-visible .v1-figure-img {
+    transform: scale(1.03);
+  }
+}
+
+[data-variant="v1"] .v1-pillar-card {
+  transition: border-color 0.2s ease;
+}
+
+[data-variant="v1"] .v1-pillar-card:hover {
+  border-top-color: var(--accent-signal);
+}
+
+/* Native <dialog> Photo Lightbox */
+[data-variant="v1"] .v1-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(94vw, 62rem);
+  max-width: 62rem;
+  max-height: 92vh;
+  border: 1px solid var(--border-hairline);
+  border-radius: var(--ds-card-radius, 0px);
+  background-color: var(--surface-bg);
+  color: var(--ink-primary);
+  box-shadow: 0 28px 70px -18px rgba(0, 0, 0, 0.45);
+  overflow: auto;
+}
+
+[data-variant="v1"] .v1-dialog::backdrop {
+  background-color: rgba(20, 20, 19, 0.72);
+  backdrop-filter: blur(3px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v1"] .v1-dialog {
+    transition:
+      opacity 0.22s ease,
+      transform 0.22s ease,
+      display 0.22s allow-discrete,
+      overlay 0.22s allow-discrete;
+  }
+
+  [data-variant="v1"] .v1-dialog[open] {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+
+  @starting-style {
+    [data-variant="v1"] .v1-dialog[open] {
+      opacity: 0;
+      transform: translateY(8px) scale(0.985);
+    }
+  }
+}
+
+[data-variant="v1"] .v1-dialog-close-btn,
+[data-variant="v1"] .v1-dialog-icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.375rem;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  text-transform: uppercase;
+  letter-spacing: var(--ds-accent-ls, 0.08em);
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-bg);
+  color: var(--ink-primary);
+  padding: 0.4rem 0.75rem;
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-dialog-icon-btn {
+  padding: 0.4rem 0.5rem;
+}
+
+[data-variant="v1"] .v1-dialog-close-btn:hover,
+[data-variant="v1"] .v1-dialog-icon-btn:hover,
+[data-variant="v1"] .v1-dialog-close-btn:focus-visible,
+[data-variant="v1"] .v1-dialog-icon-btn:focus-visible {
+  background-color: var(--accent-signal);
+  border-color: var(--accent-signal);
+  color: var(--ds-on-accent, #ffffff);
+}
+
+/* Tactile Braun Range Slider */
+[data-variant="v1"] .v1-range {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 6px;
+  background: color-mix(in oklab, currentColor 22%, transparent);
+  border-radius: 0;
+  outline: none;
+  cursor: pointer;
+}
+
+[data-variant="v1"] .v1-range::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 18px;
+  height: 24px;
+  background-color: var(--accent-signal);
+  border: 2px solid var(--surface-bg);
+  border-radius: 2px;
+  cursor: grab;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-range::-moz-range-thumb {
+  width: 18px;
+  height: 24px;
+  background-color: var(--accent-signal);
+  border: 2px solid var(--surface-bg);
+  border-radius: 2px;
+  cursor: grab;
+  transition: transform 0.12s ease, background-color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-range:focus-visible {
+  outline: 2px solid var(--accent-signal);
+  outline-offset: 6px;
+}
+
+/* Tactile Filter Pills & Dark Chassis Segment Buttons */
+[data-variant="v1"] .v1-filter-pill {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  letter-spacing: var(--ds-accent-ls, 0.08em);
+  text-transform: uppercase;
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--surface-bg);
+  color: var(--ink-secondary);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-filter-pill:hover,
+[data-variant="v1"] .v1-filter-pill:focus-visible {
+  border-color: var(--ink-primary);
+  color: var(--ink-primary);
+}
+
+[data-variant="v1"] .v1-filter-pill.is-active {
+  background-color: var(--ink-primary);
+  border-color: var(--ink-primary);
+  color: var(--surface-bg);
+}
+
+[data-variant="v1"] .v1-segment-btn {
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: var(--ds-accent-ls, 0.08em);
+  text-transform: uppercase;
+  padding: 0.42rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--surface-dark-ink) 22%, transparent);
+  background-color: transparent;
+  color: var(--surface-dark-muted);
+  cursor: pointer;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-segment-btn:hover,
+[data-variant="v1"] .v1-segment-btn:focus-visible {
+  border-color: var(--surface-dark-ink);
+  color: var(--surface-dark-ink);
+}
+
+[data-variant="v1"] .v1-segment-btn.is-active {
+  background-color: var(--accent-signal);
+  border-color: var(--accent-signal);
+  color: var(--ds-on-accent, #ffffff);
+}
+
+/* Accessible Single-Row Scrollable Tabs with Edge Fade Hints */
+[data-variant="v1"] .v1-tablist {
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 0.5rem;
+  overflow-x: auto;
+  scrollbar-width: none;
+  border-bottom: 1px solid var(--border-hairline);
+  scroll-snap-type: inline proximity;
+  --v1-fade-size: 2.5rem;
+  scroll-padding-inline: var(--v1-fade-size);
+  mask:
+    linear-gradient(black, black) no-clip subtract,
+    linear-gradient(to right, black, transparent) 0 0 / var(--v1-fade-start) 100% no-repeat no-clip,
+    linear-gradient(to right, transparent, black) 100% 0 / var(--v1-fade-end) 100% no-repeat no-clip;
+}
+
+[data-variant="v1"] .v1-tablist::-webkit-scrollbar {
+  display: none;
+}
+
+@supports (animation-timeline: scroll()) {
+  [data-variant="v1"] .v1-tablist {
+    animation: v1-reveal-fade-start linear both, v1-hide-fade-end linear both;
+    animation-timeline: scroll(self inline);
+    animation-range: 0 var(--v1-fade-size), calc(100% - var(--v1-fade-size)) 100%;
+  }
+}
+
+@supports not (animation-timeline: scroll()) {
+  [data-variant="v1"] .v1-tablist {
+    transition: --v1-fade-start 0.2s, --v1-fade-end 0.2s;
+  }
+
+  [data-variant="v1"] .v1-tablist.more-start {
+    --v1-fade-start: var(--v1-fade-size);
+  }
+
+  [data-variant="v1"] .v1-tablist.more-end {
+    --v1-fade-end: var(--v1-fade-size);
+  }
+}
+
+[data-variant="v1"] .v1-tab {
+  position: relative;
+  flex: none;
+  scroll-snap-align: start;
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  letter-spacing: var(--ds-accent-ls, 0.08em);
+  text-transform: uppercase;
+  padding: 0.85rem 1.15rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink-secondary);
+  cursor: pointer;
+  white-space: nowrap;
+  transition: color 0.15s ease;
+}
+
+[data-variant="v1"] .v1-tab:hover,
+[data-variant="v1"] .v1-tab:focus-visible {
+  color: var(--ink-primary);
+}
+
+/* Indicator uses border-block-end on ::after (safe in forced-colors mode, no layout shift) */
+[data-variant="v1"] .v1-tab[aria-selected="true"] {
+  color: var(--ink-primary);
+}
+
+[data-variant="v1"] .v1-tab[aria-selected="true"]::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 0;
+  border-block-end: 3px solid var(--accent-signal);
+}
+
+[data-variant="v1"] .v1-tabpanels {
+  display: grid;
+}
+
+[data-variant="v1"] .v1-tabpanel {
+  grid-area: 1 / 1;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v1"] .v1-panel-animate {
+    animation: v1-panel-enter 0.28s cubic-bezier(0.22, 1, 0.36, 1) both;
+  }
+}
+
+/* Native <details> indicator refinement & progressive-enhancement smooth height transition */
 [data-variant="v1"] details > summary {
   list-style: none;
 }
 
 [data-variant="v1"] details > summary::-webkit-details-marker {
   display: none;
+}
+
+[data-variant="v1"] .v1-faq-details::details-content {
+  interpolate-size: allow-keywords;
+  overflow: clip;
+  contain: layout;
+}
+
+[data-variant="v1"] .v1-faq-details:not([open])::details-content {
+  block-size: 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v1"] .v1-faq-details::details-content {
+    transition: block-size, content-visibility, display;
+    transition-duration: 0.28s;
+    transition-timing-function: ease-in-out;
+    transition-behavior: allow-discrete;
+  }
+}
+
+/* ==========================================================================
+   V1 Precision Register & Aperture Unmask Scroll Motion
+   ========================================================================== */
+
+[data-variant="v1"] [data-hero-enter] {
+  opacity: 1;
+  translate: 0 0;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  [data-variant="v1"]:not([data-ds-anim="none"]) [data-hero-enter] {
+    animation: v1-hero-enter calc(var(--ds-anim-duration, 0.55s) * 0.88) cubic-bezier(0.2, 0.9, 0.3, 1) calc(var(--stagger, 0) * 55ms) both;
+  }
+
+  [data-variant="v1"] [data-hero-enter].hero-enter-reset {
+    animation: none !important;
+  }
+
+  /* V1 Precision Register & Aperture Unmask (brisk, crisp) */
+  [data-variant="v1"][data-ds-anim="clip"] .reveal-on-scroll.js-reveal-pending {
+    opacity: 0;
+    translate: 0 18px;
+    clip-path: inset(0 0 16% 0);
+  }
+
+  [data-variant="v1"]:not([data-ds-anim="none"]) .reveal-on-scroll.v1-scroll-media.js-reveal-pending {
+    opacity: 0;
+    scale: 0.965;
+    clip-path: inset(0 0 12% 0);
+  }
+
+  [data-variant="v1"] .reveal-on-scroll.js-reveal-visible {
+    --reveal-stagger-step: 65ms;
+    transition-duration: calc(var(--ds-anim-duration, 0.55s) * 0.9);
+    transition-timing-function: cubic-bezier(0.2, 0.9, 0.3, 1);
+  }
+
+  [data-variant="v1"][data-ds-anim="clip"] .reveal-on-scroll.js-reveal-visible {
+    clip-path: inset(-0.35em -0.35em -0.35em -0.35em);
+  }
+
+  [data-variant="v1"]:not([data-ds-anim="none"]) .reveal-on-scroll.v1-scroll-media.js-reveal-visible {
+    clip-path: inset(-0.25em -0.25em -0.25em -0.25em);
+  }
 }

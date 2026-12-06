@@ -7,11 +7,13 @@ export function SwitcherHub() {
   const [v1Custom, setV1Custom] = useState(false);
   const [v2Custom, setV2Custom] = useState(false);
   const [v3Custom, setV3Custom] = useState(false);
+  const [v4Custom, setV4Custom] = useState(false);
 
   useEffect(() => {
     setV1Custom(hasCustomSettings('v1'));
     setV2Custom(hasCustomSettings('v2'));
     setV3Custom(hasCustomSettings('v3'));
+    setV4Custom(hasCustomSettings('v4'));
   }, []);
 
   return (
@@ -97,6 +99,30 @@ export function SwitcherHub() {
                 <span aria-hidden="true">→</span>
               </Link>
               <span className="switcher-path-meta">Route: /v3 · Independent Design System</span>
+            </div>
+          </article>
+
+          <article className="switcher-card">
+            <div>
+              <div className="switcher-chip-row">
+                <span className="switcher-chip">Variation 04 · Devora</span>
+                <span className={`switcher-chip ${v4Custom ? 'is-custom' : ''}`}>
+                  {v4Custom ? 'Customized' : 'Default Theme'}
+                </span>
+              </div>
+              <h2>Warm Linen, Deep Navy &amp; Burnt Umber</h2>
+              <p className="switcher-card-desc">
+                Architectural Onest typography, crisp white and warm linen
+                alternating bands, midnight navy interactive tabs, burnt umber
+                accents, and an inset atmospheric footer banner.
+              </p>
+            </div>
+            <div className="switcher-card-footer">
+              <Link className="switcher-button" to="/v4">
+                <span>Launch Variation 04</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <span className="switcher-path-meta">Route: /v4 · Independent Design System</span>
             </div>
           </article>
         </div>

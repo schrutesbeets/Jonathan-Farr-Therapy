@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { assetUrl } from '../../../lib/assetUrl';
 
 interface ShapeProps {
@@ -109,54 +110,69 @@ export function MeridenMosaicStrip() {
     >
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5">
         <div
-          className="aspect-square flex items-center justify-center p-8"
-          style={{ backgroundColor: 'var(--meriden-marigold)' }}
+          className="v2-mosaic-tile aspect-square flex items-center justify-center p-8 reveal-on-scroll"
+          style={{
+            backgroundColor: 'var(--meriden-marigold)',
+            '--scroll-stagger': 0,
+          } as CSSProperties}
         >
           <StarburstShape
             color="var(--meriden-vermilion)"
-            className="w-3/4 h-3/4"
+            className="w-3/4 h-3/4 v2-mosaic-shape"
           />
         </div>
 
-        <div className="aspect-square overflow-hidden">
+        <div
+          className="v2-media-frame-zoom aspect-square overflow-hidden reveal-on-scroll v2-scroll-media"
+          style={{ '--scroll-stagger': 0.7 } as CSSProperties}
+        >
           <img
             src={assetUrl('media/red-seat-fenway.jpg')}
             alt="One bright red stadium seat standing out among rows of green seats"
             width={1600}
             height={1063}
             loading="lazy"
-            className="w-full h-full object-cover transition-transform duration-500 hover:scale-105"
+            className="w-full h-full object-cover v2-media-zoom"
           />
         </div>
 
         <div
-          className="aspect-square flex items-center justify-center p-8"
-          style={{ backgroundColor: 'var(--meriden-vermilion)' }}
+          className="v2-mosaic-tile aspect-square flex items-center justify-center p-8 reveal-on-scroll"
+          style={{
+            backgroundColor: 'var(--meriden-vermilion)',
+            '--scroll-stagger': 1.4,
+          } as CSSProperties}
         >
           <GeometricRingShape
             color="var(--meriden-sky)"
-            className="w-3/4 h-3/4"
+            className="w-3/4 h-3/4 v2-mosaic-shape"
           />
         </div>
 
-        <div className="aspect-square overflow-hidden">
+        <div
+          className="v2-media-frame-zoom aspect-square overflow-hidden reveal-on-scroll v2-scroll-media"
+          style={{ '--scroll-stagger': 2.1 } as CSSProperties}
+        >
           <img
             src={assetUrl('media/discovery-flight.jpg')}
             alt="Jonathan Farr wearing aviation headset and sunglasses inside cockpit during a discovery flight"
             width={1600}
             height={1200}
             loading="lazy"
-            className="w-full h-full object-cover object-top transition-transform duration-500 hover:scale-105"
+            className="w-full h-full object-cover object-top v2-media-zoom"
           />
         </div>
 
         <div
-          className="aspect-square hidden sm:flex items-center justify-center p-8 sm:col-span-2 lg:col-span-1"
-          style={{ backgroundColor: 'var(--meriden-butter)' }}
+          className="v2-mosaic-tile aspect-square hidden sm:flex items-center justify-center p-8 sm:col-span-2 lg:col-span-1 reveal-on-scroll"
+          style={{
+            backgroundColor: 'var(--meriden-butter)',
+            '--scroll-stagger': 2.8,
+          } as CSSProperties}
         >
           <ScallopBadgeShape
             color="var(--meriden-marigold)"
-            className="w-3/4 h-3/4"
+            className="w-3/4 h-3/4 v2-mosaic-shape"
           />
         </div>
       </div>

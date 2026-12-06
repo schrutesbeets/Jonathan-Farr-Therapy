@@ -52,9 +52,9 @@ export function buildCssVars(
   } as const;
 
   const animRangeMap = {
-    slow: '42%',
-    medium: '30%',
-    fast: '18%',
+    slow: '30%',
+    medium: '22%',
+    fast: '14%',
   } as const;
 
   const onAccent = readableOnColor(colors.accentPrimary);
@@ -149,26 +149,52 @@ export function buildCssVars(
     };
   }
 
-  const cypressIsLight = relativeLuminance(colors.inkSecondary) > 0.45;
-  const onPine = inkIsLight ? colors.inkPrimary : colors.pageBg;
-  const pineSurface = inkIsLight ? colors.surfaceAlt : colors.inkPrimary;
-  const onCypress = cypressIsLight ? '#141413' : colors.pageBg;
+  if (variantId === 'v3') {
+    const cypressIsLight = relativeLuminance(colors.inkSecondary) > 0.45;
+    const onPine = inkIsLight ? colors.inkPrimary : colors.pageBg;
+    const pineSurface = inkIsLight ? colors.surfaceAlt : colors.inkPrimary;
+    const onCypress = cypressIsLight ? '#141413' : colors.pageBg;
+
+    return {
+      ...sharedVars,
+      '--fletcher-mist': colors.pageBg,
+      '--fletcher-mist-alt': colors.surfaceAlt,
+      '--fletcher-pine': pineSurface,
+      '--fletcher-on-pine': onPine,
+      '--fletcher-on-pine-muted': `color-mix(in oklab, ${onPine} 74%, ${pineSurface})`,
+      '--fletcher-cypress': colors.inkSecondary,
+      '--fletcher-on-cypress': onCypress,
+      '--fletcher-on-cypress-muted': `color-mix(in oklab, ${onCypress} 78%, ${colors.inkSecondary})`,
+      '--fletcher-rust': colors.accentPrimary,
+      '--fletcher-oxblood': colors.accentSecondary,
+      '--fletcher-on-rust': onAccent,
+      '--fletcher-border': colors.accentSoft,
+      '--fletcher-border-dark': `color-mix(in oklab, ${onPine} 22%, transparent)`,
+      '--font-display': headingStack,
+      '--font-prose': bodyStack,
+      '--font-meta': accentStack,
+    };
+  }
 
   return {
     ...sharedVars,
-    '--fletcher-mist': colors.pageBg,
-    '--fletcher-mist-alt': colors.surfaceAlt,
-    '--fletcher-pine': pineSurface,
-    '--fletcher-on-pine': onPine,
-    '--fletcher-on-pine-muted': `color-mix(in oklab, ${onPine} 74%, ${pineSurface})`,
-    '--fletcher-cypress': colors.inkSecondary,
-    '--fletcher-on-cypress': onCypress,
-    '--fletcher-on-cypress-muted': `color-mix(in oklab, ${onCypress} 78%, ${colors.inkSecondary})`,
-    '--fletcher-rust': colors.accentPrimary,
-    '--fletcher-oxblood': colors.accentSecondary,
-    '--fletcher-on-rust': onAccent,
-    '--fletcher-border': colors.accentSoft,
-    '--fletcher-border-dark': `color-mix(in oklab, ${onPine} 22%, transparent)`,
+    '--devora-white': colors.pageBg,
+    '--devora-linen': colors.surfaceAlt,
+    '--devora-pearl': colors.accentSoft,
+    '--devora-ink': colors.inkPrimary,
+    '--devora-ink-muted': colors.inkSecondary,
+    '--devora-umber': colors.accentPrimary,
+    '--devora-umber-deep': `color-mix(in oklab, ${colors.accentPrimary} 80%, #140504)`,
+    '--devora-on-umber': onAccent,
+    '--devora-navy': colors.accentSecondary,
+    '--devora-navy-deep': `color-mix(in oklab, ${colors.accentSecondary} 72%, ${colors.inkPrimary})`,
+    '--devora-on-navy': onSecondaryAccent,
+    '--devora-on-navy-muted': `color-mix(in oklab, ${onSecondaryAccent} 74%, ${colors.accentSecondary})`,
+    '--devora-border': `color-mix(in oklab, ${colors.inkPrimary} 14%, transparent)`,
+    '--devora-border-strong': `color-mix(in oklab, ${colors.inkPrimary} 22%, transparent)`,
+    '--devora-border-dark': `color-mix(in oklab, ${onSecondaryAccent} 18%, transparent)`,
+    '--devora-card-gradient': `linear-gradient(180deg, ${colors.accentSecondary} 0%, ${colors.accentPrimary} 100%)`,
+    '--devora-card-gradient-diag': `linear-gradient(135deg, ${colors.accentPrimary} 0%, ${colors.accentSecondary} 100%)`,
     '--font-display': headingStack,
     '--font-prose': bodyStack,
     '--font-meta': accentStack,

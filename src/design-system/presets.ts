@@ -24,7 +24,7 @@ export const V1_DEFAULT_SETTINGS: DesignSystemSettings = {
     accentSoft: '#dddbd3',
   },
   animations: {
-    style: 'none',
+    style: 'clip',
     speed: 'medium',
     ambientMotion: true,
   },
@@ -165,16 +165,73 @@ export const V3_DEFAULT_SETTINGS: DesignSystemSettings = {
   },
 };
 
+export const V4_DEFAULT_SETTINGS: DesignSystemSettings = {
+  fonts: {
+    headingFamily: 'Onest',
+    headingWeight: '400',
+    headingScale: 1,
+    headingLineHeight: 1.06,
+    headingLetterSpacing: -0.04,
+    headingTransform: 'none',
+    bodyFamily: 'Onest',
+    bodySize: 17,
+    bodyLineHeight: 1.55,
+    accentFamily: 'Onest',
+    accentLetterSpacing: 0.02,
+  },
+  colors: {
+    pageBg: '#ffffff',
+    surfaceAlt: '#f4eee7',
+    accentPrimary: '#84372d',
+    accentSecondary: '#102a3a',
+    inkPrimary: '#00131f',
+    inkSecondary: '#3d4f5c',
+    accentSoft: '#e4dacf',
+  },
+  animations: {
+    style: 'slide',
+    speed: 'medium',
+    ambientMotion: true,
+  },
+  spacing: {
+    pageMaxWidth: 1360,
+    siteMargin: 32,
+    sectionPaddingY: 112,
+    elementGap: 24,
+  },
+  buttons: {
+    shape: 'rounded',
+    fillStyle: 'solid',
+    borderWidth: 1,
+    paddingScale: 'medium',
+    textTransform: 'none',
+  },
+  forms: {
+    fieldStyle: 'outlined',
+    fieldRadius: 10,
+    borderWidth: 1,
+    fieldSpacing: 16,
+    labelTransform: 'none',
+  },
+  surfaces: {
+    cardRadius: 20,
+    borderWidth: 1,
+    elevation: 'none',
+  },
+};
+
 const DEFAULT_SETTINGS_BY_VARIANT: Record<VariantId, DesignSystemSettings> = {
   v1: V1_DEFAULT_SETTINGS,
   v2: V2_DEFAULT_SETTINGS,
   v3: V3_DEFAULT_SETTINGS,
+  v4: V4_DEFAULT_SETTINGS,
 };
 
 const VARIANT_LABELS: Record<VariantId, string> = {
   v1: 'Variation 01 · Editorial & Minimal Grid',
   v2: 'Variation 02 · Bold & Dynamic Editorial',
   v3: 'Variation 03 · Fletcher Dark & Celadon',
+  v4: 'Variation 04 · Devora Modern',
 };
 
 export function getDefaultSettings(variantId: VariantId): DesignSystemSettings {
@@ -210,6 +267,12 @@ export const FONT_PACKS: readonly FontPack[] = [
     name: 'Fletcher Atelier',
     subtitle: 'Unna + DM Sans',
     fonts: { ...V3_DEFAULT_SETTINGS.fonts },
+  },
+  {
+    id: 'devora-modern',
+    name: 'Devora Modern',
+    subtitle: 'Onest Architectural',
+    fonts: { ...V4_DEFAULT_SETTINGS.fonts },
   },
   {
     id: 'swiss-neo-grotesk',
@@ -294,6 +357,11 @@ export const COLOR_PALETTES: readonly ColorPalettePreset[] = [
     id: 'fletcher-mineral',
     name: 'Fletcher Mineral',
     colors: { ...V3_DEFAULT_SETTINGS.colors },
+  },
+  {
+    id: 'devora-linen-umber',
+    name: 'Devora Linen & Umber',
+    colors: { ...V4_DEFAULT_SETTINGS.colors },
   },
   {
     id: 'nordic-forest',

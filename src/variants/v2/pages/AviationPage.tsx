@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { ArrowUpRight, ExternalLink, FileCheck2, Plane } from 'lucide-react';
 import {
   AVIATION_FAQS,
@@ -41,22 +42,38 @@ export function AviationPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-7 space-y-6">
-            <div className="inline-flex items-center gap-2 font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="inline-flex items-center gap-2 font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               <Plane className="w-4 h-4" aria-hidden="true" />
               <span>PILOTS · AIR TRAFFIC CONTROL SPECIALISTS · FLIGHT ATTENDANTS</span>
             </div>
 
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               Pilots are
               <br />
               people, too.
             </h1>
 
-            <p className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-cream)]"
+            >
               You don’t have to choose between your career and your health.
             </p>
 
-            <p className="font-prose text-base sm:text-lg opacity-95 max-w-2xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="font-prose text-base sm:text-lg opacity-95 max-w-2xl leading-relaxed"
+            >
               Flying is a core part of your identity—and your livelihood.
               Whether you’ve been thinking about therapy while worried it could
               ground you, your medical application got deferred and you need a
@@ -65,7 +82,11 @@ export function AviationPage() {
               who knows your world.
             </p>
 
-            <div className="pt-2">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 4 } as CSSProperties}
+              className="pt-2"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -73,19 +94,23 @@ export function AviationPage() {
                 className="btn-pill-light"
               >
                 <span>Schedule Free 15-Minute Consultation</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5"
+          >
+            <figure className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
               <img
                 src={assetUrl('media/discovery-flight.jpg')}
                 alt="Jonathan Farr inside small aircraft cockpit wearing David Clark headset during a discovery flight"
                 width={1600}
                 height={1200}
-                className="w-full h-auto aspect-[4/3] object-cover object-top"
+                className="w-full h-auto aspect-[4/3] object-cover object-top v2-media-zoom"
               />
               <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest">
                 Me on a discovery flight from Minuteman Airport (6B6)
@@ -128,6 +153,7 @@ export function AviationPage() {
 
           <aside
             aria-label="Official FAA & PMHC Resources"
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
             className="lg:col-span-5 ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/75 p-7 sm:p-8 space-y-5 reveal-on-scroll"
           >
             <div className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)] border-b border-[var(--meriden-vermilion)]/20 pb-3">
@@ -138,18 +164,18 @@ export function AviationPage() {
               Up until recently, aviation mental health was left in the shadows.
               These official resources outline your rights and pathways:
             </p>
-            <ul className="space-y-3 list-none p-0 m-0">
+            <ul className="space-y-1.5 list-none p-0 m-0">
               {OFFICIAL_RESOURCES.map((res) => (
                 <li key={res.href}>
                   <a
                     href={res.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="flex items-start justify-between gap-3 text-sm font-prose font-medium text-[var(--meriden-terracotta)] hover:text-[var(--meriden-vermilion)] underline decoration-1 underline-offset-4"
+                    className="v2-resource-link flex items-start justify-between gap-3 text-sm font-prose font-medium text-[var(--meriden-terracotta)] hover:text-[var(--meriden-vermilion)] underline decoration-1 underline-offset-4"
                   >
                     <span>{res.label}</span>
                     <ExternalLink
-                      className="w-4 h-4 shrink-0 mt-0.5"
+                      className="w-4 h-4 shrink-0 mt-0.5 v2-icon-ur"
                       aria-hidden="true"
                     />
                   </a>
@@ -174,7 +200,7 @@ export function AviationPage() {
 
           <FaqAccordion items={AVIATION_FAQS} groupName="aviation-faq" />
 
-          <div className="pt-4">
+          <div className="pt-4 reveal-on-scroll">
             <a
               href={PRACTICE_CONFIG.introCallUrl}
               target="_blank"
@@ -182,7 +208,7 @@ export function AviationPage() {
               className="btn-pill-solid"
             >
               <span>Book Your Free 15-Minute Consultation</span>
-              <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+              <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
             </a>
           </div>
         </div>

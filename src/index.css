@@ -4,6 +4,7 @@
 @import "./variants/v1/v1.css";
 @import "./variants/v2/v2.css";
 @import "./variants/v3/v3.css";
+@import "./variants/v4/v4.css";
 @import "./design-system/panel.css";
 
 @layer base {

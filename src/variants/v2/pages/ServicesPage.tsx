@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowUpRight, Receipt, Video } from 'lucide-react';
 import { AVIATION_LINKS, PRACTICE_CONFIG } from '../data/siteContent';
@@ -11,23 +12,39 @@ export function ServicesPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-7 space-y-6">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+            >
               1×1 ONLINE THERAPY · ${PRACTICE_CONFIG.sessionFee} /{' '}
               {PRACTICE_CONFIG.sessionMinutes} MINUTES · MASSACHUSETTS
             </p>
-            <h1 className="font-display type-hero text-[var(--ds-on-accent)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="font-display type-hero text-[var(--ds-on-accent)]"
+            >
               Work
               <br />
               With Me
             </h1>
-            <p className="font-prose text-lg sm:text-xl opacity-95 max-w-2xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="font-prose text-lg sm:text-xl opacity-95 max-w-2xl leading-relaxed"
+            >
               Let’s put your unique story into context. I specialize in helping
               high-achieving adults—including aviation professionals—struggling
               with imposter syndrome, family relationships, and performance
               anxiety stop negative self-talk and finally ally with helpful
               beliefs.
             </p>
-            <div className="pt-2 flex flex-wrap gap-4">
+            <div
+              data-hero-enter=""
+              style={{ '--stagger': 3 } as CSSProperties}
+              className="pt-2 flex flex-wrap gap-4"
+            >
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
                 target="_blank"
@@ -35,7 +52,7 @@ export function ServicesPage() {
                 className="btn-pill-light"
               >
                 <span>Schedule Free 15-Min Consult</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <a href="#mentaya-checker" className="btn-pill-light">
                 <span>Check OON Benefits</span>
@@ -43,14 +60,18 @@ export function ServicesPage() {
             </div>
           </div>
 
-          <div className="lg:col-span-5">
-            <figure className="overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-5"
+          >
+            <figure className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
               <img
                 src={assetUrl('media/studio-mic.jpg')}
                 alt="Vintage metallic condenser microphone under warm stage lighting"
                 width={1600}
                 height={1067}
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
             </figure>
           </div>
@@ -60,11 +81,16 @@ export function ServicesPage() {
       {/* SECTION 2 — Two Bold Meriden Emblem Service Cards */}
       <section className="bg-[var(--meriden-cream)] ds-section">
         <div className="ds-container grid grid-cols-1 md:grid-cols-2 ds-grid-gap">
-          <article className="ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 sm:p-10 flex flex-col items-center text-center space-y-5 reveal-on-scroll">
-            <ScallopBadgeShape
-              color="var(--meriden-marigold)"
-              className="w-24 h-24"
-            />
+          <article
+            style={{ '--scroll-stagger': 0 } as CSSProperties}
+            className="v2-card-lift v2-pillar-card ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 sm:p-10 flex flex-col items-center text-center space-y-5 reveal-on-scroll"
+          >
+            <div className="v2-pillar-emblem-alt">
+              <ScallopBadgeShape
+                color="var(--meriden-marigold)"
+                className="w-24 h-24"
+              />
+            </div>
             <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
               INDIVIDUAL TELETHERAPY · 55 MINUTES
             </p>
@@ -95,16 +121,21 @@ export function ServicesPage() {
                 className="btn-pill-vermilion"
               >
                 <span>Client Portal &amp; Scheduling</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </article>
 
-          <article className="ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 sm:p-10 flex flex-col items-center text-center space-y-5 reveal-on-scroll">
-            <StarburstShape
-              color="var(--meriden-vermilion)"
-              className="w-24 h-24"
-            />
+          <article
+            style={{ '--scroll-stagger': 1 } as CSSProperties}
+            className="v2-card-lift v2-pillar-card ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-8 sm:p-10 flex flex-col items-center text-center space-y-5 reveal-on-scroll"
+          >
+            <div className="v2-pillar-emblem">
+              <StarburstShape
+                color="var(--meriden-vermilion)"
+                className="w-24 h-24"
+              />
+            </div>
             <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
               INTRODUCTORY CALL · 15 MINUTES
             </p>
@@ -125,7 +156,7 @@ export function ServicesPage() {
                 className="btn-pill-solid"
               >
                 <span>Request Intro Call</span>
-                <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>
           </article>
@@ -153,7 +184,7 @@ export function ServicesPage() {
             </p>
           </div>
 
-          <div className="ds-card border-transparent bg-white p-3 sm:p-5">
+          <div className="ds-card border-transparent bg-white p-3 sm:p-5 reveal-on-scroll">
             <iframe
               src={PRACTICE_CONFIG.mentayaWidgetUrl}
               title="Check Mentaya Out-of-Network Eligibility"
@@ -179,22 +210,28 @@ export function ServicesPage() {
           </div>
 
           {/* Row 1: Aviation Personnel */}
-          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
-            <figure className="lg:col-span-6 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
+            <figure
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v2-media-frame-zoom lg:col-span-6 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)] reveal-on-scroll v2-scroll-media"
+            >
               <img
                 src={assetUrl('media/saab-340.jpg')}
                 alt="Red and silver Saab 340 turboprop aircraft on tarmac with ramp marshaller"
                 width={1600}
                 height={1200}
                 loading="lazy"
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
               <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest">
                 Yes, that’s a Saab 340. I flew on it. It was loud.
               </figcaption>
             </figure>
 
-            <div className="lg:col-span-6 space-y-4">
+            <div
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="lg:col-span-6 space-y-4 reveal-on-scroll"
+            >
               <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
                 PILOTS · CONTROLLERS · FLIGHT ATTENDANTS
               </p>
@@ -238,8 +275,11 @@ export function ServicesPage() {
           </article>
 
           {/* Row 2: Musicians, Performers, Artists, Actors */}
-          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
-            <div className="lg:col-span-6 lg:order-1 order-2 space-y-4">
+          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
+            <div
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="lg:col-span-6 lg:order-1 order-2 space-y-4 reveal-on-scroll"
+            >
               <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
                 STAGE · BROADCAST · STUDIO
               </p>
@@ -268,7 +308,7 @@ export function ServicesPage() {
                   className="btn-pill-solid"
                 >
                   <span>Get Started Now</span>
-                  <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
+                  <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
                 </a>
                 <Link to="/v2/blog/promoted" className="btn-pill-vermilion">
                   <span>Read “Promoted *”</span>
@@ -276,32 +316,41 @@ export function ServicesPage() {
               </div>
             </div>
 
-            <figure className="lg:col-span-6 lg:order-2 order-1 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+            <figure
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v2-media-frame-zoom lg:col-span-6 lg:order-2 order-1 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)] reveal-on-scroll v2-scroll-media"
+            >
               <img
                 src={assetUrl('media/piano-sheet-music.jpg')}
                 alt="Open sheet music on an upright piano"
                 width={1600}
                 height={1067}
                 loading="lazy"
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
             </figure>
           </article>
 
           {/* Row 3: University Students & PhD Candidates */}
-          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
-            <figure className="lg:col-span-6 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
+            <figure
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v2-media-frame-zoom lg:col-span-6 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)] reveal-on-scroll v2-scroll-media"
+            >
               <img
                 src={assetUrl('media/phd-books.jpg')}
                 alt="Person standing against a brick wall holding a tall stack of encyclopedia volumes in front of their face"
                 width={1174}
                 height={1600}
                 loading="lazy"
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
             </figure>
 
-            <div className="lg:col-span-6 space-y-4">
+            <div
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="lg:col-span-6 space-y-4 reveal-on-scroll"
+            >
               <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
                 HIGHER EDUCATION · GRADUATE RESEARCH
               </p>
@@ -325,8 +374,11 @@ export function ServicesPage() {
           </article>
 
           {/* Row 4: Managers, Leaders & Adult Children of Narcissistic Parents */}
-          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
-            <div className="lg:col-span-6 lg:order-1 order-2 space-y-4">
+          <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
+            <div
+              style={{ '--scroll-stagger': 1 } as CSSProperties}
+              className="lg:col-span-6 lg:order-1 order-2 space-y-4 reveal-on-scroll"
+            >
               <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
                 LEADERSHIP · FAMILY DYNAMICS · BOUNDARIES
               </p>
@@ -342,14 +394,17 @@ export function ServicesPage() {
               </p>
             </div>
 
-            <figure className="lg:col-span-6 lg:order-2 order-1 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
+            <figure
+              style={{ '--scroll-stagger': 0 } as CSSProperties}
+              className="v2-media-frame-zoom lg:col-span-6 lg:order-2 order-1 overflow-hidden ds-media-frame bg-[var(--meriden-espresso)] reveal-on-scroll v2-scroll-media"
+            >
               <img
                 src={assetUrl('media/red-seat-fenway.jpg')}
                 alt="Lone red stadium seat standing out in a sea of green seats"
                 width={1600}
                 height={1063}
                 loading="lazy"
-                className="w-full h-auto aspect-[4/3] object-cover"
+                className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
             </figure>
           </article>

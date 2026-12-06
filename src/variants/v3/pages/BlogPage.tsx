@@ -1,3 +1,4 @@
+import type { CSSProperties } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
@@ -11,23 +12,39 @@ export function BlogPage() {
       <section className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 0 } as CSSProperties}
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+            >
               Essays &amp; Reflections · By Jonathan Farr, LMHC
             </p>
-            <h1 className="fletcher-h1 text-[var(--fletcher-on-pine)]">
+            <h1
+              data-hero-enter=""
+              style={{ '--stagger': 1 } as CSSProperties}
+              className="fletcher-h1 text-[var(--fletcher-on-pine)]"
+            >
               Writing
               <br />
               &amp; Notes
             </h1>
-            <p className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-xl leading-relaxed">
+            <p
+              data-hero-enter=""
+              style={{ '--stagger': 2 } as CSSProperties}
+              className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-xl leading-relaxed"
+            >
               Stories about winning arguments without trying to win them,
               hitting wrong notes on a church Steinway, and flipping how you
               think about motivation and values.
             </p>
           </div>
 
-          <div className="lg:col-span-6">
-            <figure className="overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
+          <div
+            data-hero-enter=""
+            style={{ '--stagger': 2 } as CSSProperties}
+            className="lg:col-span-6"
+          >
+            <figure className="v3-media-frame-zoom overflow-hidden ds-media-frame border-[var(--fletcher-border-dark)] bg-[var(--fletcher-cypress)]">
               <img
                 src={assetUrl('media/oban-sunset.jpg')}
                 alt="Silhouetted tall ships in harbor at sunset in Oban, Scotland"
@@ -53,7 +70,7 @@ export function BlogPage() {
               className="fletcher-split-50 border-b border-[var(--fletcher-border)] last:border-b-0"
             >
               <div
-                className={`relative overflow-hidden bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full ${
+                className={`v3-split-media relative overflow-clip bg-[var(--fletcher-pine)] min-h-[22rem] lg:min-h-full ${
                   reverse ? 'lg:order-2' : 'lg:order-1'
                 }`}
               >
@@ -63,7 +80,7 @@ export function BlogPage() {
                       src={post.coverVideo}
                       poster={post.coverImage}
                       ariaLabel={post.coverAlt}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
                   ) : (
                     <img
@@ -72,7 +89,7 @@ export function BlogPage() {
                       width={post.coverWidth}
                       height={post.coverHeight}
                       loading="lazy"
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                      className="w-full h-full object-cover"
                     />
                   )}
                 </Link>
@@ -83,7 +100,11 @@ export function BlogPage() {
                   reverse ? 'lg:order-1' : 'lg:order-2'
                 }`}
               >
-                <div className="max-w-lg space-y-4 reveal-on-scroll">
+                <div
+                  className={`max-w-lg space-y-4 reveal-on-scroll ${
+                    reverse ? 'v3-reveal-from-left' : 'v3-reveal-from-right'
+                  }`}
+                >
                   <div className="flex flex-wrap items-center gap-3 fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
                     <span>{post.category}</span>
                     <span aria-hidden="true">·</span>
@@ -111,7 +132,7 @@ export function BlogPage() {
                       className="fletcher-btn-outline-dark"
                     >
                       <span>Read Essay</span>
-                      <ArrowRight className="w-4 h-4" aria-hidden="true" />
+                      <ArrowRight className="w-4 h-4 v3-icon-r" aria-hidden="true" />
                     </Link>
                   </div>
                 </div>
