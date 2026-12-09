@@ -8,12 +8,14 @@ export function SwitcherHub() {
   const [v2Custom, setV2Custom] = useState(false);
   const [v3Custom, setV3Custom] = useState(false);
   const [v4Custom, setV4Custom] = useState(false);
+  const [v5Custom, setV5Custom] = useState(false);
 
   useEffect(() => {
     setV1Custom(hasCustomSettings('v1'));
     setV2Custom(hasCustomSettings('v2'));
     setV3Custom(hasCustomSettings('v3'));
     setV4Custom(hasCustomSettings('v4'));
+    setV5Custom(hasCustomSettings('v5'));
   }, []);
 
   return (
@@ -32,6 +34,30 @@ export function SwitcherHub() {
 
       <main>
         <div className="switcher-container switcher-grid">
+          <article className="switcher-card">
+            <div>
+              <div className="switcher-chip-row">
+                <span className="switcher-chip">Variation 05 · Farr Minimal &amp; Navy</span>
+                <span className={`switcher-chip ${v5Custom ? 'is-custom' : ''}`}>
+                  {v5Custom ? 'Customized' : 'Default Theme'}
+                </span>
+              </div>
+              <h2>Minimal Grid + Devora Navy &amp; Fletcher Serif</h2>
+              <p className="switcher-card-desc">
+                Stakeholder-refined mashup of V1 &amp; V4 with Fletcher Atelier typography,
+                V3 edge-to-edge media, Gray→Green→Yellow→Red Grip-O-Meter, multi-state
+                telehealth-only copy, and Writing &amp; Contact routes.
+              </p>
+            </div>
+            <div className="switcher-card-footer">
+              <Link className="switcher-button" to="/v5">
+                <span>Launch Variation 05</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <span className="switcher-path-meta">Route: /v5 · Independent Design System</span>
+            </div>
+          </article>
+
           <article className="switcher-card">
             <div>
               <div className="switcher-chip-row">

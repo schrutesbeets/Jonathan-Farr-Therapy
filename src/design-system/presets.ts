@@ -220,11 +220,55 @@ export const V4_DEFAULT_SETTINGS: DesignSystemSettings = {
   },
 };
 
+export const V5_DEFAULT_SETTINGS: DesignSystemSettings = {
+  fonts: { ...V3_DEFAULT_SETTINGS.fonts },
+  colors: {
+    pageBg: '#f8f7f4',
+    surfaceAlt: '#eef1f5',
+    accentPrimary: '#1e4b6e',
+    accentSecondary: '#0f293d',
+    inkPrimary: '#0e1d2a',
+    inkSecondary: '#435362',
+    accentSoft: '#d5dde6',
+  },
+  animations: {
+    style: 'slide',
+    speed: 'medium',
+    ambientMotion: true,
+  },
+  spacing: {
+    pageMaxWidth: 1184,
+    siteMargin: 32,
+    sectionPaddingY: 80,
+    elementGap: 24,
+  },
+  buttons: {
+    shape: 'rounded',
+    fillStyle: 'solid',
+    borderWidth: 1,
+    paddingScale: 'medium',
+    textTransform: 'none',
+  },
+  forms: {
+    fieldStyle: 'outlined',
+    fieldRadius: 8,
+    borderWidth: 1,
+    fieldSpacing: 16,
+    labelTransform: 'none',
+  },
+  surfaces: {
+    cardRadius: 14,
+    borderWidth: 1,
+    elevation: 'subtle',
+  },
+};
+
 const DEFAULT_SETTINGS_BY_VARIANT: Record<VariantId, DesignSystemSettings> = {
   v1: V1_DEFAULT_SETTINGS,
   v2: V2_DEFAULT_SETTINGS,
   v3: V3_DEFAULT_SETTINGS,
   v4: V4_DEFAULT_SETTINGS,
+  v5: V5_DEFAULT_SETTINGS,
 };
 
 const VARIANT_LABELS: Record<VariantId, string> = {
@@ -232,6 +276,7 @@ const VARIANT_LABELS: Record<VariantId, string> = {
   v2: 'Variation 02 · Bold & Dynamic Editorial',
   v3: 'Variation 03 · Fletcher Dark & Celadon',
   v4: 'Variation 04 · Devora Modern',
+  v5: 'Variation 05 · Farr Minimal & Navy',
 };
 
 export function getDefaultSettings(variantId: VariantId): DesignSystemSettings {
@@ -362,6 +407,11 @@ export const COLOR_PALETTES: readonly ColorPalettePreset[] = [
     id: 'devora-linen-umber',
     name: 'Devora Linen & Umber',
     colors: { ...V4_DEFAULT_SETTINGS.colors },
+  },
+  {
+    id: 'farr-navy-stone',
+    name: 'Farr Navy & Stone',
+    colors: { ...V5_DEFAULT_SETTINGS.colors },
   },
   {
     id: 'nordic-forest',
