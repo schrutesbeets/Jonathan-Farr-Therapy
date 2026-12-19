@@ -7,7 +7,6 @@ import {
   V5_MEDIA,
 } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
-import { V5ReimbursementCalculator } from '../components/V5ReimbursementCalculator';
 
 export function ServicesPage() {
   return (
@@ -104,24 +103,14 @@ export function ServicesPage() {
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
               <a
-                href="#v5-oon-estimator"
+                href="#v5-mentaya-checker"
                 className="w-full v5-btn-secondary"
               >
-                <span>Estimate Your Net Cost</span>
+                <span>Check Your OON Benefits</span>
                 <ArrowDown className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
           </aside>
-        </div>
-      </section>
-
-      {/* Interactive OON Reimbursement Estimator */}
-      <section
-        id="v5-oon-estimator"
-        className="border-b border-[var(--border-hairline)] ds-section"
-      >
-        <div className="ds-container">
-          <V5ReimbursementCalculator />
         </div>
       </section>
 
