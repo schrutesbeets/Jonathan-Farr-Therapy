@@ -4,7 +4,16 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
+import { EditableText } from '../copy-editor/EditableText';
 import type { V5OutletContext } from '../V5Layout';
+
+function stripHtmlToText(html: string): string {
+  if (typeof DOMParser === 'undefined') {
+    return html.replace(/<[^>]+>/g, '');
+  }
+  const parsed = new DOMParser().parseFromString(`<span>${html}</span>`, 'text/html');
+  return parsed.body.textContent ?? '';
+}
 
 function domNodeToReact(node: ChildNode, key: string): ReactNode {
   if (node.nodeType === Node.TEXT_NODE) {
@@ -72,13 +81,33 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <section className="ds-section text-center space-y-6">
-        <h1 className="heading-section font-bold">Essay Not Found</h1>
-        <p className="text-base text-[var(--ink-secondary)]">
-          That piece of writing couldn’t be located.
-        </p>
+        <EditableText
+          as="h1"
+          id="v5.blog.notfound.heading"
+          label="Blog Not Found · Heading"
+          route="/v5/blog"
+          singleLine
+          className="heading-section font-bold"
+          defaultText="Essay Not Found"
+        />
+        <EditableText
+          as="p"
+          id="v5.blog.notfound.body"
+          label="Blog Not Found · Body"
+          route="/v5/blog"
+          className="text-base text-[var(--ink-secondary)]"
+          defaultText="That piece of writing couldn’t be located."
+        />
         <div>
           <Link to="/v5/blog" className="v5-btn-primary">
-            <span>Back to All Writing</span>
+            <EditableText
+              id="v5.blog.notfound.cta"
+              label="Blog Not Found · CTA"
+              route="/v5/blog"
+              singleLine
+              interactive
+              defaultText="Back to All Writing"
+            />
           </Link>
         </div>
       </section>
@@ -86,6 +115,7 @@ export function BlogPostPage() {
   }
 
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+  const postRoute = `/v5/blog/${post.slug}`;
 
   return (
     <article>
@@ -97,7 +127,14 @@ export function BlogPostPage() {
               className="inline-flex items-center gap-2 font-technical text-xs font-semibold text-[var(--accent-signal)] hover:text-[var(--ink-primary)] underline underline-offset-4"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to All Writing</span>
+              <EditableText
+                id="v5.blogpost.back"
+                label="Blog Post · Back Link"
+                route={postRoute}
+                singleLine
+                interactive
+                defaultText="Back to All Writing"
+              />
             </Link>
           </div>
 
@@ -105,25 +142,52 @@ export function BlogPostPage() {
             data-hero-enter=""
             className="flex flex-wrap items-center gap-3 font-technical text-xs sm:text-sm text-[var(--ink-secondary)]"
           >
-            <span className="text-[var(--accent-signal)] font-semibold">
-              {post.category}
-            </span>
+            <EditableText
+              id={`v5.blog.post.${post.slug}.category`}
+              label={`Blog (${post.slug}) · Category`}
+              route={postRoute}
+              singleLine
+              className="text-[var(--accent-signal)] font-semibold"
+              defaultText={post.category}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.dateLabel}</span>
+            <EditableText
+              id={`v5.blog.post.${post.slug}.dateLabel`}
+              label={`Blog (${post.slug}) · Date`}
+              route={postRoute}
+              singleLine
+              defaultText={post.dateLabel}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.readTime}</span>
+            <EditableText
+              id={`v5.blog.post.${post.slug}.readTime`}
+              label={`Blog (${post.slug}) · Read Time`}
+              route={postRoute}
+              singleLine
+              defaultText={post.readTime}
+            />
           </div>
 
-          <h1 data-hero-enter="" className="heading-display font-bold">
-            {post.title}
-          </h1>
+          <EditableText
+            as="h1"
+            id={`v5.blog.post.${post.slug}.title`}
+            label={`Blog (${post.slug}) · Title`}
+            route={postRoute}
+            dataHeroEnter
+            className="heading-display font-bold"
+            defaultText={post.title}
+          />
 
-          <p
-            data-hero-enter=""
+          <EditableText
+            as="p"
+            id="v5.blogpost.byline"
+            label="Blog Post · Author Byline"
+            route={postRoute}
+            singleLine
+            dataHeroEnter
             className="font-technical text-xs text-[var(--ink-muted)]"
-          >
-            Written by Jonathan Farr, LMHC
-          </p>
+            defaultText="Written by Jonathan Farr, LMHC"
+          />
         </div>
       </header>
 
@@ -165,26 +229,44 @@ export function BlogPostPage() {
               }
               if (block.type === 'heading') {
                 return (
-                  <h2 key={idx} className="text-2xl sm:text-3xl font-bold pt-4">
-                    {block.text}
-                  </h2>
+                  <EditableText
+                    key={idx}
+                    as="h2"
+                    id={`v5.blog.post.${post.slug}.block.${idx}`}
+                    label={`Essay (${post.slug}) · Heading #${idx + 1}`}
+                    route={postRoute}
+                    className="text-2xl sm:text-3xl font-bold pt-4"
+                    defaultText={block.text}
+                  />
                 );
               }
               if (block.type === 'list') {
                 return (
                   <ul key={idx} className="list-disc pl-6 space-y-2.5">
                     {block.items.map((item, i) => (
-                      <li key={i}>
-                        <RichInlineHtml html={item} />
-                      </li>
+                      <EditableText
+                        key={i}
+                        as="li"
+                        id={`v5.blog.post.${post.slug}.block.${idx}.item.${i}`}
+                        label={`Essay (${post.slug}) · List #${idx + 1} Item ${i + 1}`}
+                        route={postRoute}
+                        defaultText={stripHtmlToText(item)}
+                        richFallback={<RichInlineHtml html={item} />}
+                      />
                     ))}
                   </ul>
                 );
               }
               return (
-                <p key={idx}>
-                  <RichInlineHtml html={block.html} />
-                </p>
+                <EditableText
+                  key={idx}
+                  as="p"
+                  id={`v5.blog.post.${post.slug}.block.${idx}`}
+                  label={`Essay (${post.slug}) · Paragraph #${idx + 1}`}
+                  route={postRoute}
+                  defaultText={stripHtmlToText(block.html)}
+                  richFallback={<RichInlineHtml html={block.html} />}
+                />
               );
             })}
           </div>
@@ -196,16 +278,31 @@ export function BlogPostPage() {
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-10">
           <div className="ds-card border-[var(--surface-dark)] bg-[var(--surface-dark)] text-[var(--surface-dark-ink)] p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6 reveal-on-scroll">
             <div className="space-y-2 max-w-xl">
-              <p className="font-technical text-xs uppercase tracking-widest text-[#34d399] font-semibold">
-                WORK WITH JONATHAN · 100% TELEHEALTH ONLY
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold text-white">
-                Ready to turn suffering into steady progress?
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--surface-dark-muted)]">
-                Schedule a free 15-minute intro consultation to see if we’re a
-                fit. Licensed in {PRACTICE_CONFIG.licenseStatesShort} (NH coming soon).
-              </p>
+              <EditableText
+                as="p"
+                id="v5.blogpost.cta.eyebrow"
+                label="Blog CTA Band · Eyebrow"
+                route={postRoute}
+                singleLine
+                className="font-technical text-xs uppercase tracking-widest text-[#34d399] font-semibold"
+                defaultText="WORK WITH JONATHAN · 100% TELEHEALTH ONLY"
+              />
+              <EditableText
+                as="h2"
+                id="v5.blogpost.cta.heading"
+                label="Blog CTA Band · Heading"
+                route={postRoute}
+                className="text-2xl sm:text-3xl font-bold text-white"
+                defaultText="Ready to turn suffering into steady progress?"
+              />
+              <EditableText
+                as="p"
+                id="v5.blogpost.cta.body"
+                label="Blog CTA Band · Body"
+                route={postRoute}
+                className="text-sm sm:text-base text-[var(--surface-dark-muted)]"
+                defaultText={`Schedule a free 15-minute intro consultation to see if we’re a fit. Licensed in ${PRACTICE_CONFIG.licenseStatesShort} (NH coming soon).`}
+              />
             </div>
             <a
               href={PRACTICE_CONFIG.bookingUrl}
@@ -213,15 +310,28 @@ export function BlogPostPage() {
               rel="noopener noreferrer"
               className="v5-btn-light"
             >
-              <span>Schedule Free 15-Min Consult</span>
+              <EditableText
+                id="v5.blogpost.cta.button"
+                label="Blog CTA Band · Button"
+                route={postRoute}
+                singleLine
+                interactive
+                defaultText="Schedule Free 15-Min Consult"
+              />
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
           <div className="space-y-4">
-            <p className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]">
-              MORE WRITING &amp; NOTES
-            </p>
+            <EditableText
+              as="p"
+              id="v5.blogpost.more.eyebrow"
+              label="More Writing · Eyebrow"
+              route={postRoute}
+              singleLine
+              className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]"
+              defaultText="MORE WRITING & NOTES"
+            />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {relatedPosts.map((other) => (
                 <Link
@@ -230,10 +340,26 @@ export function BlogPostPage() {
                   className="group ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-5 flex items-center justify-between gap-4 no-underline text-[var(--ink-primary)] hover:border-[var(--accent-signal)] transition-colors"
                 >
                   <div className="space-y-1">
-                    <p className="text-xs font-semibold text-[var(--accent-signal)]">
-                      {other.category}
-                    </p>
-                    <p className="text-lg font-bold">{other.title}</p>
+                    <EditableText
+                      as="p"
+                      id={`v5.blog.post.${other.slug}.category`}
+                      label={`Blog (${other.slug}) · Category`}
+                      route={`/v5/blog/${other.slug}`}
+                      singleLine
+                      interactive
+                      className="text-xs font-semibold text-[var(--accent-signal)]"
+                      defaultText={other.category}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v5.blog.post.${other.slug}.title`}
+                      label={`Blog (${other.slug}) · Title`}
+                      route={`/v5/blog/${other.slug}`}
+                      singleLine
+                      interactive
+                      className="text-lg font-bold"
+                      defaultText={other.title}
+                    />
                   </div>
                   <ArrowRight
                     className="w-4 h-4 shrink-0 text-[var(--accent-signal)] transition-transform group-hover:translate-x-1"

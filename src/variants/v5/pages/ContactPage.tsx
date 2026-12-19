@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { PRACTICE_CONFIG, V5_MEDIA } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
+import { EditableText } from '../copy-editor/EditableText';
 
 interface ContactDraft {
   name: string;
@@ -279,29 +280,65 @@ export function ContactPage() {
           >
             <div className="space-y-4">
               <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)] border border-[var(--border-hairline)] bg-[var(--surface-bg)] px-3.5 py-1.5 rounded-full">
-                <span>100% TELEHEALTH ONLY · {PRACTICE_CONFIG.licenseStatesShort}</span>
+                <EditableText
+                  id="v5.contact.hero.eyebrow"
+                  label="Contact Hero · Eyebrow"
+                  route="/v5/contact"
+                  singleLine
+                  defaultText={`100% TELEHEALTH ONLY · ${PRACTICE_CONFIG.licenseStatesShort}`}
+                />
               </div>
-              <h1 className="heading-display font-bold">Let’s talk.</h1>
-              <p className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed">
-                Schedule a free, 15-minute consultation to talk through what
-                brought you here and make sure we’re the right fit. Available
-                via telehealth across {PRACTICE_CONFIG.licenseStates} (New
-                Hampshire coming soon).
-              </p>
+              <EditableText
+                as="h1"
+                id="v5.contact.hero.heading"
+                label="Contact Hero · Heading"
+                route="/v5/contact"
+                singleLine
+                className="heading-display font-bold"
+                defaultText="Let’s talk."
+              />
+              <EditableText
+                as="p"
+                id="v5.contact.hero.body"
+                label="Contact Hero · Body"
+                route="/v5/contact"
+                className="text-base sm:text-lg text-[var(--ink-secondary)] leading-relaxed"
+                defaultText={`Schedule a free, 15-minute consultation to talk through what brought you here and make sure we’re the right fit. Available via telehealth across ${PRACTICE_CONFIG.licenseStates} (New Hampshire coming soon).`}
+              />
             </div>
 
             <div className="ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-6 space-y-4">
               <div className="flex items-center gap-2 font-technical text-xs uppercase font-semibold text-[var(--accent-signal)]">
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Direct Scheduling Paths</span>
+                <EditableText
+                  id="v5.contact.scheduling.heading"
+                  label="Scheduling Card · Heading"
+                  route="/v5/contact"
+                  singleLine
+                  defaultText="Direct Scheduling Paths"
+                />
               </div>
               <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                Visit my TherapyFinder profile and click{' '}
-                <strong className="text-[var(--ink-primary)]">
-                  “Request Intro Call”
-                </strong>{' '}
-                to grab a 15-minute slot directly, or use SimplePractice for
-                alternate Monday–Thursday telehealth availability.
+                <EditableText
+                  id="v5.contact.scheduling.a"
+                  label="Scheduling Card · Copy (Opening)"
+                  route="/v5/contact"
+                  defaultText="Visit my TherapyFinder profile and click "
+                />
+                <EditableText
+                  id="v5.contact.scheduling.accent"
+                  label="Scheduling Card · Copy (Accent)"
+                  route="/v5/contact"
+                  singleLine
+                  className="font-bold text-[var(--ink-primary)]"
+                  defaultText="“Request Intro Call”"
+                />
+                <EditableText
+                  id="v5.contact.scheduling.b"
+                  label="Scheduling Card · Copy (Closing)"
+                  route="/v5/contact"
+                  defaultText=" to grab a 15-minute slot directly, or use SimplePractice for alternate Monday–Thursday telehealth availability."
+                />
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
@@ -310,7 +347,14 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="v5-btn-primary"
                 >
-                  <span>TherapyFinder Calendar</span>
+                  <EditableText
+                    id="v5.contact.scheduling.cta-therapyfinder"
+                    label="Scheduling Card · TherapyFinder CTA"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="TherapyFinder Calendar"
+                  />
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
@@ -319,7 +363,14 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="v5-btn-secondary"
                 >
-                  <span>Alternate Time</span>
+                  <EditableText
+                    id="v5.contact.scheduling.cta-alternate"
+                    label="Scheduling Card · Alternate Time CTA"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Alternate Time"
+                  />
                 </a>
                 <a
                   href={PRACTICE_CONFIG.bookingUrl}
@@ -328,15 +379,28 @@ export function ContactPage() {
                   className="v5-btn-secondary"
                 >
                   <Lock className="w-4 h-4" aria-hidden="true" />
-                  <span>Client Portal</span>
+                  <EditableText
+                    id="v5.contact.scheduling.cta-portal"
+                    label="Scheduling Card · Client Portal CTA"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Client Portal"
+                  />
                 </a>
               </div>
             </div>
 
             <div className="ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-6 space-y-4">
-              <p className="font-technical text-xs uppercase font-semibold text-[var(--accent-signal)]">
-                Phone &amp; Email
-              </p>
+              <EditableText
+                as="p"
+                id="v5.contact.direct.heading"
+                label="Phone & Email · Heading"
+                route="/v5/contact"
+                singleLine
+                className="font-technical text-xs uppercase font-semibold text-[var(--accent-signal)]"
+                defaultText="Phone & Email"
+              />
               <div className="space-y-2.5 text-base text-[var(--ink-primary)]">
                 <p className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 shrink-0 text-[var(--accent-signal)]" aria-hidden="true" />
@@ -344,7 +408,14 @@ export function ContactPage() {
                     href={PRACTICE_CONFIG.phoneHref}
                     className="font-medium underline underline-offset-4 hover:text-[var(--accent-signal)]"
                   >
-                    {PRACTICE_CONFIG.phone}
+                    <EditableText
+                      id="v5.contact.direct.phone"
+                      label="Phone & Email · Phone"
+                      route="/v5/contact"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.phone}
+                    />
                   </a>
                 </p>
                 <p className="flex items-center gap-2.5">
@@ -353,15 +424,32 @@ export function ContactPage() {
                     href={`mailto:${PRACTICE_CONFIG.email}`}
                     className="font-medium underline underline-offset-4 hover:text-[var(--accent-signal)] break-words"
                   >
-                    jonathan@<wbr />jonathanfarrtherapy.com
+                    <EditableText
+                      id="v5.contact.direct.email"
+                      label="Phone & Email · Email"
+                      route="/v5/contact"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.email}
+                    />
                   </a>
                 </p>
               </div>
               <p className="text-xs text-[var(--ink-secondary)] border border-[var(--border-hairline)] bg-[var(--surface-card)] p-3.5 rounded-lg leading-relaxed">
-                <strong className="text-[var(--ink-primary)]">Note:</strong>{' '}
-                When texting or emailing me, be sure to leave out sensitive
-                information or clinical details. Standard texting and email
-                aren’t secure to HIPAA standards.
+                <EditableText
+                  id="v5.contact.direct.note-label"
+                  label="HIPAA Note · Prefix"
+                  route="/v5/contact"
+                  singleLine
+                  className="font-bold text-[var(--ink-primary)]"
+                  defaultText="Note:"
+                />{' '}
+                <EditableText
+                  id="v5.contact.direct.note-body"
+                  label="HIPAA Note · Body"
+                  route="/v5/contact"
+                  defaultText="When texting or emailing me, be sure to leave out sensitive information or clinical details. Standard texting and email aren’t secure to HIPAA standards."
+                />
               </p>
             </div>
           </div>
@@ -373,16 +461,32 @@ export function ContactPage() {
             className="lg:col-span-7 ds-card border-[var(--border-hairline)] bg-[var(--surface-bg)] p-6 sm:p-10 space-y-6"
           >
             <div className="space-y-2">
-              <p className="font-technical text-xs uppercase font-semibold text-[var(--accent-signal)]">
-                Non-Clinical Consultation Draft
-              </p>
-              <h2 className="text-2xl sm:text-3xl font-bold">
-                Send an Availability Note
-              </h2>
-              <p className="text-sm text-[var(--ink-secondary)]">
-                Prepare a brief scheduling message (kept local until you choose
-                to open your email app).
-              </p>
+              <EditableText
+                as="p"
+                id="v5.contact.form.eyebrow"
+                label="Contact Form · Eyebrow"
+                route="/v5/contact"
+                singleLine
+                className="font-technical text-xs uppercase font-semibold text-[var(--accent-signal)]"
+                defaultText="Non-Clinical Consultation Draft"
+              />
+              <EditableText
+                as="h2"
+                id="v5.contact.form.heading"
+                label="Contact Form · Heading"
+                route="/v5/contact"
+                singleLine
+                className="text-2xl sm:text-3xl font-bold"
+                defaultText="Send an Availability Note"
+              />
+              <EditableText
+                as="p"
+                id="v5.contact.form.subtitle"
+                label="Contact Form · Subtitle"
+                route="/v5/contact"
+                className="text-sm text-[var(--ink-secondary)]"
+                defaultText="Prepare a brief scheduling message (kept local until you choose to open your email app)."
+              />
             </div>
 
             <div
@@ -408,11 +512,24 @@ export function ContactPage() {
             >
               <div className="ds-field-group">
                 <label htmlFor="v5-contact-name" className="ds-field-label">
-                  Your Name
+                  <EditableText
+                    id="v5.contact.form.name.label"
+                    label="Form · Name Label"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Your Name"
+                  />
                 </label>
-                <span id="v5-name-hint" className="v5-field-hint">
-                  First name or initials are completely fine.
-                </span>
+                <EditableText
+                  id="v5.contact.form.name.hint"
+                  label="Form · Name Hint"
+                  route="/v5/contact"
+                  singleLine
+                  htmlId="v5-name-hint"
+                  className="v5-field-hint"
+                  defaultText="First name or initials are completely fine."
+                />
                 <input
                   id="v5-contact-name"
                   name="name"
@@ -430,17 +547,36 @@ export function ContactPage() {
                   <span className="v5-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please enter your name or preferred initials.</span>
+                  <EditableText
+                    id="v5.contact.form.name.error"
+                    label="Form · Name Error"
+                    route="/v5/contact"
+                    singleLine
+                    defaultText="Please enter your name or preferred initials."
+                  />
                 </div>
               </div>
 
               <div className="ds-field-group">
                 <label htmlFor="v5-contact-email" className="ds-field-label">
-                  Email Address
+                  <EditableText
+                    id="v5.contact.form.email.label"
+                    label="Form · Email Label"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Email Address"
+                  />
                 </label>
-                <span id="v5-email-hint" className="v5-field-hint">
-                  Format: you@example.com
-                </span>
+                <EditableText
+                  id="v5.contact.form.email.hint"
+                  label="Form · Email Hint"
+                  route="/v5/contact"
+                  singleLine
+                  htmlId="v5-email-hint"
+                  className="v5-field-hint"
+                  defaultText="Format: you@example.com"
+                />
                 <input
                   id="v5-contact-email"
                   name="email"
@@ -458,18 +594,37 @@ export function ContactPage() {
                   <span className="v5-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Enter an email address in the format you@example.com.</span>
+                  <EditableText
+                    id="v5.contact.form.email.error"
+                    label="Form · Email Error"
+                    route="/v5/contact"
+                    singleLine
+                    defaultText="Enter an email address in the format you@example.com."
+                  />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="ds-field-group">
                   <label htmlFor="v5-contact-topic" className="ds-field-label">
-                    What Brings You Here
+                    <EditableText
+                      id="v5.contact.form.topic.label"
+                      label="Form · Topic Label"
+                      route="/v5/contact"
+                      singleLine
+                      interactive
+                      defaultText="What Brings You Here"
+                    />
                   </label>
-                  <span id="v5-topic-hint" className="v5-field-hint">
-                    Choose the closest fit.
-                  </span>
+                  <EditableText
+                    id="v5.contact.form.topic.hint"
+                    label="Form · Topic Hint"
+                    route="/v5/contact"
+                    singleLine
+                    htmlId="v5-topic-hint"
+                    className="v5-field-hint"
+                    defaultText="Choose the closest fit."
+                  />
                   <select
                     id="v5-contact-topic"
                     name="topic"
@@ -504,17 +659,36 @@ export function ContactPage() {
                     <span className="v5-error-badge" role="img" aria-label="Error">
                       !
                     </span>
-                    <span>Please select a focus area from the list.</span>
+                    <EditableText
+                      id="v5.contact.form.topic.error"
+                      label="Form · Topic Error"
+                      route="/v5/contact"
+                      singleLine
+                      defaultText="Please select a focus area from the list."
+                    />
                   </div>
                 </div>
 
                 <div className="ds-field-group">
                   <label htmlFor="v5-contact-window" className="ds-field-label">
-                    Preferred Mon–Thu Window
+                    <EditableText
+                      id="v5.contact.form.window.label"
+                      label="Form · Window Label"
+                      route="/v5/contact"
+                      singleLine
+                      interactive
+                      defaultText="Preferred Mon–Thu Window"
+                    />
                   </label>
-                  <span id="v5-window-hint" className="v5-field-hint">
-                    Optional Eastern Time preference.
-                  </span>
+                  <EditableText
+                    id="v5.contact.form.window.hint"
+                    label="Form · Window Hint"
+                    route="/v5/contact"
+                    singleLine
+                    htmlId="v5-window-hint"
+                    className="v5-field-hint"
+                    defaultText="Optional Eastern Time preference."
+                  />
                   <input
                     id="v5-contact-window"
                     name="preferredWindow"
@@ -530,11 +704,23 @@ export function ContactPage() {
 
               <div className="ds-field-group">
                 <label htmlFor="v5-contact-message" className="ds-field-label">
-                  Brief Logistics Note (Optional)
+                  <EditableText
+                    id="v5.contact.form.message.label"
+                    label="Form · Message Label"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Brief Logistics Note (Optional)"
+                  />
                 </label>
-                <span id="v5-message-hint" className="v5-field-hint">
-                  Keep this high-level—avoid medical, diagnostic, or personal clinical details.
-                </span>
+                <EditableText
+                  id="v5.contact.form.message.hint"
+                  label="Form · Message Hint"
+                  route="/v5/contact"
+                  htmlId="v5-message-hint"
+                  className="v5-field-hint"
+                  defaultText="Keep this high-level—avoid medical, diagnostic, or personal clinical details."
+                />
                 <textarea
                   id="v5-contact-message"
                   name="message"
@@ -557,25 +743,48 @@ export function ContactPage() {
                     checked={ackPrivacy}
                     onChange={(e) => setAckPrivacy(e.target.checked)}
                   />
-                  <span>
-                    I understand standard email is not HIPAA-encrypted and I have
-                    left out sensitive clinical details.
-                  </span>
+                  <EditableText
+                    id="v5.contact.form.ack.label"
+                    label="Form · Privacy Checkbox"
+                    route="/v5/contact"
+                    interactive
+                    defaultText="I understand standard email is not HIPAA-encrypted and I have left out sensitive clinical details."
+                  />
                 </label>
                 <div id="v5-ack-error" className="v5-error-msg">
                   <span className="v5-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please confirm you have omitted sensitive clinical details.</span>
+                  <EditableText
+                    id="v5.contact.form.ack.error"
+                    label="Form · Privacy Error"
+                    route="/v5/contact"
+                    singleLine
+                    defaultText="Please confirm you have omitted sensitive clinical details."
+                  />
                 </div>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button type="submit" className="v5-btn-primary">
-                  <span>Prepare Email Inquiry</span>
+                  <EditableText
+                    id="v5.contact.form.submit"
+                    label="Form · Submit Button"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Prepare Email Inquiry"
+                  />
                 </button>
                 <button type="reset" className="v5-btn-secondary">
-                  <span>Clear</span>
+                  <EditableText
+                    id="v5.contact.form.clear"
+                    label="Form · Clear Button"
+                    route="/v5/contact"
+                    singleLine
+                    interactive
+                    defaultText="Clear"
+                  />
                 </button>
               </div>
             </form>
@@ -590,7 +799,13 @@ export function ContactPage() {
                     className="w-4 h-4 text-[var(--accent-signal)]"
                     aria-hidden="true"
                   />
-                  <span>Your non-clinical inquiry draft is ready.</span>
+                  <EditableText
+                    id="v5.contact.draft.ready"
+                    label="Contact Draft · Ready Heading"
+                    route="/v5/contact"
+                    singleLine
+                    defaultText="Your non-clinical inquiry draft is ready."
+                  />
                 </div>
                 <div className="text-xs text-[var(--ink-secondary)] space-y-1">
                   <p>
@@ -605,7 +820,14 @@ export function ContactPage() {
                 <div className="flex flex-wrap gap-3">
                   <a href={draft.mailtoHref} className="v5-btn-primary">
                     <Mail className="w-4 h-4" aria-hidden="true" />
-                    <span>Open in Email App</span>
+                    <EditableText
+                      id="v5.contact.draft.open-email"
+                      label="Contact Draft · Open Email Button"
+                      route="/v5/contact"
+                      singleLine
+                      interactive
+                      defaultText="Open in Email App"
+                    />
                   </a>
                   <button
                     type="button"
@@ -613,7 +835,25 @@ export function ContactPage() {
                     className="v5-btn-secondary"
                   >
                     <Copy className="w-4 h-4" aria-hidden="true" />
-                    <span>{copiedDraft ? 'Copied!' : 'Copy Details'}</span>
+                    {copiedDraft ? (
+                      <EditableText
+                        id="v5.contact.draft.copied"
+                        label="Contact Draft · Copied Label"
+                        route="/v5/contact"
+                        singleLine
+                        interactive
+                        defaultText="Copied!"
+                      />
+                    ) : (
+                      <EditableText
+                        id="v5.contact.draft.copy"
+                        label="Contact Draft · Copy Button"
+                        route="/v5/contact"
+                        singleLine
+                        interactive
+                        defaultText="Copy Details"
+                      />
+                    )}
                   </button>
                 </div>
               </div>
@@ -626,25 +866,52 @@ export function ContactPage() {
       <section className="ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-4 reveal-on-scroll">
-            <p className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]">
-              WHAT HAPPENS NEXT
-            </p>
-            <h2 className="heading-section font-bold">
-              A 15-minute conversation, zero pressure.
-            </h2>
-            <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
-              We’ll spend 15 minutes on secure telehealth video or phone talking
-              candidly about what’s bringing you in, answering any questions
-              about fees, superbills, or FAA documentation, and deciding together
-              whether it makes sense to schedule a first 55-minute session.
-            </p>
+            <EditableText
+              as="p"
+              id="v5.contact.next.eyebrow"
+              label="What Happens Next · Eyebrow"
+              route="/v5/contact"
+              singleLine
+              className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]"
+              defaultText="WHAT HAPPENS NEXT"
+            />
+            <EditableText
+              as="h2"
+              id="v5.contact.next.heading"
+              label="What Happens Next · Heading"
+              route="/v5/contact"
+              className="heading-section font-bold"
+              defaultText="A 15-minute conversation, zero pressure."
+            />
+            <EditableText
+              as="p"
+              id="v5.contact.next.body"
+              label="What Happens Next · Body"
+              route="/v5/contact"
+              className="text-base text-[var(--ink-secondary)] leading-relaxed"
+              defaultText="We’ll spend 15 minutes on secure telehealth video or phone talking candidly about what’s bringing you in, answering any questions about fees, superbills, or FAA documentation, and deciding together whether it makes sense to schedule a first 55-minute session."
+            />
             <div className="flex flex-wrap gap-3 pt-2">
               <Link to="/v5/services" className="v5-btn-secondary">
-                <span>Fees &amp; OON Benefits</span>
+                <EditableText
+                  id="v5.contact.next.cta-services"
+                  label="What Happens Next · Services CTA"
+                  route="/v5/contact"
+                  singleLine
+                  interactive
+                  defaultText="Fees & OON Benefits"
+                />
                 <ArrowRight className="w-4 h-4" aria-hidden="true" />
               </Link>
               <Link to="/v5/aviation-professionals" className="v5-btn-secondary">
-                <span>Aviation &amp; FAA FAQs</span>
+                <EditableText
+                  id="v5.contact.next.cta-aviation"
+                  label="What Happens Next · Aviation CTA"
+                  route="/v5/contact"
+                  singleLine
+                  interactive
+                  defaultText="Aviation & FAA FAQs"
+                />
               </Link>
             </div>
           </div>
@@ -654,6 +921,7 @@ export function ContactPage() {
               media={V5_MEDIA.runway28}
               aspectClassName="aspect-[16/10]"
               showCaption={false}
+              route="/v5/contact"
             />
           </div>
         </div>

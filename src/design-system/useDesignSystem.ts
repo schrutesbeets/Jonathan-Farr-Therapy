@@ -1,8 +1,8 @@
-import { useCallback, useEffect, useMemo, useState, type RefObject } from 'react';
+import { useCallback, useEffect, useMemo, useRef, useState, type RefObject } from 'react';
 import { buildCssVars, generateCssSnippet } from './cssBridge';
 import { ensureFontsLoaded } from './fonts';
 import { getDefaultSettings } from './presets';
-import type { DesignSystemSettings, VariantId } from './schema';
+import type { CopyEditsBundle, DesignSystemSettings, VariantId } from './schema';
 import {
   areSettingsEqual,
   clearVariantSettings,
@@ -17,10 +17,19 @@ export interface PanelStatus {
   text: string;
 }
 
+export interface UseDesignSystemOptions {
+  getCopyEdits?: () => CopyEditsBundle | undefined;
+  onImportCopyEdits?: (edits: CopyEditsBundle) => number;
+}
+
 export function useDesignSystem(
   variantId: VariantId,
   rootRef: RefObject<HTMLDivElement | null>,
+  options?: UseDesignSystemOptions,
 ) {
+  const optionsRef = useRef(options);
+  optionsRef.current = options;
+
   const [settings, setSettings] = useState<DesignSystemSettings>(() =>
     loadVariantSettings(variantId),
   );
@@ -153,7 +162,9 @@ export function useDesignSystem(
   }, [variantId]);
 
   const exportToFile = useCallback(() => {
-    const json = createExportJson(variantId, settings);
+    const copyEdits = optionsRef.current?.getCopyEdits?.();
+    const copyCount = copyEdits ? Object.keys(copyEdits).length : 0;
+    const json = createExportJson(variantId, settings, copyEdits);
     const blob = new Blob([json], { type: 'application/json' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
@@ -163,9 +174,13 @@ export function useDesignSystem(
     link.click();
     link.remove();
     URL.revokeObjectURL(url);
+    const copyNote =
+      copyCount > 0
+        ? ` (includes ${copyCount} copy edit${copyCount === 1 ? '' : 's'})`
+        : '';
     setStatusMessage({
       tone: 'success',
-      text: `Exported jonathan-farr-${variantId}-design-system.json`,
+      text: `Exported jonathan-farr-${variantId}-design-system.json${copyNote}`,
     });
   }, [variantId, settings]);
 
@@ -179,9 +194,17 @@ export function useDesignSystem(
           return;
         }
         setSettings(result.settings);
+        let importedCopyCount = 0;
+        if (result.copyEdits && optionsRef.current?.onImportCopyEdits) {
+          importedCopyCount = optionsRef.current.onImportCopyEdits(result.copyEdits);
+        }
         const crossNote =
           result.importedFromVariant && result.importedFromVariant !== variantId
             ? ` (adapted from ${result.importedFromVariant.toUpperCase()})`
+            : '';
+        const copyNote =
+          importedCopyCount > 0
+            ? ` · ${importedCopyCount} copy edit${importedCopyCount === 1 ? '' : 's'}`
             : '';
         const warningNote =
           result.warnings.length > 0
@@ -189,7 +212,7 @@ export function useDesignSystem(
             : '';
         setStatusMessage({
           tone: 'success',
-          text: `Imported design system${crossNote}${warningNote}.`,
+          text: `Imported design system${crossNote}${copyNote}${warningNote}.`,
         });
       } catch {
         setStatusMessage({

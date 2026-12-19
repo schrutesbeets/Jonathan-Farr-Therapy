@@ -5,6 +5,7 @@ import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
 import { V5MediaFigure } from '../components/V5MediaFigure';
 import { V5_MEDIA } from '../data/siteContent';
+import { EditableText } from '../copy-editor/EditableText';
 import type { V5OutletContext } from '../V5Layout';
 
 export function BlogPage() {
@@ -30,16 +31,31 @@ export function BlogPage() {
               className="lg:col-span-7 space-y-4"
             >
               <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)] border border-[var(--border-hairline)] bg-[var(--surface-card)] px-3.5 py-1.5 rounded-full">
-                <span>WRITING &amp; NOTES // BY JONATHAN FARR, LMHC</span>
+                <EditableText
+                  id="v5.blog.hero.eyebrow"
+                  label="Blog Hero · Eyebrow"
+                  route="/v5/blog"
+                  singleLine
+                  defaultText="WRITING & NOTES // BY JONATHAN FARR, LMHC"
+                />
               </div>
-              <h1 className="heading-display font-bold tracking-tight">
-                Writing &amp; Notes
-              </h1>
-              <p className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-2xl leading-relaxed">
-                Stories about winning arguments without trying to win them,
-                hitting wrong notes on a church Steinway, and flipping how you
-                think about motivation and values.
-              </p>
+              <EditableText
+                as="h1"
+                id="v5.blog.hero.heading"
+                label="Blog Hero · Heading"
+                route="/v5/blog"
+                singleLine
+                className="heading-display font-bold tracking-tight"
+                defaultText="Writing & Notes"
+              />
+              <EditableText
+                as="p"
+                id="v5.blog.hero.body"
+                label="Blog Hero · Body"
+                route="/v5/blog"
+                className="text-base sm:text-lg text-[var(--ink-secondary)] max-w-2xl leading-relaxed"
+                defaultText="Stories about winning arguments without trying to win them, hitting wrong notes on a church Steinway, and flipping how you think about motivation and values."
+              />
             </div>
 
             <div
@@ -54,6 +70,8 @@ export function BlogPage() {
                 }}
                 priority="high"
                 aspectClassName="aspect-[16/9]"
+                editIdPrefix="v5.blog.hero.media"
+                route="/v5/blog"
               />
             </div>
           </div>
@@ -78,13 +96,33 @@ export function BlogPage() {
             <div className="lg:col-span-7 p-6 sm:p-10 flex flex-col justify-between gap-10">
               <div className="flex items-start justify-between gap-4">
                 <div className="flex flex-wrap items-center gap-3 text-xs sm:text-sm text-[var(--surface-dark-muted)]">
-                  <span>{featuredPost.dateLabel}</span>
+                  <EditableText
+                    id={`v5.blog.post.${featuredPost.slug}.dateLabel`}
+                    label={`Blog (${featuredPost.slug}) · Date`}
+                    route="/v5/blog"
+                    singleLine
+                    interactive
+                    defaultText={featuredPost.dateLabel}
+                  />
                   <span aria-hidden="true">·</span>
-                  <span className="text-[#34d399] font-semibold">
-                    {featuredPost.category}
-                  </span>
+                  <EditableText
+                    id={`v5.blog.post.${featuredPost.slug}.category`}
+                    label={`Blog (${featuredPost.slug}) · Category`}
+                    route="/v5/blog"
+                    singleLine
+                    interactive
+                    className="text-[#34d399] font-semibold"
+                    defaultText={featuredPost.category}
+                  />
                   <span aria-hidden="true">·</span>
-                  <span>{featuredPost.readTime}</span>
+                  <EditableText
+                    id={`v5.blog.post.${featuredPost.slug}.readTime`}
+                    label={`Blog (${featuredPost.slug}) · Read Time`}
+                    route="/v5/blog"
+                    singleLine
+                    interactive
+                    defaultText={featuredPost.readTime}
+                  />
                 </div>
                 <span
                   className="w-9 h-9 rounded-full border border-white/25 flex items-center justify-center text-white group-hover:bg-white group-hover:text-[var(--surface-dark)] transition-colors shrink-0"
@@ -95,12 +133,24 @@ export function BlogPage() {
               </div>
 
               <div className="space-y-3">
-                <h2 className="text-2xl sm:text-4xl font-bold text-white">
-                  {featuredPost.title}
-                </h2>
-                <p className="text-base text-[var(--surface-dark-muted)] leading-relaxed max-w-2xl">
-                  {featuredPost.excerpt}
-                </p>
+                <EditableText
+                  as="h2"
+                  id={`v5.blog.post.${featuredPost.slug}.title`}
+                  label={`Blog (${featuredPost.slug}) · Title`}
+                  route={`/v5/blog/${featuredPost.slug}`}
+                  interactive
+                  className="text-2xl sm:text-4xl font-bold text-white"
+                  defaultText={featuredPost.title}
+                />
+                <EditableText
+                  as="p"
+                  id={`v5.blog.post.${featuredPost.slug}.excerpt`}
+                  label={`Blog (${featuredPost.slug}) · Excerpt`}
+                  route="/v5/blog"
+                  interactive
+                  className="text-base text-[var(--surface-dark-muted)] leading-relaxed max-w-2xl"
+                  defaultText={featuredPost.excerpt}
+                />
               </div>
             </div>
           </Link>
@@ -112,10 +162,24 @@ export function BlogPage() {
         <div className="ds-container space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-6 reveal-on-scroll">
             <div className="space-y-3">
-              <p className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]">
-                ALL ESSAYS
-              </p>
-              <h2 className="heading-section font-bold">Explore by topic</h2>
+              <EditableText
+                as="p"
+                id="v5.blog.all.eyebrow"
+                label="All Essays · Eyebrow"
+                route="/v5/blog"
+                singleLine
+                className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]"
+                defaultText="ALL ESSAYS"
+              />
+              <EditableText
+                as="h2"
+                id="v5.blog.all.heading"
+                label="All Essays · Heading"
+                route="/v5/blog"
+                singleLine
+                className="heading-section font-bold"
+                defaultText="Explore by topic"
+              />
             </div>
 
             <div
@@ -125,6 +189,10 @@ export function BlogPage() {
             >
               {categories.map((category) => {
                 const active = selectedCategory === category;
+                const filterId =
+                  category === 'ALL'
+                    ? 'v5.blog.filter.all'
+                    : `v5.blog.filter.${category.toLowerCase().replace(/[^a-z0-9]+/g, '-')}`;
                 return (
                   <button
                     key={category}
@@ -133,7 +201,14 @@ export function BlogPage() {
                     onClick={() => setSelectedCategory(category)}
                     className={`v5-filter-pill ${active ? 'is-active' : ''}`}
                   >
-                    {category === 'ALL' ? 'All Essays' : category}
+                    <EditableText
+                      id={filterId}
+                      label={`Blog Filter · ${category === 'ALL' ? 'All Essays' : category}`}
+                      route="/v5/blog"
+                      singleLine
+                      interactive
+                      defaultText={category === 'ALL' ? 'All Essays' : category}
+                    />
                   </button>
                 );
               })}
@@ -172,22 +247,54 @@ export function BlogPage() {
                 <div className="p-5 sm:p-6 space-y-3 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs font-semibold text-[var(--accent-signal)]">
-                      <span>{post.category}</span>
+                      <EditableText
+                        id={`v5.blog.post.${post.slug}.category`}
+                        label={`Blog (${post.slug}) · Category`}
+                        route="/v5/blog"
+                        singleLine
+                        interactive
+                        defaultText={post.category}
+                      />
                       <span aria-hidden="true">·</span>
-                      <span className="text-[var(--ink-muted)] font-normal">
-                        {post.readTime}
-                      </span>
+                      <EditableText
+                        id={`v5.blog.post.${post.slug}.readTime`}
+                        label={`Blog (${post.slug}) · Read Time`}
+                        route="/v5/blog"
+                        singleLine
+                        interactive
+                        className="text-[var(--ink-muted)] font-normal"
+                        defaultText={post.readTime}
+                      />
                     </div>
-                    <h3 className="text-xl font-bold group-hover:text-[var(--accent-signal)] transition-colors">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-[var(--ink-secondary)] leading-relaxed">
-                      {post.excerpt}
-                    </p>
+                    <EditableText
+                      as="h3"
+                      id={`v5.blog.post.${post.slug}.title`}
+                      label={`Blog (${post.slug}) · Title`}
+                      route={`/v5/blog/${post.slug}`}
+                      interactive
+                      className="text-xl font-bold group-hover:text-[var(--accent-signal)] transition-colors"
+                      defaultText={post.title}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v5.blog.post.${post.slug}.excerpt`}
+                      label={`Blog (${post.slug}) · Excerpt`}
+                      route="/v5/blog"
+                      interactive
+                      className="text-sm text-[var(--ink-secondary)] leading-relaxed"
+                      defaultText={post.excerpt}
+                    />
                   </div>
-                  <p className="text-xs text-[var(--ink-muted)] pt-3 border-t border-[var(--border-hairline)]">
-                    {post.dateLabel}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v5.blog.post.${post.slug}.dateLabel`}
+                    label={`Blog (${post.slug}) · Date`}
+                    route="/v5/blog"
+                    singleLine
+                    interactive
+                    className="text-xs text-[var(--ink-muted)] pt-3 border-t border-[var(--border-hairline)]"
+                    defaultText={post.dateLabel}
+                  />
                 </div>
               </Link>
             ))}

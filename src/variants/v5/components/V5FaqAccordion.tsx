@@ -1,12 +1,15 @@
 import { useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import type { FaqEntry } from '../data/siteContent';
+import { EditableText } from '../copy-editor/EditableText';
 
 interface V5FaqAccordionProps {
   items: FaqEntry[];
   headingId: string;
   eyebrow?: string;
   headingText: string;
+  scope: string;
+  route: string;
   className?: string;
 }
 
@@ -15,6 +18,8 @@ export function V5FaqAccordion({
   headingId,
   eyebrow,
   headingText,
+  scope,
+  route,
   className = '',
 }: V5FaqAccordionProps) {
   const detailsRefs = useRef<(HTMLDetailsElement | null)[]>([]);
@@ -23,6 +28,7 @@ export function V5FaqAccordion({
   );
 
   const allExpanded = openStates.length > 0 && openStates.every(Boolean);
+  const scopeLabel = scope === 'aviation' ? 'Aviation FAQ' : 'Home FAQ';
 
   const handleToggleAll = () => {
     const nextOpen = !allExpanded;
@@ -46,13 +52,26 @@ export function V5FaqAccordion({
       <div className="flex flex-wrap items-end justify-between gap-4">
         <div className="space-y-3">
           {eyebrow && (
-            <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] font-semibold">
-              {eyebrow}
-            </p>
+            <EditableText
+              as="p"
+              id={`v5.faq.${scope}.eyebrow`}
+              label={`${scopeLabel} · Eyebrow`}
+              route={route}
+              singleLine
+              className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] font-semibold"
+              defaultText={eyebrow}
+            />
           )}
-          <h2 id={headingId} className="heading-section font-bold">
-            {headingText}
-          </h2>
+          <EditableText
+            as="h2"
+            htmlId={headingId}
+            id={`v5.faq.${scope}.heading`}
+            label={`${scopeLabel} · Heading`}
+            route={route}
+            singleLine
+            className="heading-section font-bold"
+            defaultText={headingText}
+          />
         </div>
 
         <button
@@ -61,7 +80,25 @@ export function V5FaqAccordion({
           onClick={handleToggleAll}
           className="v5-filter-pill"
         >
-          {allExpanded ? 'Collapse All [-]' : 'Expand All [+]'}
+          {allExpanded ? (
+            <EditableText
+              id={`v5.faq.${scope}.collapse-all`}
+              label={`${scopeLabel} · Collapse All`}
+              route={route}
+              singleLine
+              interactive
+              defaultText="Collapse All [-]"
+            />
+          ) : (
+            <EditableText
+              id={`v5.faq.${scope}.expand-all`}
+              label={`${scopeLabel} · Expand All`}
+              route={route}
+              singleLine
+              interactive
+              defaultText="Expand All [+]"
+            />
+          )}
         </button>
       </div>
 
@@ -71,7 +108,7 @@ export function V5FaqAccordion({
       >
         {items.map((faq, idx) => (
           <details
-            key={faq.question}
+            key={faq.id}
             ref={(el) => {
               detailsRefs.current[idx] = el;
             }}
@@ -84,12 +121,24 @@ export function V5FaqAccordion({
                 className="w-5 h-5 shrink-0 text-[var(--accent-signal)] transition-transform duration-200 group-open:rotate-45"
                 aria-hidden="true"
               />
-              <span>{faq.question}</span>
+              <EditableText
+                id={`v5.faq.${scope}.${faq.id}.question`}
+                label={`${scopeLabel} #${idx + 1} · Question`}
+                route={route}
+                singleLine
+                interactive
+                defaultText={faq.question}
+              />
             </summary>
             <div>
-              <p className="pt-3 pl-8.5 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed">
-                {faq.answer}
-              </p>
+              <EditableText
+                as="p"
+                id={`v5.faq.${scope}.${faq.id}.answer`}
+                label={`${scopeLabel} #${idx + 1} · Answer`}
+                route={route}
+                className="pt-3 pl-8.5 text-sm sm:text-base text-[var(--ink-secondary)] leading-relaxed"
+                defaultText={faq.answer}
+              />
             </div>
           </details>
         ))}

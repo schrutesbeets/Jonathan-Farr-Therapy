@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { CLIENT_POPULATIONS } from '../data/siteContent';
 import { V5MediaFigure } from './V5MediaFigure';
+import { EditableText } from '../copy-editor/EditableText';
 
 export function V5PopulationTabs() {
   const baseId = useId();
@@ -109,7 +110,14 @@ export function V5PopulationTabs() {
               onKeyDown={(e) => handleKeyDown(e, idx)}
               className="v5-tab"
             >
-              {pop.tabLabel}
+              <EditableText
+                id={`v5.populations.${pop.id}.tab`}
+                label={`Populations Tab · ${pop.title}`}
+                route="/v5"
+                singleLine
+                interactive
+                defaultText={pop.tabLabel}
+              />
             </button>
           );
         })}
@@ -142,31 +150,60 @@ export function V5PopulationTabs() {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
                   <div className="lg:col-span-6 space-y-5">
-                    <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] font-semibold">
-                      {pop.subtitle}
-                    </p>
-                    <h3 className="text-2xl sm:text-3xl font-bold tracking-tight">
-                      {pop.title}
-                    </h3>
-                    <p className="text-base text-[var(--ink-secondary)] leading-relaxed">
-                      {pop.summary}
-                    </p>
+                    <EditableText
+                      as="p"
+                      id={`v5.populations.${pop.id}.subtitle`}
+                      label={`Populations (${pop.id}) · Subtitle`}
+                      route="/v5"
+                      singleLine
+                      className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)] font-semibold"
+                      defaultText={pop.subtitle}
+                    />
+                    <EditableText
+                      as="h3"
+                      id={`v5.populations.${pop.id}.title`}
+                      label={`Populations (${pop.id}) · Title`}
+                      route="/v5"
+                      singleLine
+                      className="text-2xl sm:text-3xl font-bold tracking-tight"
+                      defaultText={pop.title}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v5.populations.${pop.id}.summary`}
+                      label={`Populations (${pop.id}) · Summary`}
+                      route="/v5"
+                      className="text-base text-[var(--ink-secondary)] leading-relaxed"
+                      defaultText={pop.summary}
+                    />
 
                     <ul className="space-y-2.5 text-sm text-[var(--ink-primary)] border-t border-[var(--border-hairline)] pt-4">
-                      {pop.bullets.map((bullet) => (
-                        <li key={bullet} className="flex items-start gap-2.5">
+                      {pop.bullets.map((bullet, bulletIdx) => (
+                        <li key={bulletIdx} className="flex items-start gap-2.5">
                           <Check
                             className="w-4 h-4 shrink-0 mt-0.5 text-[var(--accent-signal)]"
                             aria-hidden="true"
                           />
-                          <span>{bullet}</span>
+                          <EditableText
+                            id={`v5.populations.${pop.id}.bullet.${bulletIdx}`}
+                            label={`Populations (${pop.id}) · Bullet #${bulletIdx + 1}`}
+                            route="/v5"
+                            defaultText={bullet}
+                          />
                         </li>
                       ))}
                     </ul>
 
                     <div className="pt-2">
                       <Link to={pop.ctaTo} className="v5-btn-secondary">
-                        <span>{pop.ctaLabel}</span>
+                        <EditableText
+                          id={`v5.populations.${pop.id}.cta`}
+                          label={`Populations (${pop.id}) · CTA`}
+                          route="/v5"
+                          singleLine
+                          interactive
+                          defaultText={pop.ctaLabel}
+                        />
                         <ArrowRight className="w-4 h-4" aria-hidden="true" />
                       </Link>
                     </div>
@@ -177,6 +214,8 @@ export function V5PopulationTabs() {
                       media={pop.media}
                       priority={isSelected ? 'default' : 'low'}
                       aspectClassName="aspect-[4/3]"
+                      editIdPrefix={`v5.populations.${pop.id}.media`}
+                      route="/v5"
                     />
                   </div>
                 </div>

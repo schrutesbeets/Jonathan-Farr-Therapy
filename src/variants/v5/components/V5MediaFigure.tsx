@@ -1,4 +1,5 @@
 import type { V5MediaItem } from '../data/siteContent';
+import { EditableText } from '../copy-editor/EditableText';
 
 interface V5MediaFigureProps {
   media: V5MediaItem;
@@ -8,6 +9,8 @@ interface V5MediaFigureProps {
   tone?: 'light' | 'dark';
   showCaption?: boolean;
   flush?: boolean;
+  editIdPrefix?: string;
+  route?: string;
 }
 
 /** Static, non-clickable editorial media figure for V5 (no lightbox modal per stakeholder feedback) */
@@ -19,6 +22,8 @@ export function V5MediaFigure({
   tone = 'light',
   showCaption = true,
   flush = false,
+  editIdPrefix,
+  route = '/v5',
 }: V5MediaFigureProps) {
   const imgPriorityProps =
     priority === 'high'
@@ -29,6 +34,8 @@ export function V5MediaFigure({
 
   const isDark = tone === 'dark';
   const hasFooter = showCaption && Boolean(media.caption || media.credit);
+  const captionId = editIdPrefix ? `${editIdPrefix}.caption` : `v5.media.${media.id}.caption`;
+  const creditId = editIdPrefix ? `${editIdPrefix}.credit` : `v5.media.${media.id}.credit`;
 
   return (
     <figure
@@ -64,11 +71,23 @@ export function V5MediaFigure({
               : 'border-[var(--border-hairline)] text-[var(--ink-secondary)]'
           }`}
         >
-          {media.caption && <span>{media.caption}</span>}
+          {media.caption && (
+            <EditableText
+              id={captionId}
+              label={`Caption · ${media.title}`}
+              route={route}
+              defaultText={media.caption}
+            />
+          )}
           {media.credit && (
-            <span className="font-technical text-[11px] opacity-80">
-              {media.credit}
-            </span>
+            <EditableText
+              id={creditId}
+              label={`Credit · ${media.title}`}
+              route={route}
+              singleLine
+              className="font-technical text-[11px] opacity-80"
+              defaultText={media.credit}
+            />
           )}
         </figcaption>
       )}

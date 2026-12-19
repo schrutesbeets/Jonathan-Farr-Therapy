@@ -10,6 +10,7 @@ import {
 import { useLocation, useNavigate } from 'react-router-dom';
 import {
   AlertCircle,
+  ArrowUpRight,
   Check,
   CheckCircle2,
   ChevronDown,
@@ -21,6 +22,7 @@ import {
   MousePointerClick,
   Move,
   Palette,
+  Pencil,
   Play,
   RotateCcw,
   Settings,
@@ -157,11 +159,30 @@ function hasOpenSelect(container: HTMLElement | null): boolean {
   }
 }
 
+export interface CopyEditorEntrySummary {
+  id: string;
+  label: string;
+  route: string;
+  current: string;
+  original: string;
+  historyCount: number;
+}
+
+export interface CopyEditorPanelAdapter {
+  isEditMode: boolean;
+  onToggleEditMode: (next: boolean) => void;
+  modifiedEntries: CopyEditorEntrySummary[];
+  onJumpToEntry: (id: string, route: string) => void;
+  onRevertEntry: (id: string) => void;
+  onResetAllCopy: () => void;
+}
+
 interface DesignSystemPanelProps {
   variantId: VariantId;
   settings: DesignSystemSettings;
   isCustomized: boolean;
   statusMessage: PanelStatus | null;
+  copyEditor?: CopyEditorPanelAdapter;
   onUpdateSection: <K extends keyof DesignSystemSettings>(
     section: K,
     patch: Partial<DesignSystemSettings[K]>,
@@ -280,6 +301,7 @@ export function DesignSystemPanel({
   settings,
   isCustomized,
   statusMessage,
+  copyEditor,
   onUpdateSection,
   onApplyFontPack,
   onApplyColorPalette,
@@ -305,6 +327,8 @@ export function DesignSystemPanel({
 
   const [isOpen, setIsOpen] = useState(false);
   const [copiedRecently, setCopiedRecently] = useState(false);
+  const [modifiedCopyOpen, setModifiedCopyOpen] = useState(false);
+  const [confirmResetCopy, setConfirmResetCopy] = useState(false);
   const [openSections, setOpenSections] = useState<Record<CategoryKey, boolean>>({
     fonts: true,
     colors: false,
@@ -482,7 +506,9 @@ export function DesignSystemPanel({
         onClick={toggleDrawer}
       >
         <Settings className="ds-fab-icon" aria-hidden="true" />
-        {isCustomized && <span className="ds-fab-badge" aria-hidden="true" />}
+        {(isCustomized || (copyEditor?.modifiedEntries.length ?? 0) > 0) && (
+          <span className="ds-fab-badge" aria-hidden="true" />
+        )}
       </button>
 
       {/* Non-Modal Top-Layer Slide-Out Drawer */}
@@ -556,6 +582,138 @@ export function DesignSystemPanel({
 
         {/* Scrollable Squarespace-Style Style Categories */}
         <div className="ds-drawer-body">
+          {copyEditor && (
+            <div className="ds-copy-section">
+              <div className="ds-toggle-row">
+                <div className="ds-toggle-meta">
+                  <div className="ds-toggle-title-line">
+                    <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
+                    <span className="ds-toggle-label">Text Edit Mode</span>
+                  </div>
+                  <p className="ds-toggle-hint">
+                    Click text or pencil icons to edit inline. Focus out saves history.
+                  </p>
+                </div>
+                <button
+                  type="button"
+                  role="switch"
+                  aria-checked={copyEditor.isEditMode}
+                  aria-label="Toggle Text Edit Mode"
+                  className={`ds-switch ${copyEditor.isEditMode ? 'is-on' : ''}`}
+                  onClick={() => copyEditor.onToggleEditMode(!copyEditor.isEditMode)}
+                >
+                  <span className="ds-switch-thumb" aria-hidden="true" />
+                </button>
+              </div>
+
+              <details
+                className="ds-copy-details"
+                open={modifiedCopyOpen}
+                onToggle={(e) => setModifiedCopyOpen(e.currentTarget.open)}
+              >
+                <summary className="ds-copy-summary">
+                  <span className="ds-acc-left">
+                    <ChevronDown className="ds-acc-chevron" aria-hidden="true" />
+                    <span>Modified Copy</span>
+                  </span>
+                  <span
+                    className={`ds-acc-count ${
+                      copyEditor.modifiedEntries.length > 0 ? 'is-active' : ''
+                    }`}
+                  >
+                    {copyEditor.modifiedEntries.length}
+                  </span>
+                </summary>
+
+                <div className="ds-copy-panel-body">
+                  {copyEditor.modifiedEntries.length === 0 ? (
+                    <p className="ds-copy-empty">
+                      No text edits yet. Toggle Edit Mode on to edit any copy directly on the page.
+                    </p>
+                  ) : (
+                    <>
+                      <ul className="ds-copy-list">
+                        {copyEditor.modifiedEntries.map((entry) => {
+                          const preview =
+                            entry.current.replace(/\s+/g, ' ').trim() || '(empty)';
+                          const routeLabel =
+                            entry.route === 'global'
+                              ? 'Global'
+                              : entry.route.replace(/^\/v5\/?/, '') || 'Home';
+                          return (
+                            <li key={entry.id} className="ds-copy-item">
+                              <div className="ds-copy-item-head">
+                                <span className="ds-copy-item-label" title={entry.label}>
+                                  {entry.label}
+                                </span>
+                                <span className="ds-copy-item-route">{routeLabel}</span>
+                              </div>
+                              <p className="ds-copy-item-preview">{preview}</p>
+                              <div className="ds-copy-item-actions">
+                                <button
+                                  type="button"
+                                  className="ds-copy-mini-btn"
+                                  onClick={() => copyEditor.onJumpToEntry(entry.id, entry.route)}
+                                >
+                                  <ArrowUpRight className="w-3 h-3" aria-hidden="true" />
+                                  <span>Jump</span>
+                                </button>
+                                <button
+                                  type="button"
+                                  className="ds-copy-mini-btn"
+                                  onClick={() => copyEditor.onRevertEntry(entry.id)}
+                                >
+                                  <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                                  <span>Revert</span>
+                                </button>
+                              </div>
+                            </li>
+                          );
+                        })}
+                      </ul>
+
+                      <div className="ds-copy-reset-wrap">
+                        {confirmResetCopy ? (
+                          <div className="ds-copy-confirm-row">
+                            <span>Reset all {copyEditor.modifiedEntries.length} text edits?</span>
+                            <div className="ds-copy-confirm-btns">
+                              <button
+                                type="button"
+                                className="ds-copy-mini-btn is-danger"
+                                onClick={() => {
+                                  copyEditor.onResetAllCopy();
+                                  setConfirmResetCopy(false);
+                                }}
+                              >
+                                Confirm
+                              </button>
+                              <button
+                                type="button"
+                                className="ds-copy-mini-btn"
+                                onClick={() => setConfirmResetCopy(false)}
+                              >
+                                Cancel
+                              </button>
+                            </div>
+                          </div>
+                        ) : (
+                          <button
+                            type="button"
+                            className="ds-copy-reset-btn"
+                            onClick={() => setConfirmResetCopy(true)}
+                          >
+                            <RotateCcw className="w-3 h-3" aria-hidden="true" />
+                            <span>Reset All Copy</span>
+                          </button>
+                        )}
+                      </div>
+                    </>
+                  )}
+                </div>
+              </details>
+            </div>
+          )}
+
           <div className="ds-accordion-group">
             {/* 1. FONTS (11 settings) */}
             <details

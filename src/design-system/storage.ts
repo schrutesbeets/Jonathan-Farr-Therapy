@@ -1,8 +1,10 @@
 import { getDefaultSettings, getVariantLabel } from './presets';
 import {
+  type CopyEditsBundle,
   type DesignSystemExportPayload,
   type DesignSystemSettings,
   type VariantId,
+  validateAndSanitizeCopyEdits,
   validateAndSanitizeSettings,
 } from './schema';
 
@@ -80,6 +82,7 @@ export function hasCustomSettings(variantId: VariantId): boolean {
 export function createExportJson(
   variantId: VariantId,
   settings: DesignSystemSettings,
+  copyEdits?: CopyEditsBundle,
 ): string {
   const payload: DesignSystemExportPayload = {
     schemaVersion: 1,
@@ -89,6 +92,9 @@ export function createExportJson(
     exportedAt: new Date().toISOString(),
     settings,
   };
+  if (copyEdits && Object.keys(copyEdits).length > 0) {
+    payload.copyEdits = copyEdits;
+  }
   return JSON.stringify(payload, null, 2);
 }
 
@@ -97,6 +103,7 @@ export type ImportParseResult =
       ok: true;
       settings: DesignSystemSettings;
       importedFromVariant: VariantId | null;
+      copyEdits?: CopyEditsBundle;
       warnings: string[];
     }
   | {
@@ -130,6 +137,14 @@ export function parseImportedJson(
 
   let rawSettings: unknown = record;
   let importedFromVariant: VariantId | null = null;
+  let copyEdits: CopyEditsBundle | undefined;
+  const extraWarnings: string[] = [];
+
+  if ('copyEdits' in record && record.copyEdits !== undefined) {
+    const validatedCopy = validateAndSanitizeCopyEdits(record.copyEdits);
+    copyEdits = validatedCopy.copyEdits;
+    extraWarnings.push(...validatedCopy.warnings);
+  }
 
   if ('settings' in record && typeof record.settings === 'object' && record.settings !== null) {
     rawSettings = record.settings;
@@ -142,10 +157,12 @@ export function parseImportedJson(
     ) {
       importedFromVariant = record.variantId;
     }
+  } else if (copyEdits && Object.keys(copyEdits).length > 0 && !('fonts' in record) && !('colors' in record) && !('buttons' in record)) {
+    rawSettings = {};
   } else if (!('fonts' in record) && !('colors' in record) && !('buttons' in record)) {
     return {
       ok: false,
-      error: 'Recognized JSON file, but no design system categories (fonts, colors, spacing, buttons, forms, surfaces) were found.',
+      error: 'Recognized JSON file, but no design system categories (fonts, colors, spacing, buttons, forms, surfaces) or copyEdits were found.',
     };
   }
 
@@ -154,6 +171,7 @@ export function parseImportedJson(
     ok: true,
     settings,
     importedFromVariant,
-    warnings,
+    copyEdits,
+    warnings: [...warnings, ...extraWarnings],
   };
 }
