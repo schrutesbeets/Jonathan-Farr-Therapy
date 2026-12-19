@@ -38,7 +38,7 @@ export function HomePage() {
       {/* Hero Section: First impression leads with "Your inner voice sucks. It's time to change it." */}
       <section className="border-b border-[var(--border-hairline)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
-          <div className="lg:col-span-7 space-y-6">
+          <div className="lg:col-span-7 space-y-6 lg:sticky lg:top-24">
             <div
               data-hero-enter=""
               style={{ '--stagger': 0 } as CSSProperties}

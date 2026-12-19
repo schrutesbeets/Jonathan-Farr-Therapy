@@ -1,11 +1,11 @@
-import { useId, useState, type CSSProperties } from 'react';
+import { useEffect, useId, useRef, useState, type CSSProperties } from 'react';
 import { ChevronDown, Gauge } from 'lucide-react';
 import {
   AUTOCROSS_ZONES,
   BOUNDARY_QUESTIONS,
   V5_MEDIA,
+  type V5MediaItem,
 } from '../data/siteContent';
-import { V5MediaFigure } from './V5MediaFigure';
 
 const GAUGE_SEGMENTS = [
   { id: 'under-driven', color: '#94a3b8', dashArray: '44.2 100', dashOffset: '0' },
@@ -16,16 +16,33 @@ const GAUGE_SEGMENTS = [
 
 export function V5AutocrossConsole() {
   const sliderId = useId();
+  const gripCardRef = useRef<HTMLDivElement>(null);
+  const [gripCardHeight, setGripCardHeight] = useState<number | null>(null);
   const [gripLevel, setGripLevel] = useState(68);
   const [photoView, setPhotoView] = useState<'car' | 'track'>('car');
-  const [activeBoundaryIdx, setActiveBoundaryIdx] = useState(0);
+  const [activeBoundaryIdx, setActiveBoundaryIdx] = useState<number | null>(null);
+
+  useEffect(() => {
+    const el = gripCardRef.current;
+    if (!el) return;
+
+    const updateHeight = () => {
+      setGripCardHeight(Math.round(el.getBoundingClientRect().height));
+    };
+
+    updateHeight();
+
+    const observer = new ResizeObserver(updateHeight);
+    observer.observe(el);
+    return () => observer.disconnect();
+  }, []);
 
   const currentZone =
     AUTOCROSS_ZONES.find(
       (zone) => gripLevel >= zone.min && gripLevel <= zone.max,
     ) ?? AUTOCROSS_ZONES[1];
 
-  const activePhoto =
+  const activePhoto: V5MediaItem =
     photoView === 'car' ? V5_MEDIA.autocrossCar : V5_MEDIA.autocrossTrack;
 
   const clamped = Math.max(0, Math.min(100, gripLevel));
@@ -73,6 +90,7 @@ export function V5AutocrossConsole() {
 
           {/* Interactive Grip-O-Meter (Gray -> Green -> Yellow -> Red) */}
           <div
+            ref={gripCardRef}
             className="ds-card border-white/18 bg-white/5 p-6 sm:p-7 space-y-6"
             style={{ '--v5-gauge-accent': zoneAccent } as CSSProperties}
           >
@@ -257,44 +275,81 @@ export function V5AutocrossConsole() {
           </div>
         </div>
 
-        {/* Right: Dual Photo Switcher (Car #99 vs. Moore AAF Course) */}
+        {/* Right: Dual Photo Switcher (Car #99 vs. Moore AAF Course) synced to Grip-O-Meter height */}
         <div
-          style={{ '--scroll-stagger': 1 } as CSSProperties}
-          className="lg:col-span-5 space-y-4 reveal-on-scroll"
+          style={
+            {
+              '--scroll-stagger': 1,
+              ...(gripCardHeight !== null
+                ? { '--v5-grip-card-height': `${gripCardHeight}px` }
+                : {}),
+            } as CSSProperties
+          }
+          className="lg:col-span-5 lg:sticky lg:top-24 reveal-on-scroll"
         >
-          <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-technical text-xs uppercase tracking-widest text-[var(--surface-dark-muted)]">
-              AUTOCROSS // AT THE LIMIT
-            </span>
-            <div
-              className="inline-flex rounded-lg border border-white/20 p-1 bg-white/5 gap-1"
-              role="group"
-              aria-label="Switch autocross photo"
-            >
-              <button
-                type="button"
-                onClick={() => setPhotoView('car')}
-                aria-pressed={photoView === 'car'}
-                className={`v5-segment-btn ${photoView === 'car' ? 'is-active' : ''}`}
+          <div className="ds-card border-white/18 bg-white/5 p-6 sm:p-7 flex flex-col gap-5 lg:h-[var(--v5-grip-card-height,auto)]">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 shrink-0">
+              <div className="space-y-1">
+                <p className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]">
+                  AUTOCROSS // AT THE LIMIT
+                </p>
+                <p className="text-sm font-semibold text-white">
+                  {photoView === 'car' ? 'Car #99 on Tarmac' : 'Moore AAF Course Line'}
+                </p>
+              </div>
+              <div
+                className="inline-flex rounded-lg border border-white/20 p-1 bg-white/5 gap-1 shrink-0"
+                role="group"
+                aria-label="Switch autocross photo"
               >
-                CAR #99
-              </button>
-              <button
-                type="button"
-                onClick={() => setPhotoView('track')}
-                aria-pressed={photoView === 'track'}
-                className={`v5-segment-btn ${photoView === 'track' ? 'is-active' : ''}`}
-              >
-                MOORE AAF LINE
-              </button>
+                <button
+                  type="button"
+                  onClick={() => setPhotoView('car')}
+                  aria-pressed={photoView === 'car'}
+                  className={`v5-segment-btn ${photoView === 'car' ? 'is-active' : ''}`}
+                >
+                  CAR #99
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setPhotoView('track')}
+                  aria-pressed={photoView === 'track'}
+                  className={`v5-segment-btn ${photoView === 'track' ? 'is-active' : ''}`}
+                >
+                  MOORE AAF LINE
+                </button>
+              </div>
             </div>
-          </div>
 
-          <V5MediaFigure
-            media={activePhoto}
-            tone="dark"
-            aspectClassName="aspect-[4/3]"
-          />
+            <figure className="flex-1 min-h-0 flex flex-col gap-3">
+              <div className="relative flex-1 min-h-0 overflow-hidden rounded-lg border border-white/12 bg-[#071622] aspect-[4/3] lg:aspect-auto">
+                <img
+                  src={activePhoto.src}
+                  alt={activePhoto.alt}
+                  width={activePhoto.width}
+                  height={activePhoto.height}
+                  loading="lazy"
+                  style={
+                    activePhoto.objectPosition
+                      ? { objectPosition: activePhoto.objectPosition }
+                      : undefined
+                  }
+                  className="w-full h-full object-cover block"
+                />
+              </div>
+
+              {(activePhoto.caption || activePhoto.credit) && (
+                <figcaption className="shrink-0 text-xs flex flex-wrap items-center justify-between gap-2 text-[var(--surface-dark-muted)]">
+                  {activePhoto.caption && <span>{activePhoto.caption}</span>}
+                  {activePhoto.credit && (
+                    <span className="font-technical text-[11px] opacity-80">
+                      {activePhoto.credit}
+                    </span>
+                  )}
+                </figcaption>
+              )}
+            </figure>
+          </div>
         </div>
       </div>
 
@@ -309,7 +364,7 @@ export function V5AutocrossConsole() {
           </p>
         </div>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap">
+        <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap items-start">
           {BOUNDARY_QUESTIONS.map((item, idx) => {
             const isOpen = idx === activeBoundaryIdx;
             return (
@@ -324,7 +379,7 @@ export function V5AutocrossConsole() {
                 <button
                   type="button"
                   aria-expanded={isOpen}
-                  onClick={() => setActiveBoundaryIdx(idx)}
+                  onClick={() => setActiveBoundaryIdx((prev) => (prev === idx ? null : idx))}
                   className="w-full p-4 text-left flex items-start justify-between gap-3 cursor-pointer"
                 >
                   <div className="space-y-1.5">

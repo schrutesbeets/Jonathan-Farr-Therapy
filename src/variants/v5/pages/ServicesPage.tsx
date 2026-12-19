@@ -50,7 +50,7 @@ export function ServicesPage() {
             aria-label="Fee Breakdown"
             data-hero-enter=""
             style={{ '--stagger': 1 } as CSSProperties}
-            className="lg:col-span-5 ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-5"
+            className="lg:col-span-5 lg:sticky lg:top-24 ds-card border-[var(--border-hairline)] bg-[var(--surface-card)] p-6 sm:p-8 space-y-5"
           >
             <div className="flex items-baseline justify-between border-b border-[var(--border-hairline)] pb-4">
               <span className="font-technical text-xs uppercase tracking-widest text-[var(--ink-muted)]">
