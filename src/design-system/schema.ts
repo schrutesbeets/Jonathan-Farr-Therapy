@@ -67,6 +67,20 @@ export interface DesignSystemSettings {
   };
 }
 
+export interface CopyRevision {
+  text: string;
+  savedAt: string;
+}
+
+export interface CopyEditExportEntry {
+  text: string;
+  label?: string;
+  route?: string;
+  history?: CopyRevision[];
+}
+
+export type CopyEditsBundle = Record<string, CopyEditExportEntry>;
+
 export interface DesignSystemExportPayload {
   schemaVersion: 1;
   app: 'jonathan-farr-therapy';
@@ -74,9 +88,14 @@ export interface DesignSystemExportPayload {
   variantLabel: string;
   exportedAt: string;
   settings: DesignSystemSettings;
+  copyEdits?: CopyEditsBundle;
 }
 
 export const SETTINGS_COUNT = 38;
+
+const COPY_ID_RE = /^[a-zA-Z0-9._-]{1,120}$/;
+const MAX_COPY_TEXT_LEN = 10_000;
+const MAX_COPY_HISTORY = 25;
 
 const HEX_COLOR_RE = /^#[0-9a-fA-F]{6}$/;
 const SAFE_FONT_RE = /^[a-zA-Z0-9\s,'"-]{1,64}$/;
@@ -254,4 +273,61 @@ export function validateAndSanitizeSettings(
   };
 
   return { settings, warnings };
+}
+
+export function validateAndSanitizeCopyEdits(
+  raw: unknown,
+): { copyEdits: CopyEditsBundle; warnings: string[] } {
+  const warnings: string[] = [];
+  const copyEdits: CopyEditsBundle = {};
+
+  if (!isRecord(raw)) {
+    warnings.push('copyEdits payload was not an object; ignored copy edits.');
+    return { copyEdits, warnings };
+  }
+
+  for (const [id, entry] of Object.entries(raw)) {
+    if (!COPY_ID_RE.test(id)) {
+      warnings.push(`Skipped invalid copyEdit key "${id.slice(0, 32)}".`);
+      continue;
+    }
+    if (!isRecord(entry) || typeof entry.text !== 'string') {
+      warnings.push(`Skipped invalid copyEdit entry for "${id}".`);
+      continue;
+    }
+
+    const sanitized: CopyEditExportEntry = {
+      text: entry.text.slice(0, MAX_COPY_TEXT_LEN),
+    };
+
+    if (typeof entry.label === 'string' && entry.label.trim().length > 0) {
+      sanitized.label = entry.label.trim().slice(0, 140);
+    }
+    if (typeof entry.route === 'string' && entry.route.trim().length > 0) {
+      sanitized.route = entry.route.trim().slice(0, 140);
+    }
+
+    if (Array.isArray(entry.history)) {
+      const history: CopyRevision[] = [];
+      for (const rev of entry.history.slice(-MAX_COPY_HISTORY)) {
+        if (
+          isRecord(rev) &&
+          typeof rev.text === 'string' &&
+          typeof rev.savedAt === 'string'
+        ) {
+          history.push({
+            text: rev.text.slice(0, MAX_COPY_TEXT_LEN),
+            savedAt: rev.savedAt.slice(0, 64),
+          });
+        }
+      }
+      if (history.length > 0) {
+        sanitized.history = history;
+      }
+    }
+
+    copyEdits[id] = sanitized;
+  }
+
+  return { copyEdits, warnings };
 }

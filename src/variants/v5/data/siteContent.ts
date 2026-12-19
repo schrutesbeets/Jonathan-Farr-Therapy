@@ -301,24 +301,28 @@ export const AUTOCROSS_ZONES: AutocrossZone[] = [
 
 export const PRACTICE_CLARITY_METRICS = [
   {
+    id: 'experience',
     value: '12+ yrs',
     label: 'Professional Counseling Experience',
     detail:
       'Licensed in Massachusetts (#10134), Colorado & Florida, with New Hampshire coming soon.',
   },
   {
+    id: 'private-pay',
     value: '$200 / 55m',
     label: 'Transparent Private-Pay Sessions',
     detail:
       'Immediate openings with zero insurance waitlists, plus monthly superbills & Mentaya OON checks.',
   },
   {
+    id: 'telehealth',
     value: 'Mon–Thu',
     label: '100% Telehealth-Only Care',
     detail:
       'Convenient, confidential virtual sessions from anywhere in MA, CO, or FL—no commute or waiting room.',
   },
   {
+    id: 'human-voice',
     value: '0% AI',
     label: 'Human Voice, Never Recorded',
     detail:
@@ -487,6 +491,7 @@ export const CLIENT_POPULATIONS: ClientPopulationItem[] = [
 ];
 
 export interface EducationCredentialItem {
+  id: string;
   year: string;
   stageLabel: string;
   credential: string;
@@ -496,6 +501,7 @@ export interface EducationCredentialItem {
 
 export const EDUCATION_CREDENTIALS: EducationCredentialItem[] = [
   {
+    id: 'licensure',
     year: '2017–2026',
     stageLabel: '04 // MULTI-STATE CLINICAL LICENSURE',
     credential: 'Licensed in Massachusetts (LMHC #10134), Colorado & Florida',
@@ -504,6 +510,7 @@ export const EDUCATION_CREDENTIALS: EducationCredentialItem[] = [
       'Practicing exclusively via secure telehealth with 12+ years of clinical experience—combining ACT, IFS, CBT, and Person-Centered care in a candid private-pay practice.',
   },
   {
+    id: 'northeastern',
     year: '2014',
     stageLabel: '03 // THE PIVOT TO COUNSELING',
     credential: 'M.S., Counseling Psychology',
@@ -512,6 +519,7 @@ export const EDUCATION_CREDENTIALS: EducationCredentialItem[] = [
       'After a student bypassed the counseling center and asked to talk with me in the cafeteria, I followed that signal into clinical psychology.',
   },
   {
+    id: 'umass',
     year: '2003',
     stageLabel: '02 // COMMUNITY & MENTORSHIP',
     credential: 'M.Ed., Higher Education Administration',
@@ -520,6 +528,7 @@ export const EDUCATION_CREDENTIALS: EducationCredentialItem[] = [
       'Spent a decade in university residence life—supporting college students and graduate residents one-on-one through crisis, transition, and identity.',
   },
   {
+    id: 'bu-film',
     year: '2001',
     stageLabel: '01 // THE IMPOSTER ORIGIN',
     credential: 'B.S., Film Production',
@@ -529,53 +538,83 @@ export const EDUCATION_CREDENTIALS: EducationCredentialItem[] = [
   },
 ];
 
-export const FIT_CRITERIA = {
+export interface FitCriterionItem {
+  id: string;
+  text: string;
+}
+
+export const FIT_CRITERIA: {
+  bestWith: FitCriterionItem[];
+  notForYouIf: FitCriterionItem[];
+} = {
   bestWith: [
-    'Have a quirky sense of humor (or appreciate people who do)',
-    'Enjoy metaphors, parallels, and concrete illustrations to make sense of complex patterns',
-    'Don’t mind the occasional dad joke',
-    'Are serious about lasting change, but flexible about how to get there',
+    { id: 'humor', text: 'Have a quirky sense of humor (or appreciate people who do)' },
+    {
+      id: 'metaphors',
+      text: 'Enjoy metaphors, parallels, and concrete illustrations to make sense of complex patterns',
+    },
+    { id: 'dad-jokes', text: 'Don’t mind the occasional dad joke' },
+    {
+      id: 'flexible-change',
+      text: 'Are serious about lasting change, but flexible about how to get there',
+    },
   ],
   notForYouIf: [
-    'You are dealing with severe acute symptoms such as psychosis (hallucinations or delusions), mania, grandiosity, or a primary personality disorder',
-    'You believe the world owes you something without examining your own agency',
-    'You aren’t willing to look candidly at your choices, beliefs, and patterns',
-    'You strongly dislike occasional swearing',
+    {
+      id: 'acute-symptoms',
+      text: 'You are dealing with severe acute symptoms such as psychosis (hallucinations or delusions), mania, grandiosity, or a primary personality disorder',
+    },
+    {
+      id: 'entitlement',
+      text: 'You believe the world owes you something without examining your own agency',
+    },
+    {
+      id: 'unwilling-candor',
+      text: 'You aren’t willing to look candidly at your choices, beliefs, and patterns',
+    },
+    { id: 'swearing', text: 'You strongly dislike occasional swearing' },
   ],
 };
 
 export interface FaqEntry {
+  id: string;
   question: string;
   answer: string;
 }
 
 export const FAQS: FaqEntry[] = [
   {
+    id: 'licensure',
     question: 'Where are you licensed, and do you see clients in person?',
     answer:
       'I am currently licensed to provide therapy in Massachusetts (LMHC #10134), Colorado, and Florida—with New Hampshire licensure coming soon (and that will complete my state footprint). My practice is 100% telehealth only, meaning all sessions take place via secure video from wherever you are most comfortable.',
   },
   {
+    id: 'value',
     question: 'Will I really get something concrete for my $200 per session?',
     answer:
       'Yes. We don’t do aimless venting for 55 minutes. Together we connect your daily behaviors back to your actual values, dismantle the beliefs driving your imposter syndrome, and build practical boundaries you can feel working in real life. That’s also why we start with a free 15-minute consultation—so you can gauge the fit firsthand before spending a dime.',
   },
   {
+    id: 'oon',
     question: 'How does out-of-network insurance reimbursement work?',
     answer:
       'Sessions are $200 for 55 minutes. Because I don’t contract directly with insurance panels, no insurer can dictate your diagnosis, treatment length, or session focus. I provide monthly superbills you can submit directly to your insurer for out-of-network reimbursement, or you can use the Mentaya eligibility tool on the Rates & OON Benefits page to check your benefits in seconds and have them handle claim filing for a 5% fee.',
   },
   {
+    id: 'faa-report',
     question: 'I’m a pilot or controller. Will entering therapy ground me or trigger an automatic FAA report?',
     answer:
       'Hell no—I never notify the FAA or your AME without your explicit signed release and our joint review. Under May 2026 FAA policy updates and the Aviation Medication Transparency Act, routine counseling is increasingly supported. Pilots are not required to report counseling until their next medical exam, and if documentation is ever requested, we review every word together.',
   },
   {
+    id: 'duration',
     question: 'How long does therapy typically take?',
     answer:
       'It depends. Some clients need a focused stretch of sessions to work through a career crisis, medical deferral, or boundary shift. Others choose to stay longer because the clarity and momentum remain genuinely useful. You are always the judge of how much therapy you want—and if we agree you no longer need it, that’s a win worth celebrating.',
   },
   {
+    id: 'no-ai',
     question: 'Do you use AI note-takers or record sessions?',
     answer:
       'No. I do not use artificial intelligence to record our sessions, transcribe audio, or write clinical notes. Every word in your chart and every word on this site comes directly from a human.',
@@ -682,21 +721,25 @@ export const AVIATION_RESOURCES = [
 
 export const AVIATION_FAQS: FaqEntry[] = [
   {
+    id: 'report-immediately',
     question: 'Do I have to report counseling to the FAA immediately?',
     answer:
       'For pilots: no—FAA guidance states you are not obliged to report counseling until your next medical examination. For Air Traffic Control Specialists (ATCS): FAA Order 3930.3C requires notifying the Flight Surgeon between evaluations if counseling is for or related to substance conditions or mental conditions such as anxiety or depression. We walk through your specific role honestly on day one.',
   },
   {
+    id: 'therapist-notify',
     question: 'Does my therapist have to notify the FAA or my AME?',
     answer:
       'Hell no. It is your responsibility as the aviation professional to report medical information on your application. I will never contact the FAA or your AME without your explicit signed release and a line-by-line review together of every single word shared.',
   },
   {
+    id: 'diagnosis-needed',
     question: 'Do I need a diagnosis to come to therapy?',
     answer:
       'No. A diagnosis is only required if you choose to submit superbills to insurance for out-of-network reimbursement, or when symptom severity genuinely meets clinical criteria. Federal Air Surgeon Dr. Susan Northrup noted that only about 0.1% of medical certificate applicants who disclose health issues are final denied—and nobody should ever be grounded for a diagnosis they do not meet.',
   },
   {
+    id: 'medication',
     question: 'What if I am considering or already taking medication?',
     answer:
       'While I do not prescribe medication, the FAA maintains updated guidance for AMEs on antidepressant medications compatible with Special Issuance pathways, looking for documented stability over time. Always coordinate closely with your prescribing clinician and AME before starting or changing medication.',

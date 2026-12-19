@@ -6,6 +6,8 @@ import {
   V5_MEDIA,
   type V5MediaItem,
 } from '../data/siteContent';
+import { EditableText } from '../copy-editor/EditableText';
+import { useV5Copy } from '../copy-editor/V5CopyContext';
 
 const GAUGE_SEGMENTS = [
   { id: 'under-driven', color: '#94a3b8', dashArray: '44.2 100', dashOffset: '0' },
@@ -16,6 +18,7 @@ const GAUGE_SEGMENTS = [
 
 export function V5AutocrossConsole() {
   const sliderId = useId();
+  const { getValue } = useV5Copy();
   const gripCardRef = useRef<HTMLDivElement>(null);
   const [gripCardHeight, setGripCardHeight] = useState<number | null>(null);
   const [gripLevel, setGripLevel] = useState(68);
@@ -59,33 +62,77 @@ export function V5AutocrossConsole() {
         >
           <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest text-white/75">
             <Gauge className="w-4 h-4 text-[#34d399]" aria-hidden="true" />
-            <span>02 // THE AUTOCROSS LINE: GRIP VS. SPINOUT</span>
+            <EditableText
+              id="v5.autocross.eyebrow"
+              label="Autocross · Eyebrow"
+              route="/v5"
+              singleLine
+              defaultText="02 // THE AUTOCROSS LINE: GRIP VS. SPINOUT"
+            />
           </div>
 
-          <h2 className="heading-display font-bold text-white">
-            Pressure doesn’t just make diamonds. It cracks them, too.
-          </h2>
+          <EditableText
+            as="h2"
+            id="v5.autocross.heading"
+            label="Autocross · Heading"
+            route="/v5"
+            className="heading-display font-bold text-white"
+            defaultText="Pressure doesn’t just make diamonds. It cracks them, too."
+          />
 
-          <p className="text-xl sm:text-2xl font-editorial text-white/90 leading-snug">
-            What if you could live life <em>at</em> or <em>near</em> the
-            limit—instead of constantly trying to push past it?
+          <EditableText
+            as="p"
+            id="v5.autocross.lead"
+            label="Autocross · Lead Question"
+            route="/v5"
+            className="text-xl sm:text-2xl font-editorial text-white/90 leading-snug"
+            defaultText="What if you could live life at or near the limit—instead of constantly trying to push past it?"
+          />
+
+          <p className="text-[var(--surface-dark-muted)] leading-relaxed">
+            <EditableText
+              id="v5.autocross.p1.lead"
+              label="Autocross · Paragraph 1 (Lead)"
+              route="/v5"
+              defaultText="The tires on a race car only have so much grip. Just before they lose that grip, they tell you—you’ll hear them start to "
+            />
+            <EditableText
+              id="v5.autocross.p1.chirp"
+              label="Autocross · Paragraph 1 (Accent)"
+              route="/v5"
+              singleLine
+              className="font-bold text-white"
+              defaultText="chirp"
+            />
+            <EditableText
+              id="v5.autocross.p1.tail"
+              label="Autocross · Paragraph 1 (Tail)"
+              route="/v5"
+              defaultText=". Chances are, that’s where you are right now, and it’s a frightening place. You’re afraid you’re going to lose grip completely and spin out."
+            />
           </p>
 
           <p className="text-[var(--surface-dark-muted)] leading-relaxed">
-            The tires on a race car only have so much grip. Just before they lose
-            that grip, they tell you—you’ll hear them start to{' '}
-            <strong className="text-white">chirp</strong>. Chances are, that’s
-            where you are right now, and it’s a frightening place. You’re afraid
-            you’re going to lose grip completely and spin out.
-          </p>
-
-          <p className="text-[var(--surface-dark-muted)] leading-relaxed">
-            Does that mean settling for limitations?{' '}
-            <strong className="text-white">Absolutely not.</strong> It’s that very
-            chirping of the tires that tells an autocross driver where the limit
-            is—and knowing that limit is what gets them around the track{' '}
-            <em>faster</em>. Developing that awareness so you can set real
-            boundaries without burning out is what we do together.
+            <EditableText
+              id="v5.autocross.p2.lead"
+              label="Autocross · Paragraph 2 (Lead)"
+              route="/v5"
+              defaultText="Does that mean settling for limitations? "
+            />
+            <EditableText
+              id="v5.autocross.p2.accent"
+              label="Autocross · Paragraph 2 (Accent)"
+              route="/v5"
+              singleLine
+              className="font-bold text-white"
+              defaultText="Absolutely not."
+            />
+            <EditableText
+              id="v5.autocross.p2.tail"
+              label="Autocross · Paragraph 2 (Tail)"
+              route="/v5"
+              defaultText=" It’s that very chirping of the tires that tells an autocross driver where the limit is—and knowing that limit is what gets them around the track faster. Developing that awareness so you can set real boundaries without burning out is what we do together."
+            />
           </p>
 
           {/* Interactive Grip-O-Meter (Gray -> Green -> Yellow -> Red) */}
@@ -96,14 +143,27 @@ export function V5AutocrossConsole() {
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4">
               <div className="space-y-1">
-                <p className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]">
-                  THE GRIP-O-METER // TRACTION DIAL
-                </p>
+                <EditableText
+                  as="p"
+                  id="v5.autocross.meter.eyebrow"
+                  label="Grip-O-Meter · Eyebrow"
+                  route="/v5"
+                  singleLine
+                  className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]"
+                  defaultText="THE GRIP-O-METER // TRACTION DIAL"
+                />
                 <label
                   htmlFor={sliderId}
                   className="text-sm font-semibold text-white"
                 >
-                  Where are your tires right now?
+                  <EditableText
+                    id="v5.autocross.meter.label"
+                    label="Grip-O-Meter · Label"
+                    route="/v5"
+                    singleLine
+                    interactive
+                    defaultText="Where are your tires right now?"
+                  />
                 </label>
               </div>
               <span
@@ -196,7 +256,7 @@ export function V5AutocrossConsole() {
                   max={100}
                   value={clamped}
                   onChange={(e) => setGripLevel(Number(e.target.value))}
-                  aria-valuetext={`${clamped}% — ${currentZone.badge}`}
+                  aria-valuetext={`${clamped}% — ${getValue(`v5.autocross.zone.${currentZone.id}.badge`, currentZone.badge)}`}
                   className="v5-range w-full mt-4"
                 />
 
@@ -227,7 +287,7 @@ export function V5AutocrossConsole() {
                 </div>
               </div>
 
-              {/* Live Telemetry Readout (stacked over invisible zone sizers so height stays constant) */}
+              {/* Live Telemetry Readout (invisible zone sizers read live getValue without rendering edit icons) */}
               <div className="sm:col-span-7 grid items-start">
                 {AUTOCROSS_ZONES.map((zone) => (
                   <div
@@ -236,16 +296,16 @@ export function V5AutocrossConsole() {
                     className="col-start-1 row-start-1 space-y-3.5 invisible pointer-events-none select-none"
                   >
                     <p className="font-technical text-xs uppercase tracking-widest font-semibold">
-                      {zone.badge}
+                      {getValue(`v5.autocross.zone.${zone.id}.badge`, zone.badge)}
                     </p>
                     <p className="text-xl font-bold leading-snug">
-                      {zone.headline}
+                      {getValue(`v5.autocross.zone.${zone.id}.headline`, zone.headline)}
                     </p>
                     <p className="font-technical text-[11px] uppercase tracking-wider border-y border-white/15 py-2">
-                      TIRE TELEMETRY: {zone.tireState}
+                      TIRE TELEMETRY: {getValue(`v5.autocross.zone.${zone.id}.tireState`, zone.tireState)}
                     </p>
                     <p className="text-sm leading-relaxed">
-                      {zone.reflection}
+                      {getValue(`v5.autocross.zone.${zone.id}.reflection`, zone.reflection)}
                     </p>
                   </div>
                 ))}
@@ -254,21 +314,42 @@ export function V5AutocrossConsole() {
                   className="col-start-1 row-start-1 space-y-3.5"
                   aria-live="polite"
                 >
-                  <p
+                  <EditableText
+                    as="p"
+                    id={`v5.autocross.zone.${currentZone.id}.badge`}
+                    label={`Grip Zone (${currentZone.id}) · Badge`}
+                    route="/v5"
+                    singleLine
                     className="font-technical text-xs uppercase tracking-widest font-semibold"
                     style={{ color: zoneAccent }}
-                  >
-                    {currentZone.badge}
-                  </p>
-                  <h3 className="text-xl font-bold text-white leading-snug">
-                    {currentZone.headline}
-                  </h3>
+                    defaultText={currentZone.badge}
+                  />
+                  <EditableText
+                    as="h3"
+                    id={`v5.autocross.zone.${currentZone.id}.headline`}
+                    label={`Grip Zone (${currentZone.id}) · Headline`}
+                    route="/v5"
+                    className="text-xl font-bold text-white leading-snug"
+                    defaultText={currentZone.headline}
+                  />
                   <p className="font-technical text-[11px] uppercase tracking-wider text-[var(--surface-dark-muted)] border-y border-white/15 py-2">
-                    TIRE TELEMETRY: {currentZone.tireState}
+                    TIRE TELEMETRY:{' '}
+                    <EditableText
+                      id={`v5.autocross.zone.${currentZone.id}.tireState`}
+                      label={`Grip Zone (${currentZone.id}) · Tire State`}
+                      route="/v5"
+                      singleLine
+                      defaultText={currentZone.tireState}
+                    />
                   </p>
-                  <p className="text-sm text-[var(--surface-dark-muted)] leading-relaxed">
-                    {currentZone.reflection}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v5.autocross.zone.${currentZone.id}.reflection`}
+                    label={`Grip Zone (${currentZone.id}) · Reflection`}
+                    route="/v5"
+                    className="text-sm text-[var(--surface-dark-muted)] leading-relaxed"
+                    defaultText={currentZone.reflection}
+                  />
                 </div>
               </div>
             </div>
@@ -290,12 +371,36 @@ export function V5AutocrossConsole() {
           <div className="ds-card border-white/18 bg-white/5 p-6 sm:p-7 flex flex-col gap-5 lg:h-[var(--v5-grip-card-height,auto)]">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-white/15 pb-4 shrink-0">
               <div className="space-y-1">
-                <p className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]">
-                  AUTOCROSS // AT THE LIMIT
-                </p>
-                <p className="text-sm font-semibold text-white">
-                  {photoView === 'car' ? 'Car #99 on Tarmac' : 'Moore AAF Course Line'}
-                </p>
+                <EditableText
+                  as="p"
+                  id="v5.autocross.photo.eyebrow"
+                  label="Autocross Photo · Eyebrow"
+                  route="/v5"
+                  singleLine
+                  className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]"
+                  defaultText="AUTOCROSS // AT THE LIMIT"
+                />
+                {photoView === 'car' ? (
+                  <EditableText
+                    as="p"
+                    id="v5.autocross.photo.title.car"
+                    label="Autocross Photo · Car Title"
+                    route="/v5"
+                    singleLine
+                    className="text-sm font-semibold text-white"
+                    defaultText="Car #99 on Tarmac"
+                  />
+                ) : (
+                  <EditableText
+                    as="p"
+                    id="v5.autocross.photo.title.track"
+                    label="Autocross Photo · Track Title"
+                    route="/v5"
+                    singleLine
+                    className="text-sm font-semibold text-white"
+                    defaultText="Moore AAF Course Line"
+                  />
+                )}
               </div>
               <div
                 className="inline-flex rounded-lg border border-white/20 p-1 bg-white/5 gap-1 shrink-0"
@@ -308,7 +413,14 @@ export function V5AutocrossConsole() {
                   aria-pressed={photoView === 'car'}
                   className={`v5-segment-btn ${photoView === 'car' ? 'is-active' : ''}`}
                 >
-                  CAR #99
+                  <EditableText
+                    id="v5.autocross.photo.btn.car"
+                    label="Autocross Photo · Car Button"
+                    route="/v5"
+                    singleLine
+                    interactive
+                    defaultText="CAR #99"
+                  />
                 </button>
                 <button
                   type="button"
@@ -316,7 +428,14 @@ export function V5AutocrossConsole() {
                   aria-pressed={photoView === 'track'}
                   className={`v5-segment-btn ${photoView === 'track' ? 'is-active' : ''}`}
                 >
-                  MOORE AAF LINE
+                  <EditableText
+                    id="v5.autocross.photo.btn.track"
+                    label="Autocross Photo · Track Button"
+                    route="/v5"
+                    singleLine
+                    interactive
+                    defaultText="MOORE AAF LINE"
+                  />
                 </button>
               </div>
             </div>
@@ -340,11 +459,23 @@ export function V5AutocrossConsole() {
 
               {(activePhoto.caption || activePhoto.credit) && (
                 <figcaption className="shrink-0 text-xs flex flex-wrap items-center justify-between gap-2 text-[var(--surface-dark-muted)]">
-                  {activePhoto.caption && <span>{activePhoto.caption}</span>}
+                  {activePhoto.caption && (
+                    <EditableText
+                      id={`v5.autocross.photo.${photoView}.caption`}
+                      label={`Autocross Photo (${photoView}) · Caption`}
+                      route="/v5"
+                      defaultText={activePhoto.caption}
+                    />
+                  )}
                   {activePhoto.credit && (
-                    <span className="font-technical text-[11px] opacity-80">
-                      {activePhoto.credit}
-                    </span>
+                    <EditableText
+                      id={`v5.autocross.photo.${photoView}.credit`}
+                      label={`Autocross Photo (${photoView}) · Credit`}
+                      route="/v5"
+                      singleLine
+                      className="font-technical text-[11px] opacity-80"
+                      defaultText={activePhoto.credit}
+                    />
                   )}
                 </figcaption>
               )}
@@ -356,12 +487,24 @@ export function V5AutocrossConsole() {
       {/* Bottom Interactive Boundary Telemetry (3 Test Questions Preserved) */}
       <div className="ds-card border-white/15 bg-white/5 p-6 sm:p-8 space-y-5 reveal-on-scroll">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-white/15 pb-3">
-          <p className="font-technical text-xs uppercase tracking-widest text-[#34d399] font-semibold">
-            BOUNDARY TELEMETRY // 3 QUESTIONS TO TEST RIGHT NOW
-          </p>
-          <p className="text-xs text-[var(--surface-dark-muted)]">
-            Select a question to see what changes when a boundary holds.
-          </p>
+          <EditableText
+            as="p"
+            id="v5.autocross.boundary.eyebrow"
+            label="Boundary Telemetry · Eyebrow"
+            route="/v5"
+            singleLine
+            className="font-technical text-xs uppercase tracking-widest text-[#34d399] font-semibold"
+            defaultText="BOUNDARY TELEMETRY // 3 QUESTIONS TO TEST RIGHT NOW"
+          />
+          <EditableText
+            as="p"
+            id="v5.autocross.boundary.subcopy"
+            label="Boundary Telemetry · Hint"
+            route="/v5"
+            singleLine
+            className="text-xs text-[var(--surface-dark-muted)]"
+            defaultText="Select a question to see what changes when a boundary holds."
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap items-start">
@@ -386,9 +529,14 @@ export function V5AutocrossConsole() {
                     <span className="font-technical text-xs text-[#34d399] block font-semibold">
                       QUESTION {item.index}
                     </span>
-                    <span className="text-sm sm:text-base font-semibold text-white block leading-snug">
-                      {item.question}
-                    </span>
+                    <EditableText
+                      id={`v5.autocross.boundary.${item.index}.question`}
+                      label={`Boundary Question ${item.index}`}
+                      route="/v5"
+                      interactive
+                      className="text-sm sm:text-base font-semibold text-white block leading-snug"
+                      defaultText={item.question}
+                    />
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 mt-1 text-white/80 transition-transform ${
@@ -399,7 +547,13 @@ export function V5AutocrossConsole() {
                 </button>
                 {isOpen && (
                   <div className="px-4 pb-4 pt-2 border-t border-white/12 text-xs sm:text-sm text-[var(--surface-dark-muted)] leading-relaxed">
-                    {item.reflection}
+                    <EditableText
+                      as="p"
+                      id={`v5.autocross.boundary.${item.index}.reflection`}
+                      label={`Boundary Question ${item.index} · Reflection`}
+                      route="/v5"
+                      defaultText={item.reflection}
+                    />
                   </div>
                 )}
               </div>

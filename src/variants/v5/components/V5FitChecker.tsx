@@ -1,23 +1,24 @@
 import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { FIT_CRITERIA, PRACTICE_CONFIG } from '../data/siteContent';
+import { EditableText } from '../copy-editor/EditableText';
 
 export function V5FitChecker() {
   const [checkedBest, setCheckedBest] = useState<Record<string, boolean>>({});
   const [checkedNotFor, setCheckedNotFor] = useState<Record<string, boolean>>({});
 
-  const bestCount = FIT_CRITERIA.bestWith.filter((item) => checkedBest[item]).length;
+  const bestCount = FIT_CRITERIA.bestWith.filter((item) => checkedBest[item.id]).length;
   const notForCount = FIT_CRITERIA.notForYouIf.filter(
-    (item) => checkedNotFor[item],
+    (item) => checkedNotFor[item.id],
   ).length;
   const totalChecked = bestCount + notForCount;
 
-  const toggleBest = (item: string) => {
-    setCheckedBest((prev) => ({ ...prev, [item]: !prev[item] }));
+  const toggleBest = (id: string) => {
+    setCheckedBest((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
-  const toggleNotFor = (item: string) => {
-    setCheckedNotFor((prev) => ({ ...prev, [item]: !prev[item] }));
+  const toggleNotFor = (id: string) => {
+    setCheckedNotFor((prev) => ({ ...prev, [id]: !prev[id] }));
   };
 
   const resetAll = () => {
@@ -25,23 +26,35 @@ export function V5FitChecker() {
     setCheckedNotFor({});
   };
 
+  let statusKey = 'idle';
   let statusTag = 'FIT CHECK // SELECT WHAT APPLIES';
   let statusMessage =
     'Check any items above that sound like you to get an instant read on clinical fit.';
 
   if (notForCount > 0) {
-    statusTag = `WORTH FLAGGING UPFRONT // ${notForCount} FRICTION SIGNAL${notForCount > 1 ? 'S' : ''}`;
-    statusMessage =
-      notForCount === 1 &&
-      checkedNotFor[FIT_CRITERIA.notForYouIf[3]]
-        ? 'You flagged swearing—no offense taken. Jonathan swears occasionally in session to keep things human, though we can always clarify style on a free 15-minute call.'
-        : 'Based on what you checked, a different clinician or specialized care setting may serve you much better—or we can verify cleanly during a brief intro call.';
+    if (notForCount === 1 && checkedNotFor.swearing) {
+      statusKey = 'swearing';
+      statusTag = 'WORTH FLAGGING UPFRONT // 1 FRICTION SIGNAL';
+      statusMessage =
+        'You flagged swearing—no offense taken. Jonathan swears occasionally in session to keep things human, though we can always clarify style on a free 15-minute call.';
+    } else {
+      statusKey = 'friction';
+      statusTag = `WORTH FLAGGING UPFRONT // ${notForCount} FRICTION SIGNAL${notForCount > 1 ? 'S' : ''}`;
+      statusMessage =
+        'Based on what you checked, a different clinician or specialized care setting may serve you much better—or we can verify cleanly during a brief intro call.';
+    }
   } else if (bestCount > 0) {
-    statusTag = `STRONG FIT SIGNAL // ${bestCount}/${FIT_CRITERIA.bestWith.length} ALIGNMENTS`;
-    statusMessage =
-      bestCount >= 3
-        ? 'High alignment. You’ll likely click with Jonathan’s direct metaphors, dad-joke candor, and practical pace—book a free 15-minute consultation to test it live.'
-        : 'Promising fit. Jonathan works best with candid, metaphor-friendly clients ready for real change. A free 15-minute call is the quickest way to feel out the dynamic.';
+    if (bestCount >= 3) {
+      statusKey = 'strong';
+      statusTag = `STRONG FIT SIGNAL // ${bestCount}/${FIT_CRITERIA.bestWith.length} ALIGNMENTS`;
+      statusMessage =
+        'High alignment. You’ll likely click with Jonathan’s direct metaphors, dad-joke candor, and practical pace—book a free 15-minute consultation to test it live.';
+    } else {
+      statusKey = 'promising';
+      statusTag = `STRONG FIT SIGNAL // ${bestCount}/${FIT_CRITERIA.bestWith.length} ALIGNMENTS`;
+      statusMessage =
+        'Promising fit. Jonathan works best with candid, metaphor-friendly clients ready for real change. A free 15-minute call is the quickest way to feel out the dynamic.';
+    }
   }
 
   return (
@@ -57,7 +70,15 @@ export function V5FitChecker() {
                 className="w-5 h-5 text-[var(--accent-signal)]"
                 aria-hidden="true"
               />
-              <h3 className="text-xl font-bold">I work best with clients who…</h3>
+              <EditableText
+                as="h3"
+                id="v5.fit.best.heading"
+                label="Fit Checker · Best With Heading"
+                route="/v5/about"
+                singleLine
+                className="text-xl font-bold"
+                defaultText="I work best with clients who…"
+              />
             </div>
             <span className="font-technical text-xs font-semibold text-[var(--accent-signal)]">
               {bestCount}/{FIT_CRITERIA.bestWith.length}
@@ -65,26 +86,29 @@ export function V5FitChecker() {
           </div>
 
           <ul className="space-y-3.5 text-sm sm:text-base text-[var(--ink-secondary)]">
-            {FIT_CRITERIA.bestWith.map((point) => {
-              const isChecked = Boolean(checkedBest[point]);
+            {FIT_CRITERIA.bestWith.map((point, idx) => {
+              const isChecked = Boolean(checkedBest[point.id]);
               return (
-                <li key={point}>
+                <li key={point.id}>
                   <label className="flex items-start gap-3 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={isChecked}
-                      onChange={() => toggleBest(point)}
+                      onChange={() => toggleBest(point.id)}
                       className="mt-1 shrink-0 w-4 h-4 accent-[var(--accent-signal)] cursor-pointer"
                     />
-                    <span
+                    <EditableText
+                      id={`v5.fit.best.${point.id}`}
+                      label={`Fit Checker · Best With #${idx + 1}`}
+                      route="/v5/about"
+                      interactive
                       className={
                         isChecked
                           ? 'text-[var(--ink-primary)] font-medium'
                           : ''
                       }
-                    >
-                      {point}
-                    </span>
+                      defaultText={point.text}
+                    />
                   </label>
                 </li>
               );
@@ -102,9 +126,15 @@ export function V5FitChecker() {
                 className="w-5 h-5 text-[var(--ink-muted)]"
                 aria-hidden="true"
               />
-              <h3 className="text-xl font-bold">
-                I’m probably not the therapist for you if…
-              </h3>
+              <EditableText
+                as="h3"
+                id="v5.fit.notfor.heading"
+                label="Fit Checker · Not For You Heading"
+                route="/v5/about"
+                singleLine
+                className="text-xl font-bold"
+                defaultText="I’m probably not the therapist for you if…"
+              />
             </div>
             <span className="font-technical text-xs text-[var(--ink-muted)]">
               {notForCount}/{FIT_CRITERIA.notForYouIf.length}
@@ -112,26 +142,29 @@ export function V5FitChecker() {
           </div>
 
           <ul className="space-y-3.5 text-sm sm:text-base text-[var(--ink-secondary)]">
-            {FIT_CRITERIA.notForYouIf.map((point) => {
-              const isChecked = Boolean(checkedNotFor[point]);
+            {FIT_CRITERIA.notForYouIf.map((point, idx) => {
+              const isChecked = Boolean(checkedNotFor[point.id]);
               return (
-                <li key={point}>
+                <li key={point.id}>
                   <label className="flex items-start gap-3 cursor-pointer select-none">
                     <input
                       type="checkbox"
                       checked={isChecked}
-                      onChange={() => toggleNotFor(point)}
+                      onChange={() => toggleNotFor(point.id)}
                       className="mt-1 shrink-0 w-4 h-4 accent-[var(--ink-primary)] cursor-pointer"
                     />
-                    <span
+                    <EditableText
+                      id={`v5.fit.notfor.${point.id}`}
+                      label={`Fit Checker · Not For You #${idx + 1}`}
+                      route="/v5/about"
+                      interactive
                       className={
                         isChecked
                           ? 'text-[var(--ink-primary)] font-medium'
                           : ''
                       }
-                    >
-                      {point}
-                    </span>
+                      defaultText={point.text}
+                    />
                   </label>
                 </li>
               );
@@ -149,12 +182,23 @@ export function V5FitChecker() {
         }`}
       >
         <div className="space-y-1.5 max-w-2xl">
-          <p className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]">
-            {statusTag}
-          </p>
-          <p className="text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed">
-            {statusMessage}
-          </p>
+          <EditableText
+            as="p"
+            id={`v5.fit.status.${statusKey}.tag`}
+            label={`Fit Checker · Status Tag (${statusKey})`}
+            route="/v5/about"
+            singleLine
+            className="font-technical text-xs uppercase tracking-widest font-semibold text-[var(--accent-signal)]"
+            defaultText={statusTag}
+          />
+          <EditableText
+            as="p"
+            id={`v5.fit.status.${statusKey}.message`}
+            label={`Fit Checker · Status Message (${statusKey})`}
+            route="/v5/about"
+            className="text-sm sm:text-base text-[var(--ink-primary)] leading-relaxed"
+            defaultText={statusMessage}
+          />
         </div>
 
         <div className="flex flex-wrap items-center gap-3 shrink-0">
@@ -165,7 +209,14 @@ export function V5FitChecker() {
               className="v5-btn-secondary"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <EditableText
+                id="v5.fit.reset"
+                label="Fit Checker · Reset Button"
+                route="/v5/about"
+                singleLine
+                interactive
+                defaultText="Reset"
+              />
             </button>
           )}
           <a
@@ -174,7 +225,14 @@ export function V5FitChecker() {
             rel="noopener noreferrer"
             className="v5-btn-primary"
           >
-            <span>Schedule Free 15-Min Consult</span>
+            <EditableText
+              id="v5.fit.cta"
+              label="Fit Checker · Consult CTA"
+              route="/v5/about"
+              singleLine
+              interactive
+              defaultText="Schedule Free 15-Min Consult"
+            />
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>
