@@ -1,0 +1,77 @@
+import type { V5MediaItem } from '../data/siteContent';
+
+interface V5MediaFigureProps {
+  media: V5MediaItem;
+  priority?: 'high' | 'low' | 'default';
+  aspectClassName?: string;
+  className?: string;
+  tone?: 'light' | 'dark';
+  showCaption?: boolean;
+  flush?: boolean;
+}
+
+/** Static, non-clickable editorial media figure for V5 (no lightbox modal per stakeholder feedback) */
+export function V5MediaFigure({
+  media,
+  priority = 'default',
+  aspectClassName = 'aspect-[4/3]',
+  className = '',
+  tone = 'light',
+  showCaption = true,
+  flush = false,
+}: V5MediaFigureProps) {
+  const imgPriorityProps =
+    priority === 'high'
+      ? ({ fetchpriority: 'high' } as Record<string, string>)
+      : priority === 'low'
+        ? ({ fetchpriority: 'low', loading: 'lazy' } as Record<string, string>)
+        : ({ loading: 'lazy' } as Record<string, string>);
+
+  const isDark = tone === 'dark';
+  const hasFooter = showCaption && Boolean(media.caption || media.credit);
+
+  return (
+    <figure
+      className={`${
+        flush
+          ? 'overflow-hidden'
+          : `ds-card overflow-hidden ${
+              isDark
+                ? 'border-[var(--surface-dark-ink)]/20 bg-[var(--surface-dark-ink)]/5 text-[var(--surface-dark-ink)]'
+                : 'border-[var(--border-hairline)] bg-[var(--surface-card)] text-[var(--ink-primary)]'
+            }`
+      } ${className}`}
+    >
+      <img
+        src={media.src}
+        alt={media.alt}
+        width={media.width}
+        height={media.height}
+        {...imgPriorityProps}
+        style={
+          media.objectPosition
+            ? { objectPosition: media.objectPosition }
+            : undefined
+        }
+        className={`w-full ${aspectClassName} object-cover block`}
+      />
+
+      {hasFooter && (
+        <figcaption
+          className={`px-4 py-2.5 border-t text-xs flex flex-wrap items-center justify-between gap-2 ${
+            isDark
+              ? 'border-[var(--surface-dark-ink)]/15 text-[var(--surface-dark-muted)]'
+              : 'border-[var(--border-hairline)] text-[var(--ink-secondary)]'
+          }`}
+        >
+          {media.caption && <span>{media.caption}</span>}
+          {media.credit && (
+            <span className="font-technical text-[11px] opacity-80">
+              {media.credit}
+            </span>
+          )}
+        </figcaption>
+      )}
+    </figure>
+  );
+}

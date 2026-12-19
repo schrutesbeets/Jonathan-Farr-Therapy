@@ -29,6 +29,14 @@ import { AviationPage as V4AviationPage } from './variants/v4/pages/AviationPage
 import { BlogPage as V4BlogPage } from './variants/v4/pages/BlogPage';
 import { BlogPostPage as V4BlogPostPage } from './variants/v4/pages/BlogPostPage';
 import { ContactPage as V4ContactPage } from './variants/v4/pages/ContactPage';
+import { V5Layout } from './variants/v5/V5Layout';
+import { HomePage as V5HomePage } from './variants/v5/pages/HomePage';
+import { AboutPage as V5AboutPage } from './variants/v5/pages/AboutPage';
+import { ServicesPage as V5ServicesPage } from './variants/v5/pages/ServicesPage';
+import { AviationPage as V5AviationPage } from './variants/v5/pages/AviationPage';
+import { BlogPage as V5BlogPage } from './variants/v5/pages/BlogPage';
+import { BlogPostPage as V5BlogPostPage } from './variants/v5/pages/BlogPostPage';
+import { ContactPage as V5ContactPage } from './variants/v5/pages/ContactPage';
 
 export default function App() {
   return (
@@ -75,6 +83,17 @@ export default function App() {
           <Route path="blog/:slug" element={<V4BlogPostPage />} />
           <Route path="contact" element={<V4ContactPage />} />
           <Route path="*" element={<V4HomePage />} />
+        </Route>
+
+        <Route path="/v5" element={<V5Layout />}>
+          <Route index element={<V5HomePage />} />
+          <Route path="about" element={<V5AboutPage />} />
+          <Route path="services" element={<V5ServicesPage />} />
+          <Route path="aviation-professionals" element={<V5AviationPage />} />
+          <Route path="blog" element={<V5BlogPage />} />
+          <Route path="blog/:slug" element={<V5BlogPostPage />} />
+          <Route path="contact" element={<V5ContactPage />} />
+          <Route path="*" element={<V5HomePage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

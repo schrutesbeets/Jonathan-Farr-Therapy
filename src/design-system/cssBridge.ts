@@ -176,6 +176,27 @@ export function buildCssVars(
     };
   }
 
+  if (variantId === 'v5') {
+    return {
+      ...sharedVars,
+      '--surface-bg': colors.pageBg,
+      '--surface-card': colors.surfaceAlt,
+      '--surface-dark': inkIsLight ? colors.surfaceAlt : colors.accentSecondary,
+      '--surface-dark-ink': inkIsLight ? colors.inkPrimary : '#f8f7f4',
+      '--surface-dark-muted': `color-mix(in oklab, ${inkIsLight ? colors.inkPrimary : '#f8f7f4'} 78%, ${inkIsLight ? colors.surfaceAlt : colors.accentSecondary})`,
+      '--ink-primary': colors.inkPrimary,
+      '--ink-secondary': colors.inkSecondary,
+      '--ink-muted': `color-mix(in oklab, ${colors.inkSecondary} 76%, ${colors.pageBg})`,
+      '--accent-signal': colors.accentPrimary,
+      '--accent-signal-hover': colors.accentSecondary,
+      '--border-hairline': colors.accentSoft,
+      '--font-display': headingStack,
+      '--font-serif': headingStack,
+      '--font-sans': bodyStack,
+      '--font-mono': accentStack,
+    };
+  }
+
   return {
     ...sharedVars,
     '--devora-white': colors.pageBg,

@@ -107,6 +107,7 @@ const VARIANT_OPTIONS: readonly { id: VariantId; label: string }[] = [
   { id: 'v2', label: 'V2 · Meriden Bold' },
   { id: 'v3', label: 'V3 · Fletcher Editorial' },
   { id: 'v4', label: 'V4 · Devora Modern' },
+  { id: 'v5', label: 'V5 · Farr Minimal & Navy' },
 ];
 
 const V1_SUPPORTED_SUBPATHS = new Set([
@@ -129,7 +130,7 @@ function resolveVariantPath(
   currentPathname: string,
   targetVariant: VariantId,
 ): string {
-  const withoutVariant = currentPathname.replace(/^\/v[1234](?=\/|$)/, '');
+  const withoutVariant = currentPathname.replace(/^\/v[12345](?=\/|$)/, '');
   const normalized =
     withoutVariant === '/'
       ? ''
