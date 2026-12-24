@@ -7,7 +7,7 @@ import {
 } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
 import { V5FitChecker } from '../components/V5FitChecker';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function AboutPage() {
   const timelineSteps = [...EDUCATION_CREDENTIALS].reverse();

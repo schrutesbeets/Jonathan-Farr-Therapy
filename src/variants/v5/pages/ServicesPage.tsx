@@ -7,7 +7,7 @@ import {
   V5_MEDIA,
 } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function ServicesPage() {
   return (

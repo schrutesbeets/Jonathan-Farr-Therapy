@@ -26,7 +26,7 @@ import { V5MediaFigure } from '../components/V5MediaFigure';
 import { V5AutocrossConsole } from '../components/V5AutocrossConsole';
 import { V5PopulationTabs } from '../components/V5PopulationTabs';
 import { V5FaqAccordion } from '../components/V5FaqAccordion';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 import type { V5OutletContext } from '../V5Layout';
 
 export function HomePage() {

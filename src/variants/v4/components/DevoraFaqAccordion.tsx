@@ -2,6 +2,11 @@ import { Fragment, type ReactNode } from 'react';
 import { Link } from 'react-router-dom';
 import { Plus } from 'lucide-react';
 import type { FaqItem, RichSegment } from '../data/siteContent';
+import { EditableText } from '../../../copy-editor/EditableText';
+
+function segmentsToPlainText(segments: RichSegment[]): string {
+  return segments.map((seg) => seg.text).join('');
+}
 
 function RichTextLine({
   segments,
@@ -56,6 +61,8 @@ interface DevoraFaqAccordionProps {
   tone?: 'light' | 'dark';
   labelledBy?: string;
   ariaLabel?: string;
+  scope: string;
+  route: string;
 }
 
 export function DevoraFaqAccordion({
@@ -63,6 +70,8 @@ export function DevoraFaqAccordion({
   tone = 'light',
   labelledBy,
   ariaLabel,
+  scope,
+  route,
 }: DevoraFaqAccordionProps) {
   const questionClass =
     tone === 'light'
@@ -74,6 +83,7 @@ export function DevoraFaqAccordion({
     tone === 'light'
       ? 'text-[var(--devora-ink-muted)]'
       : 'text-[var(--devora-on-navy-muted)]';
+  const scopeLabel = scope === 'aviation' ? 'Aviation FAQ' : 'Home FAQ';
 
   return (
     <div
@@ -82,14 +92,18 @@ export function DevoraFaqAccordion({
       aria-label={!labelledBy ? ariaLabel : undefined}
       className={`devora-accordion ${tone === 'dark' ? 'is-dark' : ''}`}
     >
-      {items.map((item) => (
-        <details key={item.question} className="group">
+      {items.map((item, qIdx) => (
+        <details key={qIdx} className="group">
           <summary>
-            <span
+            <EditableText
+              id={`v4.faq.${scope}.${qIdx}.question`}
+              label={`${scopeLabel} #${qIdx + 1} · Question`}
+              route={route}
+              singleLine
+              interactive
               className={`devora-display text-lg sm:text-xl font-medium transition-colors ${questionClass}`}
-            >
-              {item.question}
-            </span>
+              defaultText={item.question}
+            />
             <Plus
               className={`devora-acc-icon w-5 h-5 ${iconClass}`}
               aria-hidden="true"
@@ -99,25 +113,43 @@ export function DevoraFaqAccordion({
           <div className="pt-4">
             <div className={`space-y-3.5 text-base leading-relaxed max-w-2xl ${answerClass}`}>
               {item.paragraphs.map((para, idx) => (
-                <p key={idx}>
-                  <RichTextLine segments={para} tone={tone} />
-                </p>
+                <EditableText
+                  key={idx}
+                  as="p"
+                  id={`v4.faq.${scope}.${qIdx}.p.${idx}`}
+                  label={`${scopeLabel} #${qIdx + 1} · Paragraph ${idx + 1}`}
+                  route={route}
+                  defaultText={segmentsToPlainText(para)}
+                  richFallback={<RichTextLine segments={para} tone={tone} />}
+                />
               ))}
 
               {item.bullets && item.bullets.length > 0 && (
                 <ul className="list-disc pl-6 space-y-2">
                   {item.bullets.map((bullet, bIdx) => (
-                    <li key={bIdx}>
-                      <RichTextLine segments={bullet} tone={tone} />
-                    </li>
+                    <EditableText
+                      key={bIdx}
+                      as="li"
+                      id={`v4.faq.${scope}.${qIdx}.b.${bIdx}`}
+                      label={`${scopeLabel} #${qIdx + 1} · Bullet ${bIdx + 1}`}
+                      route={route}
+                      defaultText={segmentsToPlainText(bullet)}
+                      richFallback={<RichTextLine segments={bullet} tone={tone} />}
+                    />
                   ))}
                 </ul>
               )}
 
               {item.followUpParagraphs?.map((para, fIdx) => (
-                <p key={fIdx}>
-                  <RichTextLine segments={para} tone={tone} />
-                </p>
+                <EditableText
+                  key={fIdx}
+                  as="p"
+                  id={`v4.faq.${scope}.${qIdx}.fp.${fIdx}`}
+                  label={`${scopeLabel} #${qIdx + 1} · Follow-Up ${fIdx + 1}`}
+                  route={route}
+                  defaultText={segmentsToPlainText(para)}
+                  richFallback={<RichTextLine segments={para} tone={tone} />}
+                />
               ))}
             </div>
           </div>

@@ -17,7 +17,7 @@ import {
 } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
 import { V5FaqAccordion } from '../components/V5FaqAccordion';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function AviationPage() {
   const [activeStepIdx, setActiveStepIdx] = useState(0);

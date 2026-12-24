@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { CLIENT_POPULATIONS } from '../data/siteContent';
 import { V5MediaFigure } from './V5MediaFigure';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function V5PopulationTabs() {
   const baseId = useId();

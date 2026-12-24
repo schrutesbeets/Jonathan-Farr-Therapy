@@ -1,6 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { FIT_CRITERIA, PRACTICE_CONFIG } from '../data/siteContent';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function V1FitChecker() {
   const [checkedBest, setCheckedBest] = useState<Record<string, boolean>>({});
@@ -57,7 +58,15 @@ export function V1FitChecker() {
                 className="w-5 h-5 text-[var(--accent-signal)]"
                 aria-hidden="true"
               />
-              <h3 className="text-lg font-bold">I work best with clients who…</h3>
+              <EditableText
+                as="h3"
+                id="v1.about.fit.best.heading"
+                label="Fit Checker · Best With Heading"
+                route="/v1/about"
+                singleLine
+                className="text-lg font-bold"
+                defaultText="I work best with clients who…"
+              />
             </div>
             <span className="font-technical text-xs text-[var(--accent-signal)]">
               {bestCount}/{FIT_CRITERIA.bestWith.length}
@@ -65,7 +74,7 @@ export function V1FitChecker() {
           </div>
 
           <ul className="space-y-3.5 text-sm sm:text-base text-[var(--ink-secondary)]">
-            {FIT_CRITERIA.bestWith.map((point) => {
+            {FIT_CRITERIA.bestWith.map((point, idx) => {
               const isChecked = Boolean(checkedBest[point]);
               return (
                 <li key={point}>
@@ -76,15 +85,18 @@ export function V1FitChecker() {
                       onChange={() => toggleBest(point)}
                       className="mt-1 shrink-0 w-4 h-4 accent-[var(--accent-signal)] cursor-pointer"
                     />
-                    <span
+                    <EditableText
+                      id={`v1.about.fit.best.item.${idx}`}
+                      label={`Fit Checker · Best With #${idx + 1}`}
+                      route="/v1/about"
+                      interactive
                       className={
                         isChecked
                           ? 'text-[var(--ink-primary)] font-medium'
                           : ''
                       }
-                    >
-                      {point}
-                    </span>
+                      defaultText={point}
+                    />
                   </label>
                 </li>
               );
@@ -102,9 +114,14 @@ export function V1FitChecker() {
                 className="w-5 h-5 text-[var(--ink-muted)]"
                 aria-hidden="true"
               />
-              <h3 className="text-lg font-bold">
-                I’m probably not the therapist for you if…
-              </h3>
+              <EditableText
+                as="h3"
+                id="v1.about.fit.notfor.heading"
+                label="Fit Checker · Not For You Heading"
+                route="/v1/about"
+                className="text-lg font-bold"
+                defaultText="I’m probably not the therapist for you if…"
+              />
             </div>
             <span className="font-technical text-xs text-[var(--ink-muted)]">
               {notForCount}/{FIT_CRITERIA.notForYouIf.length}
@@ -112,7 +129,7 @@ export function V1FitChecker() {
           </div>
 
           <ul className="space-y-3.5 text-sm sm:text-base text-[var(--ink-secondary)]">
-            {FIT_CRITERIA.notForYouIf.map((point) => {
+            {FIT_CRITERIA.notForYouIf.map((point, idx) => {
               const isChecked = Boolean(checkedNotFor[point]);
               return (
                 <li key={point}>
@@ -123,15 +140,18 @@ export function V1FitChecker() {
                       onChange={() => toggleNotFor(point)}
                       className="mt-1 shrink-0 w-4 h-4 accent-[var(--ink-primary)] cursor-pointer"
                     />
-                    <span
+                    <EditableText
+                      id={`v1.about.fit.notfor.item.${idx}`}
+                      label={`Fit Checker · Not For You #${idx + 1}`}
+                      route="/v1/about"
+                      interactive
                       className={
                         isChecked
                           ? 'text-[var(--ink-primary)] font-medium'
                           : ''
                       }
-                    >
-                      {point}
-                    </span>
+                      defaultText={point}
+                    />
                   </label>
                 </li>
               );
@@ -166,7 +186,14 @@ export function V1FitChecker() {
               className="v1-btn-secondary"
             >
               <RotateCcw className="w-3.5 h-3.5" aria-hidden="true" />
-              <span>Reset</span>
+              <EditableText
+                id="v1.about.fit.reset"
+                label="Fit Checker · Reset Button"
+                route="/v1/about"
+                singleLine
+                interactive
+                defaultText="Reset"
+              />
             </button>
           )}
           <a
@@ -175,7 +202,14 @@ export function V1FitChecker() {
             rel="noopener noreferrer"
             className="v1-btn-primary"
           >
-            <span>Schedule Free 15-Min Consult</span>
+            <EditableText
+              id="v1.about.fit.cta"
+              label="Fit Checker · Consult CTA"
+              route="/v1/about"
+              singleLine
+              interactive
+              defaultText="Schedule Free 15-Min Consult"
+            />
             <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
           </a>
         </div>

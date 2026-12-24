@@ -10,6 +10,7 @@ import { DevoraFaqAccordion } from '../components/DevoraFaqAccordion';
 import { DevoraColorFillText } from '../components/DevoraColorFillText';
 import type { V4OutletContext } from '../V4Layout';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 const OFFICIAL_RESOURCES = [
   {
@@ -51,28 +52,41 @@ export function AviationPage() {
               <DevoraLabel
                 text="Pilots · Air Traffic Control Specialists · Flight Attendants"
                 tone="dark"
+                copyId="v4.aviation.hero.eyebrow"
+                copyLabel="Aviation Hero · Eyebrow"
+                copyRoute="/v4/aviation-professionals"
               />
             </div>
 
-            <h1 data-blur-reveal="" className="devora-h1 text-white">
-              Pilots are people, too.
-            </h1>
+            <EditableText
+              as="h1"
+              id="v4.aviation.hero.title"
+              label="Aviation Hero · Headline"
+              route="/v4/aviation-professionals"
+              dataBlurReveal
+              className="devora-h1 text-white"
+              defaultText="Pilots are people, too."
+            />
 
-            <p data-blur-reveal="" className="devora-h4 text-white/90">
-              You don’t have to choose between your career and your health.
-            </p>
+            <EditableText
+              as="p"
+              id="v4.aviation.hero.quote"
+              label="Aviation Hero · Subheadline"
+              route="/v4/aviation-professionals"
+              dataBlurReveal
+              className="devora-h4 text-white/90"
+              defaultText="You don’t have to choose between your career and your health."
+            />
 
-            <p
-              data-blur-reveal=""
+            <EditableText
+              as="p"
+              id="v4.aviation.hero.body"
+              label="Aviation Hero · Body"
+              route="/v4/aviation-professionals"
+              dataBlurReveal
               className="text-base sm:text-lg text-[var(--devora-on-navy-muted)] max-w-2xl leading-relaxed"
-            >
-              Flying is a core part of your identity—and your livelihood.
-              Whether you’ve been thinking about therapy while worried it could
-              ground you, your medical application got deferred and you need a
-              therapist to help get you back in the sky, or you’re a flight
-              attendant at your breaking point, you need care from a clinician
-              who knows your world.
-            </p>
+              defaultText="Flying is a core part of your identity—and your livelihood. Whether you’ve been thinking about therapy while worried it could ground you, your medical application got deferred and you need a therapist to help get you back in the sky, or you’re a flight attendant at your breaking point, you need care from a clinician who knows your world."
+            />
 
             <div data-blur-reveal="" className="pt-2">
               <a
@@ -81,7 +95,14 @@ export function AviationPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-white"
               >
-                <span>Schedule Free 15-Minute Consultation</span>
+                <EditableText
+                  id="v4.aviation.hero.cta"
+                  label="Aviation Hero · CTA"
+                  route="/v4/aviation-professionals"
+                  singleLine
+                  interactive
+                  defaultText="Schedule Free 15-Minute Consultation"
+                />
                 <ArrowUpRight className="w-4 h-4 devora-icon-arrow-up-right" aria-hidden="true" />
               </a>
             </div>
@@ -99,9 +120,15 @@ export function AviationPage() {
                 height={1200}
                 className="w-full h-auto aspect-[4/3] object-cover object-top"
               />
-              <figcaption className="px-4 py-2.5 text-xs text-[var(--devora-on-navy-muted)]">
-                Me on a discovery flight from Minuteman Airport (6B6)
-              </figcaption>
+              <EditableText
+                as="figcaption"
+                id="v4.aviation.hero.caption"
+                label="Aviation Hero · Photo Caption"
+                route="/v4/aviation-professionals"
+                singleLine
+                className="px-4 py-2.5 text-xs text-[var(--devora-on-navy-muted)]"
+                defaultText="Me on a discovery flight from Minuteman Airport (6B6)"
+              />
             </figure>
           </div>
         </div>
@@ -112,45 +139,68 @@ export function AviationPage() {
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
           <div className="lg:col-span-7 space-y-5">
             <div data-scroll-reveal="">
-              <DevoraLabel text="Aviation-Informed Counseling · 12+ Years Experience" />
+              <DevoraLabel
+                text="Aviation-Informed Counseling · 12+ Years Experience"
+                copyId="v4.aviation.care.eyebrow"
+                copyLabel="Aviation Care · Eyebrow"
+                copyRoute="/v4/aviation-professionals"
+              />
             </div>
             <DevoraColorFillText
               as="h2"
               text="Transparent documentation. Zero surprises."
               className="devora-h2"
               animStyle={animStyle}
+              copyId="v4.aviation.care.heading"
+              copyLabel="Aviation Care · Heading"
+              copyRoute="/v4/aviation-professionals"
             />
-            <p
-              data-scroll-reveal=""
+            <EditableText
+              as="p"
+              id="v4.aviation.care.p1"
+              label="Aviation Care · Paragraph 1"
+              route="/v4/aviation-professionals"
+              dataScrollReveal
               className="text-base sm:text-lg text-[var(--devora-ink-muted)] leading-relaxed"
-            >
-              I come to this work with a passion for human flight and a strong
-              awareness of your context: constant crossing of time zones,
-              stretches away from family, and the daily uncertainties of the job
-              so you don’t have to spend half your session explaining how
-              aviation works.
-            </p>
-            <p
-              data-scroll-reveal=""
+              defaultText="I come to this work with a passion for human flight and a strong awareness of your context: constant crossing of time zones, stretches away from family, and the daily uncertainties of the job so you don’t have to spend half your session explaining how aviation works."
+            />
+            <EditableText
+              as="p"
+              id="v4.aviation.care.p2"
+              label="Aviation Care · Paragraph 2"
+              route="/v4/aviation-professionals"
+              dataScrollReveal
               className="text-base sm:text-lg text-[var(--devora-ink-muted)] leading-relaxed"
-            >
-              <strong className="text-[var(--devora-ink)]">I’ll bring</strong> my
-              knowledge, enthusiasm, and skill with clinical documentation. When
-              the FAA requests records, I know how to satisfy those
-              requirements—and it is always a{' '}
-              <strong className="text-[var(--devora-ink)]">
-                transparent, collaborative process
-              </strong>{' '}
-              where you review every word before anything is shared.
-            </p>
-            <p
-              data-scroll-reveal=""
+              defaultText="I’ll bring my knowledge, enthusiasm, and skill with clinical documentation. When the FAA requests records, I know how to satisfy those requirements—and it is always a transparent, collaborative process where you review every word before anything is shared."
+              richFallback={
+                <>
+                  <strong className="text-[var(--devora-ink)]">I’ll bring</strong> my
+                  knowledge, enthusiasm, and skill with clinical documentation. When
+                  the FAA requests records, I know how to satisfy those
+                  requirements—and it is always a{' '}
+                  <strong className="text-[var(--devora-ink)]">
+                    transparent, collaborative process
+                  </strong>{' '}
+                  where you review every word before anything is shared.
+                </>
+              }
+            />
+            <EditableText
+              as="p"
+              id="v4.aviation.care.p3"
+              label="Aviation Care · Paragraph 3"
+              route="/v4/aviation-professionals"
+              dataScrollReveal
               className="text-base sm:text-lg text-[var(--devora-ink-muted)] leading-relaxed"
-            >
-              <strong className="text-[var(--devora-ink)]">You’ll bring</strong> a
-              desire for change and a willingness to be candid. Apprehension,
-              confusion, worry, frustration—all of that is welcome in the room.
-            </p>
+              defaultText="You’ll bring a desire for change and a willingness to be candid. Apprehension, confusion, worry, frustration—all of that is welcome in the room."
+              richFallback={
+                <>
+                  <strong className="text-[var(--devora-ink)]">You’ll bring</strong> a
+                  desire for change and a willingness to be candid. Apprehension,
+                  confusion, worry, frustration—all of that is welcome in the room.
+                </>
+              }
+            />
           </div>
 
           <aside
@@ -160,14 +210,24 @@ export function AviationPage() {
           >
             <div className="flex items-center gap-2 devora-meta text-xs uppercase font-semibold text-[var(--devora-ink)] border-b border-[var(--devora-border)] pb-3">
               <FileCheck2 className="w-4 h-4 text-[var(--devora-umber)]" aria-hidden="true" />
-              <span>Things Are Changing · Official FAA &amp; PMHC Links</span>
+              <EditableText
+                id="v4.aviation.resources.eyebrow"
+                label="Aviation Resources · Eyebrow"
+                route="/v4/aviation-professionals"
+                singleLine
+                defaultText="Things Are Changing · Official FAA & PMHC Links"
+              />
             </div>
-            <p className="text-sm text-[var(--devora-ink-muted)]">
-              Up until recently, aviation mental health was left in the shadows.
-              These official resources outline your rights and pathways:
-            </p>
+            <EditableText
+              as="p"
+              id="v4.aviation.resources.intro"
+              label="Aviation Resources · Intro"
+              route="/v4/aviation-professionals"
+              className="text-sm text-[var(--devora-ink-muted)]"
+              defaultText="Up until recently, aviation mental health was left in the shadows. These official resources outline your rights and pathways:"
+            />
             <ul className="space-y-3 list-none p-0 m-0">
-              {OFFICIAL_RESOURCES.map((res) => (
+              {OFFICIAL_RESOURCES.map((res, idx) => (
                 <li key={res.href}>
                   <a
                     href={res.href}
@@ -175,7 +235,13 @@ export function AviationPage() {
                     rel="noopener noreferrer"
                     className="flex items-start justify-between gap-3 text-sm font-medium text-[var(--devora-umber)] hover:text-[var(--devora-ink)] underline decoration-1 underline-offset-4"
                   >
-                    <span>{res.label}</span>
+                    <EditableText
+                      id={`v4.aviation.resources.item.${idx}`}
+                      label={`Aviation Resource #${idx + 1}`}
+                      route="/v4/aviation-professionals"
+                      interactive
+                      defaultText={res.label}
+                    />
                     <ExternalLink
                       className="w-4 h-4 shrink-0 mt-0.5"
                       aria-hidden="true"
@@ -198,19 +264,31 @@ export function AviationPage() {
             className="ds-container devora-gradient-card-diag p-8 sm:p-12 grid grid-cols-1 md:grid-cols-12 ds-grid-gap items-center"
           >
             <div className="md:col-span-8 space-y-3">
-              <p className="devora-meta text-xs uppercase text-white/80">
-                2026 Regulatory Shift
-              </p>
-              <h2 className="devora-h3 text-white">
-                May 2026 FAA Guidance &amp; Senate Bill 3258
-              </h2>
-              <p className="text-base text-white/90 leading-relaxed">
-                The FAA announced updated guidance encouraging pilots and air
-                traffic controllers to seek mental health counseling, followed by
-                unanimous US Senate passage of the Aviation Medication
-                Transparency Act of 2026. Seeking support earlier protects both
-                your livelihood and your well-being.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.aviation.policy.eyebrow"
+                label="Policy Shift · Eyebrow"
+                route="/v4/aviation-professionals"
+                singleLine
+                className="devora-meta text-xs uppercase text-white/80"
+                defaultText="2026 Regulatory Shift"
+              />
+              <EditableText
+                as="h2"
+                id="v4.aviation.policy.heading"
+                label="Policy Shift · Heading"
+                route="/v4/aviation-professionals"
+                className="devora-h3 text-white"
+                defaultText="May 2026 FAA Guidance & Senate Bill 3258"
+              />
+              <EditableText
+                as="p"
+                id="v4.aviation.policy.body"
+                label="Policy Shift · Body"
+                route="/v4/aviation-professionals"
+                className="text-base text-white/90 leading-relaxed"
+                defaultText="The FAA announced updated guidance encouraging pilots and air traffic controllers to seek mental health counseling, followed by unanimous US Senate passage of the Aviation Medication Transparency Act of 2026. Seeking support earlier protects both your livelihood and your well-being."
+              />
             </div>
             <div className="md:col-span-4 md:text-right">
               <a
@@ -219,7 +297,7 @@ export function AviationPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-white"
               >
-                <span>Read Bill S.3258</span>
+                <EditableText id="v4.aviation.policy.cta" label="Policy Shift · CTA" route="/v4/aviation-professionals" singleLine interactive defaultText="Read Bill S.3258" />
                 <ExternalLink className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -234,17 +312,29 @@ export function AviationPage() {
             data-scroll-reveal=""
             className="lg:col-span-5 space-y-5 lg:sticky lg:top-28"
           >
-            <DevoraLabel text="FAA Reporting, Diagnosis & Medication" />
-            <h2
-              id="v4-aviation-faq-heading"
+            <DevoraLabel
+              text="FAA Reporting, Diagnosis & Medication"
+              copyId="v4.aviation.faq.eyebrow"
+              copyLabel="Aviation FAQ · Eyebrow"
+              copyRoute="/v4/aviation-professionals"
+            />
+            <EditableText
+              as="h2"
+              htmlId="v4-aviation-faq-heading"
+              id="v4.aviation.faq.heading"
+              label="Aviation FAQ · Heading"
+              route="/v4/aviation-professionals"
               className="devora-h2 text-[var(--devora-ink)]"
-            >
-              Still Have Questions?
-            </h2>
-            <p className="text-base text-[var(--devora-ink-muted)] max-w-md">
-              Direct answers on FAA medical applications, confidentiality,
-              diagnoses, and medication guidance.
-            </p>
+              defaultText="Still Have Questions?"
+            />
+            <EditableText
+              as="p"
+              id="v4.aviation.faq.body"
+              label="Aviation FAQ · Body"
+              route="/v4/aviation-professionals"
+              className="text-base text-[var(--devora-ink-muted)] max-w-md"
+              defaultText="Direct answers on FAA medical applications, confidentiality, diagnoses, and medication guidance."
+            />
             <div>
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -252,7 +342,14 @@ export function AviationPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-primary"
               >
-                <span>Book Free 15-Minute Consultation</span>
+                <EditableText
+                  id="v4.aviation.footer.cta"
+                  label="Aviation Footer · CTA"
+                  route="/v4/aviation-professionals"
+                  singleLine
+                  interactive
+                  defaultText="Book Free 15-Minute Consultation"
+                />
                 <ArrowUpRight className="w-4 h-4 devora-icon-arrow-up-right" aria-hidden="true" />
               </a>
             </div>
@@ -263,6 +360,8 @@ export function AviationPage() {
               items={AVIATION_FAQS}
               tone="light"
               labelledBy="v4-aviation-faq-heading"
+              scope="aviation"
+              route="/v4/aviation-professionals"
             />
           </div>
         </div>

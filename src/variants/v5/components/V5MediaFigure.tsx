@@ -1,5 +1,5 @@
 import type { V5MediaItem } from '../data/siteContent';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface V5MediaFigureProps {
   media: V5MediaItem;

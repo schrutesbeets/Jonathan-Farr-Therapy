@@ -6,8 +6,8 @@ import {
   V5_MEDIA,
   type V5MediaItem,
 } from '../data/siteContent';
-import { EditableText } from '../copy-editor/EditableText';
-import { useV5Copy } from '../copy-editor/V5CopyContext';
+import { EditableText } from '../../../copy-editor/EditableText';
+import { useCopyEditor } from '../../../copy-editor/context';
 
 const GAUGE_SEGMENTS = [
   { id: 'under-driven', color: '#94a3b8', dashArray: '44.2 100', dashOffset: '0' },
@@ -18,7 +18,7 @@ const GAUGE_SEGMENTS = [
 
 export function V5AutocrossConsole() {
   const sliderId = useId();
-  const { getValue } = useV5Copy();
+  const { getValue } = useCopyEditor();
   const gripCardRef = useRef<HTMLDivElement>(null);
   const [gripCardHeight, setGripCardHeight] = useState<number | null>(null);
   const [gripLevel, setGripLevel] = useState(68);

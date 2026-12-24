@@ -6,20 +6,23 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { useDesignSystem } from '../../design-system/useDesignSystem';
 import { DesignSystemPanel } from '../../design-system/DesignSystemPanel';
 import { BrandLogoMark } from '../../components/BrandLogoMark';
+import { CopyEditorProvider } from '../../copy-editor/CopyEditorProvider';
+import { useCopyEditor } from '../../copy-editor/context';
+import { EditableText } from '../../copy-editor/EditableText';
 
 export interface V3OutletContext {
   ambientMotion: boolean;
 }
 
 const HEADER_NAV = [
-  { to: '/v3/about', label: 'About' },
-  { to: '/v3/services', label: 'Services' },
-  { to: '/v3/aviation-professionals', label: 'Aviation' },
-  { to: '/v3/blog', label: 'Writing' },
-  { to: '/v3/contact', label: 'Contact' },
-];
+  { id: 'about', to: '/v3/about', label: 'About' },
+  { id: 'services', to: '/v3/services', label: 'Services' },
+  { id: 'aviation', to: '/v3/aviation-professionals', label: 'Aviation' },
+  { id: 'blog', to: '/v3/blog', label: 'Writing' },
+  { id: 'contact', to: '/v3/contact', label: 'Contact' },
+] as const;
 
-export function V3Layout() {
+function V3LayoutShell() {
   const location = useLocation();
   const rootRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -28,7 +31,11 @@ export function V3Layout() {
   const lastCollapsedWidthRef = useRef<number>(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const ds = useDesignSystem('v3', rootRef);
+  const copy = useCopyEditor();
+  const ds = useDesignSystem('v3', rootRef, {
+    getCopyEdits: copy.getCopyEditsBundle,
+    onImportCopyEdits: copy.importCopyEdits,
+  });
 
   useScrollReveal(
     location.pathname,
@@ -79,6 +86,7 @@ export function V3Layout() {
       | null;
     if (!header || !inner || !menu) return;
 
+    lastCollapsedWidthRef.current = 0;
     let rafId = 0;
 
     const measureLayout = () => {
@@ -133,7 +141,7 @@ export function V3Layout() {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [copy.isEditMode]);
 
   const outletContext: V3OutletContext = {
     ambientMotion: ds.settings.animations.ambientMotion,
@@ -143,6 +151,7 @@ export function V3Layout() {
     <div
       ref={rootRef}
       data-variant="v3"
+      data-copy-edit-mode={copy.isEditMode ? 'on' : undefined}
       className="min-h-screen flex flex-col bg-[var(--fletcher-mist)] text-[var(--fletcher-pine)]"
     >
       <a
@@ -166,12 +175,24 @@ export function V3Layout() {
           >
             <BrandLogoMark className="w-8 h-8 sm:w-9 sm:h-9" />
             <span className="inline-flex items-baseline gap-2.5">
-              <span className="fletcher-wordmark text-2xl sm:text-3xl">
-                Jonathan Farr
-              </span>
-              <span className="fletcher-meta text-xs uppercase opacity-75">
-                LMHC
-              </span>
+              <EditableText
+                id="v3.layout.brand.name"
+                label="Header · Brand Name"
+                route="global"
+                singleLine
+                interactive
+                className="fletcher-wordmark text-2xl sm:text-3xl"
+                defaultText="Jonathan Farr"
+              />
+              <EditableText
+                id="v3.layout.brand.credentials"
+                label="Header · Credentials Badge"
+                route="global"
+                singleLine
+                interactive
+                className="fletcher-meta text-xs uppercase opacity-75"
+                defaultText="LMHC"
+              />
             </span>
           </Link>
 
@@ -186,18 +207,32 @@ export function V3Layout() {
               } as Record<string, string>)}
             >
               <Menu className="w-4 h-4" aria-hidden="true" />
-              <span>Menu</span>
+              <EditableText
+                id="v3.layout.menu.button"
+                label="Header · Menu Button"
+                route="global"
+                singleLine
+                interactive
+                defaultText="Menu"
+              />
             </button>
 
             <ul ref={menuRef} id="v3-site-menu" className="site-menu">
               {HEADER_NAV.map((item) => (
-                <li key={item.to}>
+                <li key={item.id}>
                   <NavLink
                     to={item.to}
                     aria-current={location.pathname === item.to ? 'page' : undefined}
                     className="nav-link hover:opacity-80 transition-opacity"
                   >
-                    {item.label}
+                    <EditableText
+                      id={`v3.nav.${item.id}`}
+                      label={`Nav · ${item.label}`}
+                      route="global"
+                      singleLine
+                      interactive
+                      defaultText={item.label}
+                    />
                   </NavLink>
                 </li>
               ))}
@@ -208,7 +243,14 @@ export function V3Layout() {
                   rel="noopener noreferrer"
                   className="fletcher-btn-header"
                 >
-                  <span>Make an Appointment</span>
+                  <EditableText
+                    id="v3.layout.header.cta"
+                    label="Header · Primary CTA"
+                    route="global"
+                    singleLine
+                    interactive
+                    defaultText="Make an Appointment"
+                  />
                 </a>
               </li>
             </ul>
@@ -229,14 +271,29 @@ export function V3Layout() {
           <div className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-start">
             {/* Left Zone: Practice Details & Licensure */}
             <div className="lg:col-span-4 space-y-3 text-sm text-[var(--fletcher-on-pine-muted)]">
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine)]">
-                Massachusetts Telehealth
-              </p>
-              <p>{PRACTICE_CONFIG.format}</p>
-              <p>
-                ${PRACTICE_CONFIG.sessionFee} per {PRACTICE_CONFIG.sessionMinutes}-minute
-                session · {PRACTICE_CONFIG.availability}
-              </p>
+              <EditableText
+                as="p"
+                id="v3.footer.overline"
+                label="Footer · Overline"
+                route="global"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine)]"
+                defaultText="Massachusetts Telehealth"
+              />
+              <EditableText
+                as="p"
+                id="v3.footer.format"
+                label="Footer · Format"
+                route="global"
+                defaultText={PRACTICE_CONFIG.format}
+              />
+              <EditableText
+                as="p"
+                id="v3.footer.rate"
+                label="Footer · Fee & Availability"
+                route="global"
+                defaultText={`$${PRACTICE_CONFIG.sessionFee} per ${PRACTICE_CONFIG.sessionMinutes}-minute session · ${PRACTICE_CONFIG.availability}`}
+              />
               <div className="pt-2 flex flex-wrap items-center gap-x-5 gap-y-2">
                 <a
                   href={PRACTICE_CONFIG.licenseVerifyUrl}
@@ -245,14 +302,28 @@ export function V3Layout() {
                   className="v3-link-interactive inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine)] hover:opacity-80 underline underline-offset-4 transition-opacity"
                 >
                   <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                  <span>Verify MA License #{PRACTICE_CONFIG.licenseNumber}</span>
+                  <EditableText
+                    id="v3.footer.verify-license"
+                    label="Footer · Verify License Link"
+                    route="global"
+                    singleLine
+                    interactive
+                    defaultText={`Verify MA License #${PRACTICE_CONFIG.licenseNumber}`}
+                  />
                 </a>
                 <Link
                   to="/"
                   className="v3-link-interactive inline-flex items-center gap-1.5 text-xs text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4 transition-colors"
                 >
                   <ArrowLeft className="w-3.5 h-3.5 v3-icon-l" aria-hidden="true" />
-                  <span>All Design Variations</span>
+                  <EditableText
+                    id="v3.footer.all-variants"
+                    label="Footer · All Designs Link"
+                    route="global"
+                    singleLine
+                    interactive
+                    defaultText="All Design Variations"
+                  />
                 </Link>
               </div>
             </div>
@@ -260,15 +331,29 @@ export function V3Layout() {
             {/* Middle Zone: Direct Contact & Navigation */}
             <div className="lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-8 sm:gap-6 text-sm">
               <div className="space-y-2.5 text-[var(--fletcher-on-pine)]">
-                <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                  Direct Contact
-                </p>
+                <EditableText
+                  as="p"
+                  id="v3.footer.contact.heading"
+                  label="Footer · Direct Contact Heading"
+                  route="global"
+                  singleLine
+                  className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                  defaultText="Direct Contact"
+                />
                 <p>
                   <a
                     href={`mailto:${PRACTICE_CONFIG.email}`}
                     className="hover:opacity-80 underline underline-offset-4 break-words"
                   >
-                    jonathan@<wbr />jonathanfarrtherapy.com
+                    <EditableText
+                      id="v3.footer.email"
+                      label="Footer · Email"
+                      route="global"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.email}
+                      richFallback={<>jonathan@<wbr />jonathanfarrtherapy.com</>}
+                    />
                   </a>
                 </p>
                 <p>
@@ -276,7 +361,14 @@ export function V3Layout() {
                     href={PRACTICE_CONFIG.phoneHref}
                     className="hover:opacity-80 underline underline-offset-4"
                   >
-                    {PRACTICE_CONFIG.phone}
+                    <EditableText
+                      id="v3.footer.phone"
+                      label="Footer · Phone"
+                      route="global"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.phone}
+                    />
                   </a>
                 </p>
                 <p className="pt-1">
@@ -286,24 +378,44 @@ export function V3Layout() {
                     rel="noopener noreferrer"
                     className="v3-link-interactive inline-flex items-center gap-1 hover:opacity-80 underline underline-offset-4 transition-opacity"
                   >
-                    <span>Client Portal</span>
+                    <EditableText
+                      id="v3.footer.portal"
+                      label="Footer · Client Portal Link"
+                      route="global"
+                      singleLine
+                      interactive
+                      defaultText="Client Portal"
+                    />
                     <ArrowUpRight className="w-3.5 h-3.5 v3-icon-ur" aria-hidden="true" />
                   </a>
                 </p>
               </div>
 
               <div className="space-y-2.5 text-[var(--fletcher-on-pine)]">
-                <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                  Explore
-                </p>
+                <EditableText
+                  as="p"
+                  id="v3.footer.nav.heading"
+                  label="Footer · Explore Heading"
+                  route="global"
+                  singleLine
+                  className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                  defaultText="Explore"
+                />
                 <ul className="space-y-2 list-none p-0 m-0">
                   {HEADER_NAV.map((item) => (
-                    <li key={item.to}>
+                    <li key={item.id}>
                       <Link
                         to={item.to}
                         className="hover:opacity-80 underline-offset-4 hover:underline"
                       >
-                        {item.label}
+                        <EditableText
+                          id={`v3.nav.${item.id}`}
+                          label={`Nav · ${item.label}`}
+                          route="global"
+                          singleLine
+                          interactive
+                          defaultText={item.label}
+                        />
                       </Link>
                     </li>
                   ))}
@@ -313,22 +425,52 @@ export function V3Layout() {
 
             {/* Right Zone: Monumental Right-Anchored Wordmark (Fletcher Footer Signature) */}
             <div className="lg:col-span-4 lg:text-right space-y-2 self-end">
-              <p className="fletcher-wordmark text-5xl sm:text-6xl xl:text-7xl text-[var(--fletcher-on-pine)]">
-                Jonathan Farr
-              </p>
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                Therapy · {PRACTICE_CONFIG.credentials}
-              </p>
+              <EditableText
+                as="p"
+                id="v3.footer.wordmark"
+                label="Footer · Large Wordmark"
+                route="global"
+                singleLine
+                className="fletcher-wordmark text-5xl sm:text-6xl xl:text-7xl text-[var(--fletcher-on-pine)]"
+                defaultText="Jonathan Farr"
+              />
+              <EditableText
+                as="p"
+                id="v3.footer.wordmark-sub"
+                label="Footer · Wordmark Subtitle"
+                route="global"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                defaultText={`Therapy · ${PRACTICE_CONFIG.credentials}`}
+              />
             </div>
           </div>
 
           <div className="pt-6 border-t border-[var(--fletcher-border-dark)] flex flex-wrap items-center justify-between gap-4 text-xs text-[var(--fletcher-on-pine-muted)]">
-            <p>© {new Date().getFullYear()} Jonathan Farr, LMHC</p>
-            <p className="max-w-xl">
-              Note: Standard email and texting are not HIPAA-encrypted. Leave out
-              sensitive clinical details when reaching out.
-            </p>
-            <p>All words written by a human</p>
+            <EditableText
+              as="p"
+              id="v3.footer.copyright"
+              label="Footer · Copyright"
+              route="global"
+              singleLine
+              defaultText={`© ${new Date().getFullYear()} Jonathan Farr, LMHC`}
+            />
+            <EditableText
+              as="p"
+              id="v3.footer.hipaa"
+              label="Footer · HIPAA Notice"
+              route="global"
+              className="max-w-xl"
+              defaultText="Note: Standard email and texting are not HIPAA-encrypted. Leave out sensitive clinical details when reaching out."
+            />
+            <EditableText
+              as="p"
+              id="v3.footer.human-voice"
+              label="Footer · Human Voice Note"
+              route="global"
+              singleLine
+              defaultText="All words written by a human"
+            />
           </div>
         </div>
       </footer>
@@ -338,6 +480,7 @@ export function V3Layout() {
         settings={ds.settings}
         isCustomized={ds.isCustomized}
         statusMessage={ds.statusMessage}
+        copyEditor={copy.panelAdapter}
         onUpdateSection={ds.updateSection}
         onApplyFontPack={ds.applyFontPack}
         onApplyColorPalette={ds.applyColorPalette}
@@ -350,5 +493,13 @@ export function V3Layout() {
         onClearStatus={ds.clearStatus}
       />
     </div>
+  );
+}
+
+export function V3Layout() {
+  return (
+    <CopyEditorProvider variantId="v3">
+      <V3LayoutShell />
+    </CopyEditorProvider>
   );
 }

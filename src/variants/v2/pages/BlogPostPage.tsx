@@ -4,6 +4,15 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
+import { EditableText } from '../../../copy-editor/EditableText';
+
+function stripHtmlToText(html: string): string {
+  if (typeof DOMParser === 'undefined') {
+    return html.replace(/<[^>]+>/g, '');
+  }
+  const parsed = new DOMParser().parseFromString(`<span>${html}</span>`, 'text/html');
+  return parsed.body.textContent ?? '';
+}
 
 function domNodeToReact(node: ChildNode, key: string): ReactNode {
   if (node.nodeType === Node.TEXT_NODE) {
@@ -70,18 +79,38 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <section className="bg-[var(--meriden-cream)] ds-section text-center space-y-6">
-        <h1 className="font-display type-h2 text-[var(--meriden-vermilion)]">
-          Essay Not Found
-        </h1>
-        <p className="font-prose text-base text-[var(--meriden-espresso)]">
-          That post couldn’t be located.
-        </p>
+        <EditableText
+          as="h1"
+          id="v2.blog.notfound.heading"
+          label="Blog Not Found · Heading"
+          route="/v2/blog"
+          singleLine
+          className="font-display type-h2 text-[var(--meriden-vermilion)]"
+          defaultText="Essay Not Found"
+        />
+        <EditableText
+          as="p"
+          id="v2.blog.notfound.body"
+          label="Blog Not Found · Body"
+          route="/v2/blog"
+          className="font-prose text-base text-[var(--meriden-espresso)]"
+          defaultText="That post couldn’t be located."
+        />
         <Link to="/v2/blog" className="btn-pill-vermilion">
-          <span>Back to All Writing</span>
+          <EditableText
+            id="v2.blog.notfound.cta"
+            label="Blog Not Found · CTA"
+            route="/v2/blog"
+            singleLine
+            interactive
+            defaultText="Back to All Writing"
+          />
         </Link>
       </section>
     );
   }
+
+  const postRoute = `/v2/blog/${post.slug}`;
 
   return (
     <article className="overflow-x-clip">
@@ -95,7 +124,14 @@ export function BlogPostPage() {
             className="v2-link-interactive inline-flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)] hover:text-white underline underline-offset-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 v2-icon-l" aria-hidden="true" />
-            <span>Back to All Writing</span>
+            <EditableText
+              id="v2.blogpost.back"
+              label="Blog Post · Back Link"
+              route={postRoute}
+              singleLine
+              interactive
+              defaultText="Back to All Writing"
+            />
           </Link>
 
           <div
@@ -103,28 +139,53 @@ export function BlogPostPage() {
             style={{ '--stagger': 1 } as CSSProperties}
             className="flex flex-wrap items-center gap-3 font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-cream)]"
           >
-            <span>{post.category}</span>
+            <EditableText
+              id={`v2.blog.post.${post.slug}.category`}
+              label={`Blog (${post.slug}) · Category`}
+              route={postRoute}
+              singleLine
+              defaultText={post.category}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.dateLabel}</span>
+            <EditableText
+              id={`v2.blog.post.${post.slug}.dateLabel`}
+              label={`Blog (${post.slug}) · Date`}
+              route={postRoute}
+              singleLine
+              defaultText={post.dateLabel}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.readTime}</span>
+            <EditableText
+              id={`v2.blog.post.${post.slug}.readTime`}
+              label={`Blog (${post.slug}) · Read Time`}
+              route={postRoute}
+              singleLine
+              defaultText={post.readTime}
+            />
           </div>
 
-          <h1
-            data-hero-enter=""
+          <EditableText
+            as="h1"
+            id={`v2.blog.post.${post.slug}.title`}
+            label={`Blog (${post.slug}) · Title`}
+            route={postRoute}
+            dataHeroEnter
             style={{ '--stagger': 2 } as CSSProperties}
             className="font-display type-h2 text-[var(--ds-on-accent)]"
-          >
-            {post.title}
-          </h1>
+            defaultText={post.title}
+          />
 
-          <p
-            data-hero-enter=""
+          <EditableText
+            as="p"
+            id="v2.blogpost.byline"
+            label="Blog Post · Author Byline"
+            route={postRoute}
+            singleLine
+            dataHeroEnter
             style={{ '--stagger': 3 } as CSSProperties}
             className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-cream)]"
-          >
-            Written by Jonathan Farr, LMHC
-          </p>
+            defaultText="Written by Jonathan Farr, LMHC"
+          />
         </div>
       </header>
 
@@ -165,45 +226,75 @@ export function BlogPostPage() {
               }
               if (block.type === 'heading') {
                 return (
-                  <h2
+                  <EditableText
                     key={idx}
+                    as="h2"
+                    id={`v2.blog.post.${post.slug}.block.${idx}`}
+                    label={`Essay (${post.slug}) · Heading #${idx + 1}`}
+                    route={postRoute}
                     className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)] pt-4"
-                  >
-                    {block.text}
-                  </h2>
+                    defaultText={block.text}
+                  />
                 );
               }
               if (block.type === 'list') {
                 return (
                   <ul key={idx} className="list-disc pl-6 space-y-2.5">
                     {block.items.map((item, i) => (
-                      <li key={i}>
-                        <RichInlineHtml html={item} />
-                      </li>
+                      <EditableText
+                        key={i}
+                        as="li"
+                        id={`v2.blog.post.${post.slug}.block.${idx}.item.${i}`}
+                        label={`Essay (${post.slug}) · List #${idx + 1} Item ${i + 1}`}
+                        route={postRoute}
+                        defaultText={stripHtmlToText(item)}
+                        richFallback={<RichInlineHtml html={item} />}
+                      />
                     ))}
                   </ul>
                 );
               }
               return (
-                <p key={idx}>
-                  <RichInlineHtml html={block.html} />
-                </p>
+                <EditableText
+                  key={idx}
+                  as="p"
+                  id={`v2.blog.post.${post.slug}.block.${idx}`}
+                  label={`Essay (${post.slug}) · Paragraph #${idx + 1}`}
+                  route={postRoute}
+                  defaultText={stripHtmlToText(block.html)}
+                  richFallback={<RichInlineHtml html={block.html} />}
+                />
               );
             })}
           </div>
 
           {/* Closing Conversion Callout */}
           <aside className="v2-card-lift mt-12 ds-card border-transparent bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] p-8 sm:p-10 space-y-4 reveal-on-scroll">
-            <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)]">
-              WORK WITH JONATHAN
-            </p>
-            <h2 className="font-display-quote text-2xl sm:text-3xl text-[var(--ds-on-accent)]">
-              Ready to turn suffering into steady progress?
-            </h2>
-            <p className="font-prose text-base text-[var(--meriden-cream)]">
-              Schedule a free 15-minute intro consultation to see if we’re a
-              fit.
-            </p>
+            <EditableText
+              as="p"
+              id="v2.blogpost.cta.eyebrow"
+              label="Blog CTA Band · Eyebrow"
+              route={postRoute}
+              singleLine
+              className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-cream)]"
+              defaultText="WORK WITH JONATHAN"
+            />
+            <EditableText
+              as="h2"
+              id="v2.blogpost.cta.heading"
+              label="Blog CTA Band · Heading"
+              route={postRoute}
+              className="font-display-quote text-2xl sm:text-3xl text-[var(--ds-on-accent)]"
+              defaultText="Ready to turn suffering into steady progress?"
+            />
+            <EditableText
+              as="p"
+              id="v2.blogpost.cta.body"
+              label="Blog CTA Band · Body"
+              route={postRoute}
+              className="font-prose text-base text-[var(--meriden-cream)]"
+              defaultText="Schedule a free 15-minute intro consultation to see if we’re a fit."
+            />
             <div className="pt-2">
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -211,7 +302,14 @@ export function BlogPostPage() {
                 rel="noopener noreferrer"
                 className="btn-pill-light"
               >
-                <span>Schedule Free 15-Minute Consultation</span>
+                <EditableText
+                  id="v2.blogpost.cta.button"
+                  label="Blog CTA Band · Button"
+                  route={postRoute}
+                  singleLine
+                  interactive
+                  defaultText="Schedule Free 15-Minute Consultation"
+                />
                 <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
             </div>

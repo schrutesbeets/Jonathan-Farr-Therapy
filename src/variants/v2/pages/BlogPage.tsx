@@ -4,6 +4,7 @@ import { ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogPosts';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function BlogPage() {
   return (
@@ -12,31 +13,46 @@ export function BlogPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.blog.hero.eyebrow"
+              label="Blog Hero · Eyebrow"
+              route="/v2/blog"
+              singleLine
+              dataHeroEnter
               style={{ '--stagger': 0 } as CSSProperties}
               className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
-            >
-              ESSAYS &amp; REFLECTIONS · BY JONATHAN FARR, LMHC
-            </p>
+              defaultText="ESSAYS & REFLECTIONS · BY JONATHAN FARR, LMHC"
+            />
             <h1
               data-hero-enter=""
               style={{ '--stagger': 1 } as CSSProperties}
               className="font-display type-hero text-[var(--ds-on-accent)]"
             >
-              Writing
-              <br />
-              &amp; Notes
+              <EditableText
+                id="v2.blog.hero.title"
+                label="Blog Hero · Headline"
+                route="/v2/blog"
+                defaultText="Writing & Notes"
+                richFallback={
+                  <>
+                    Writing
+                    <br />
+                    &amp; Notes
+                  </>
+                }
+              />
             </h1>
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.blog.hero.body"
+              label="Blog Hero · Body"
+              route="/v2/blog"
+              dataHeroEnter
               style={{ '--stagger': 2 } as CSSProperties}
               className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
-            >
-              Stories about winning arguments without trying to win them,
-              hitting wrong notes on a church Steinway, and flipping how you
-              think about motivation and values.
-            </p>
+              defaultText="Stories about winning arguments without trying to win them, hitting wrong notes on a church Steinway, and flipping how you think about motivation and values."
+            />
           </div>
 
           <div
@@ -52,9 +68,15 @@ export function BlogPage() {
                 height={1199}
                 className="w-full h-auto aspect-[4/3] object-cover v2-media-zoom"
               />
-              <figcaption className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest">
-                Above: Oban, Scotland at sunset in August of 2019
-              </figcaption>
+              <EditableText
+                as="figcaption"
+                id="v2.blog.hero.caption"
+                label="Blog Hero · Photo Caption"
+                route="/v2/blog"
+                singleLine
+                className="bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-4 py-2.5 font-condensed text-xs uppercase tracking-widest"
+                defaultText="Above: Oban, Scotland at sunset in August of 2019"
+              />
             </figure>
           </div>
         </div>
@@ -65,6 +87,7 @@ export function BlogPage() {
         <div className="ds-container space-y-20">
           {BLOG_POSTS.map((post, idx) => {
             const reverse = idx % 2 === 1;
+            const postRoute = `/v2/blog/${post.slug}`;
             return (
               <article
                 key={post.slug}
@@ -76,7 +99,7 @@ export function BlogPage() {
                     reverse ? 'lg:order-2' : 'lg:order-1'
                   }`}
                 >
-                  <Link to={`/v2/blog/${post.slug}`} className="block group">
+                  <Link to={postRoute} className="block group">
                     <div className="v2-media-frame-zoom overflow-hidden ds-media-frame bg-[var(--meriden-espresso)]">
                       {post.coverVideo ? (
                         <AmbientLoopVideo
@@ -106,32 +129,69 @@ export function BlogPage() {
                   }`}
                 >
                   <div className="flex flex-wrap items-center gap-3 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
-                    <span>{post.category}</span>
+                    <EditableText
+                      id={`v2.blog.post.${post.slug}.category`}
+                      label={`Blog (${post.slug}) · Category`}
+                      route={postRoute}
+                      singleLine
+                      defaultText={post.category}
+                    />
                     <span aria-hidden="true">·</span>
-                    <span>{post.dateLabel}</span>
+                    <EditableText
+                      id={`v2.blog.post.${post.slug}.dateLabel`}
+                      label={`Blog (${post.slug}) · Date`}
+                      route={postRoute}
+                      singleLine
+                      defaultText={post.dateLabel}
+                    />
                     <span aria-hidden="true">·</span>
-                    <span>{post.readTime}</span>
+                    <EditableText
+                      id={`v2.blog.post.${post.slug}.readTime`}
+                      label={`Blog (${post.slug}) · Read Time`}
+                      route={postRoute}
+                      singleLine
+                      defaultText={post.readTime}
+                    />
                   </div>
 
                   <h2 className="font-display type-h3 text-[var(--meriden-vermilion)]">
                     <Link
-                      to={`/v2/blog/${post.slug}`}
+                      to={postRoute}
                       className="hover:text-[var(--meriden-terracotta)] transition-colors no-underline"
                     >
-                      {post.title}
+                      <EditableText
+                        id={`v2.blog.post.${post.slug}.title`}
+                        label={`Blog (${post.slug}) · Title`}
+                        route={postRoute}
+                        singleLine
+                        interactive
+                        defaultText={post.title}
+                      />
                     </Link>
                   </h2>
 
-                  <p className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] leading-relaxed">
-                    {post.excerpt}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v2.blog.post.${post.slug}.excerpt`}
+                    label={`Blog (${post.slug}) · Excerpt`}
+                    route="/v2/blog"
+                    className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] leading-relaxed"
+                    defaultText={post.excerpt}
+                  />
 
                   <div className="pt-2">
                     <Link
-                      to={`/v2/blog/${post.slug}`}
+                      to={postRoute}
                       className="btn-pill-vermilion"
                     >
-                      <span>Read Essay</span>
+                      <EditableText
+                        id="v2.blog.card.read-cta"
+                        label="Blog Card · Read Essay Label"
+                        route="/v2/blog"
+                        singleLine
+                        interactive
+                        defaultText="Read Essay"
+                      />
                       <ArrowRight className="w-4 h-4 v2-icon-r" aria-hidden="true" />
                     </Link>
                   </div>

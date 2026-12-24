@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { AnimationStyle } from '../../../design-system/schema';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export interface MilestoneItem {
   year: string;
@@ -10,6 +11,8 @@ export interface MilestoneItem {
 interface DevoraMilestoneTrackProps {
   items: readonly MilestoneItem[];
   animStyle: AnimationStyle;
+  scope?: string;
+  route?: string;
 }
 
 /**
@@ -19,6 +22,8 @@ interface DevoraMilestoneTrackProps {
 export function DevoraMilestoneTrack({
   items,
   animStyle,
+  scope = 'edu',
+  route = '/v4/about',
 }: DevoraMilestoneTrackProps) {
   const containerRef = useRef<HTMLDivElement>(null);
   const [progress, setProgress] = useState(1);
@@ -124,19 +129,35 @@ export function DevoraMilestoneTrack({
               }`}
             >
               <div className="flex items-center justify-between gap-2">
-                <p className="devora-meta text-xs font-semibold text-[var(--devora-umber)]">
-                  {edu.year}
-                </p>
+                <EditableText
+                  as="p"
+                  id={`v4.about.${scope}.${edu.year}.year`}
+                  label={`Education (${edu.year}) · Year`}
+                  route={route}
+                  singleLine
+                  className="devora-meta text-xs font-semibold text-[var(--devora-umber)]"
+                  defaultText={edu.year}
+                />
                 <span className="lg:hidden devora-meta text-xs text-[var(--devora-ink-muted)]">
                   0{idx + 1}
                 </span>
               </div>
-              <p className="devora-h5 text-[var(--devora-ink)]">
-                {edu.credential}
-              </p>
-              <p className="text-sm text-[var(--devora-ink-muted)]">
-                {edu.institution}
-              </p>
+              <EditableText
+                as="p"
+                id={`v4.about.${scope}.${edu.year}.credential`}
+                label={`Education (${edu.year}) · Credential`}
+                route={route}
+                className="devora-h5 text-[var(--devora-ink)]"
+                defaultText={edu.credential}
+              />
+              <EditableText
+                as="p"
+                id={`v4.about.${scope}.${edu.year}.institution`}
+                label={`Education (${edu.year}) · Institution`}
+                route={route}
+                className="text-sm text-[var(--devora-ink-muted)]"
+                defaultText={edu.institution}
+              />
             </div>
           );
         })}

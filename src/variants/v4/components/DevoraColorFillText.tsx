@@ -1,5 +1,7 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { AnimationStyle } from '../../../design-system/schema';
+import { useCopyEditor } from '../../../copy-editor/context';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface DevoraColorFillTextProps {
   text: string;
@@ -8,6 +10,9 @@ interface DevoraColorFillTextProps {
   className?: string;
   tone?: 'light' | 'dark';
   animStyle: AnimationStyle;
+  copyId?: string;
+  copyLabel?: string;
+  copyRoute?: string;
 }
 
 interface WordToken {
@@ -20,6 +25,7 @@ interface WordToken {
  * Devora signature scroll-scrubbed character color fill (`[data-color-fill]`).
  * Renders accessible full text for screen readers while scrubbing muted -> full ink
  * across characters between viewport 90% and 28%.
+ * In Edit Mode, falls back to inline EditableText; outside Edit Mode, scrubs edited text.
  */
 export function DevoraColorFillText({
   text,
@@ -28,12 +34,30 @@ export function DevoraColorFillText({
   className = '',
   tone = 'light',
   animStyle,
+  copyId,
+  copyLabel,
+  copyRoute,
 }: DevoraColorFillTextProps) {
+  const { isEditMode, registerNode, getValue, variantId } = useCopyEditor();
   const hostRef = useRef<HTMLElement | null>(null);
   const [progress, setProgress] = useState<number>(1);
 
+  const resolvedRoute = copyRoute ?? `/${variantId}`;
+
+  useEffect(() => {
+    if (!copyId) return;
+    registerNode({
+      id: copyId,
+      label: copyLabel ?? text,
+      route: resolvedRoute,
+      defaultText: text,
+    });
+  }, [copyId, copyLabel, resolvedRoute, text, registerNode]);
+
+  const displayText = copyId ? getValue(copyId, text) : text;
+
   const { tokens, totalChars } = useMemo(() => {
-    const parts = text.split(/(\s+)/);
+    const parts = displayText.split(/(\s+)/);
     let cursor = 0;
     const mapped: WordToken[] = parts.map((part) => {
       const isSpace = /^\s+$/.test(part);
@@ -48,9 +72,10 @@ export function DevoraColorFillText({
       return token;
     });
     return { tokens: mapped, totalChars: Math.max(1, cursor) };
-  }, [text]);
+  }, [displayText]);
 
   useEffect(() => {
+    if (isEditMode && copyId) return;
     const el = hostRef.current;
     if (!el) return;
 
@@ -106,7 +131,23 @@ export function DevoraColorFillText({
       window.removeEventListener('resize', scheduleMeasure);
       if (rafId !== 0) cancelAnimationFrame(rafId);
     };
-  }, [animStyle, text]);
+  }, [animStyle, displayText, isEditMode, copyId]);
+
+  const combinedClass = `devora-color-fill ${tone === 'dark' ? 'is-dark' : ''} ${className}`.trim();
+
+  if (isEditMode && copyId) {
+    return (
+      <EditableText
+        id={copyId}
+        label={copyLabel ?? text}
+        route={resolvedRoute}
+        as={as}
+        htmlId={id}
+        className={combinedClass}
+        defaultText={text}
+      />
+    );
+  }
 
   const Tag = as;
 
@@ -116,9 +157,9 @@ export function DevoraColorFillText({
         hostRef.current = node;
       }}
       id={id}
-      className={`devora-color-fill ${tone === 'dark' ? 'is-dark' : ''} ${className}`.trim()}
+      className={combinedClass}
     >
-      <span className="devora-visually-hidden">{text}</span>
+      <span className="devora-visually-hidden">{displayText}</span>
       <span aria-hidden="true">
         {tokens.map((token, wIdx) => {
           if (token.isSpace) {

@@ -153,7 +153,8 @@ export function parseImportedJson(
       record.variantId === 'v2' ||
       record.variantId === 'v3' ||
       record.variantId === 'v4' ||
-      record.variantId === 'v5'
+      record.variantId === 'v5' ||
+      record.variantId === 'v6'
     ) {
       importedFromVariant = record.variantId;
     }
