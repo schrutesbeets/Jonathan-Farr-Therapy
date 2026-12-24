@@ -2,6 +2,7 @@ import type { CSSProperties } from 'react';
 import { ArrowUpRight, Calendar, Lock, Mail, MessageSquare, Phone } from 'lucide-react';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function ContactPage() {
   return (
@@ -10,30 +11,46 @@ export function ContactPage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.contact.hero.eyebrow"
+              label="Contact Hero · Eyebrow"
+              route="/v2/contact"
+              singleLine
+              dataHeroEnter
               style={{ '--stagger': 0 } as CSSProperties}
               className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
-            >
-              ACCEPTING NEW CLIENTS · {PRACTICE_CONFIG.availability.toUpperCase()}
-            </p>
+              defaultText={`ACCEPTING NEW CLIENTS · ${PRACTICE_CONFIG.availability.toUpperCase()}`}
+            />
             <h1
               data-hero-enter=""
               style={{ '--stagger': 1 } as CSSProperties}
               className="font-display type-hero text-[var(--ds-on-accent)]"
             >
-              Let’s
-              <br />
-              Chat.
+              <EditableText
+                id="v2.contact.hero.title"
+                label="Contact Hero · Headline"
+                route="/v2/contact"
+                defaultText="Let’s Chat."
+                richFallback={
+                  <>
+                    Let’s
+                    <br />
+                    Chat.
+                  </>
+                }
+              />
             </h1>
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.contact.hero.body"
+              label="Contact Hero · Body"
+              route="/v2/contact"
+              dataHeroEnter
               style={{ '--stagger': 2 } as CSSProperties}
               className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
-            >
-              Schedule a free, 15-minute consultation to talk through what
-              brought you here and make sure we’re the right fit.
-            </p>
+              defaultText="Schedule a free, 15-minute consultation to talk through what brought you here and make sure we’re the right fit."
+            />
             <div
               data-hero-enter=""
               style={{ '--stagger': 3 } as CSSProperties}
@@ -45,7 +62,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn-pill-light"
               >
-                <span>Request Intro Call</span>
+                <EditableText
+                  id="v2.contact.hero.cta-primary"
+                  label="Contact Hero · Primary CTA"
+                  route="/v2/contact"
+                  singleLine
+                  interactive
+                  defaultText="Request Intro Call"
+                />
                 <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <a
@@ -54,7 +78,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn-pill-light"
               >
-                <span>Request Alternate Time</span>
+                <EditableText
+                  id="v2.contact.hero.cta-secondary"
+                  label="Contact Hero · Secondary CTA"
+                  route="/v2/contact"
+                  singleLine
+                  interactive
+                  defaultText="Request Alternate Time"
+                />
               </a>
             </div>
           </div>
@@ -86,18 +117,39 @@ export function ContactPage() {
           >
             <div className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
               <Calendar className="w-4 h-4" aria-hidden="true" />
-              <span>STEP 01 // FREE INTRO CALL</span>
+              <EditableText
+                id="v2.contact.step1.eyebrow"
+                label="Contact Step 1 · Eyebrow"
+                route="/v2/contact"
+                singleLine
+                defaultText="STEP 01 // FREE INTRO CALL"
+              />
             </div>
-            <h2 className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]">
-              Schedule a Free 15-Minute Consultation
-            </h2>
-            <p className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed">
-              Visit my profile and click{' '}
-              <strong>“Request Intro Call”</strong> to grab a 15-minute slot
-              directly on my calendar. If a time you’d like doesn’t appear, send
-              a quick message via SimplePractice to check alternate Monday–Thursday
-              openings.
-            </p>
+            <EditableText
+              as="h2"
+              id="v2.contact.step1.heading"
+              label="Contact Step 1 · Heading"
+              route="/v2/contact"
+              className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]"
+              defaultText="Schedule a Free 15-Minute Consultation"
+            />
+            <EditableText
+              as="p"
+              id="v2.contact.step1.body"
+              label="Contact Step 1 · Body"
+              route="/v2/contact"
+              className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed"
+              defaultText="Visit my profile and click “Request Intro Call” to grab a 15-minute slot directly on my calendar. If a time you’d like doesn’t appear, send a quick message via SimplePractice to check alternate Monday–Thursday openings."
+              richFallback={
+                <>
+                  Visit my profile and click{' '}
+                  <strong>“Request Intro Call”</strong> to grab a 15-minute slot
+                  directly on my calendar. If a time you’d like doesn’t appear, send
+                  a quick message via SimplePractice to check alternate Monday–Thursday
+                  openings.
+                </>
+              }
+            />
             <div className="pt-2 flex flex-wrap gap-3">
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -105,7 +157,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn-pill-solid"
               >
-                <span>Request Intro Call</span>
+                <EditableText
+                  id="v2.contact.step1.cta-primary"
+                  label="Contact Step 1 · Primary CTA"
+                  route="/v2/contact"
+                  singleLine
+                  interactive
+                  defaultText="Request Intro Call"
+                />
                 <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <a
@@ -114,7 +173,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="btn-pill-vermilion"
               >
-                <span>Send Availability Message</span>
+                <EditableText
+                  id="v2.contact.step1.cta-secondary"
+                  label="Contact Step 1 · Secondary CTA"
+                  route="/v2/contact"
+                  singleLine
+                  interactive
+                  defaultText="Send Availability Message"
+                />
               </a>
             </div>
           </article>
@@ -125,11 +191,22 @@ export function ContactPage() {
           >
             <div className="flex items-center gap-2 font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
               <MessageSquare className="w-4 h-4" aria-hidden="true" />
-              <span>STEP 02 // DIRECT &amp; PORTAL</span>
+              <EditableText
+                id="v2.contact.step2.eyebrow"
+                label="Contact Step 2 · Eyebrow"
+                route="/v2/contact"
+                singleLine
+                defaultText="STEP 02 // DIRECT & PORTAL"
+              />
             </div>
-            <h2 className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]">
-              Call, Text, Email, or Client Portal
-            </h2>
+            <EditableText
+              as="h2"
+              id="v2.contact.step2.heading"
+              label="Contact Step 2 · Heading"
+              route="/v2/contact"
+              className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]"
+              defaultText="Call, Text, Email, or Client Portal"
+            />
             <div className="space-y-3 font-prose text-base text-[var(--meriden-espresso)]">
               <p className="flex items-center gap-2.5">
                 <Phone className="w-4 h-4 text-[var(--meriden-vermilion)] shrink-0" aria-hidden="true" />
@@ -137,7 +214,14 @@ export function ContactPage() {
                   href={PRACTICE_CONFIG.phoneHref}
                   className="font-semibold hover:text-[var(--meriden-vermilion)] underline underline-offset-4"
                 >
-                  {PRACTICE_CONFIG.phone}
+                  <EditableText
+                    id="v2.contact.phone"
+                    label="Contact · Phone"
+                    route="/v2/contact"
+                    singleLine
+                    interactive
+                    defaultText={PRACTICE_CONFIG.phone}
+                  />
                 </a>
               </p>
               <p className="flex items-center gap-2.5">
@@ -146,16 +230,33 @@ export function ContactPage() {
                   href={`mailto:${PRACTICE_CONFIG.email}`}
                   className="font-semibold hover:text-[var(--meriden-vermilion)] underline underline-offset-4 break-all"
                 >
-                  {PRACTICE_CONFIG.email}
+                  <EditableText
+                    id="v2.contact.email"
+                    label="Contact · Email"
+                    route="/v2/contact"
+                    singleLine
+                    interactive
+                    defaultText={PRACTICE_CONFIG.email}
+                  />
                 </a>
               </p>
             </div>
 
-            <p className="text-xs font-prose text-[var(--meriden-terracotta)] bg-[var(--meriden-cream)] border border-[var(--meriden-vermilion)]/25 rounded-lg p-3">
-              <strong>Note:</strong> When texting or emailing me, be sure to
-              leave out sensitive information or details. Standard texting and
-              email aren’t secure to HIPAA standards.
-            </p>
+            <EditableText
+              as="p"
+              id="v2.contact.hipaa"
+              label="Contact · HIPAA Notice"
+              route="/v2/contact"
+              className="text-xs font-prose text-[var(--meriden-terracotta)] bg-[var(--meriden-cream)] border border-[var(--meriden-vermilion)]/25 rounded-lg p-3"
+              defaultText="Note: When texting or emailing me, be sure to leave out sensitive information or details. Standard texting and email aren’t secure to HIPAA standards."
+              richFallback={
+                <>
+                  <strong>Note:</strong> When texting or emailing me, be sure to
+                  leave out sensitive information or details. Standard texting and
+                  email aren’t secure to HIPAA standards.
+                </>
+              }
+            />
 
             <div className="pt-1">
               <a
@@ -165,7 +266,14 @@ export function ContactPage() {
                 className="btn-pill-vermilion"
               >
                 <Lock className="w-4 h-4" aria-hidden="true" />
-                <span>Existing Client Portal</span>
+                <EditableText
+                  id="v2.contact.portal-cta"
+                  label="Contact · Client Portal Button"
+                  route="/v2/contact"
+                  singleLine
+                  interactive
+                  defaultText="Existing Client Portal"
+                />
               </a>
             </div>
           </article>

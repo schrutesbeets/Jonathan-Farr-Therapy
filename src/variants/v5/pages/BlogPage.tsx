@@ -5,7 +5,7 @@ import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
 import { V5MediaFigure } from '../components/V5MediaFigure';
 import { V5_MEDIA } from '../data/siteContent';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 import type { V5OutletContext } from '../V5Layout';
 
 export function BlogPage() {

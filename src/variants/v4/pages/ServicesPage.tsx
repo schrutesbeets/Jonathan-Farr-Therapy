@@ -5,6 +5,7 @@ import { DevoraLabel } from '../components/DevoraLabel';
 import { DevoraColorFillText } from '../components/DevoraColorFillText';
 import type { V4OutletContext } from '../V4Layout';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 const CORE_FOCUS_PILLS = [
   'Aviation Personnel (Pilots & ATCS)',
@@ -23,20 +24,31 @@ export function ServicesPage() {
         <div className="ds-container space-y-12">
           <div className="max-w-3xl space-y-5">
             <div data-blur-reveal="">
-              <DevoraLabel text={`1×1 Online Therapy · $${PRACTICE_CONFIG.sessionFee} / ${PRACTICE_CONFIG.sessionMinutes} Min`} />
+              <DevoraLabel
+                text={`1×1 Online Therapy · $${PRACTICE_CONFIG.sessionFee} / ${PRACTICE_CONFIG.sessionMinutes} Min`}
+                copyId="v4.services.hero.eyebrow"
+                copyLabel="Services Hero · Eyebrow"
+                copyRoute="/v4/services"
+              />
             </div>
-            <h1 data-blur-reveal="" className="devora-h1 text-[var(--devora-ink)]">
-              Let’s put your unique story into context.
-            </h1>
-            <p
-              data-blur-reveal=""
+            <EditableText
+              as="h1"
+              id="v4.services.hero.title"
+              label="Services Hero · Headline"
+              route="/v4/services"
+              dataBlurReveal
+              className="devora-h1 text-[var(--devora-ink)]"
+              defaultText="Let’s put your unique story into context."
+            />
+            <EditableText
+              as="p"
+              id="v4.services.hero.body"
+              label="Services Hero · Body"
+              route="/v4/services"
+              dataBlurReveal
               className="text-base sm:text-lg text-[var(--devora-ink-muted)] max-w-2xl leading-relaxed"
-            >
-              I specialize in helping high-achieving adults—including aviation
-              professionals—struggling with imposter syndrome, family
-              relationships, and performance anxiety stop negative self-talk and
-              finally ally with helpful beliefs.
-            </p>
+              defaultText="I specialize in helping high-achieving adults—including aviation professionals—struggling with imposter syndrome, family relationships, and performance anxiety stop negative self-talk and finally ally with helpful beliefs."
+            />
             <div data-blur-reveal="" className="flex flex-wrap gap-3 pt-1">
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -44,11 +56,11 @@ export function ServicesPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-primary"
               >
-                <span>Schedule Free 15-Min Consult</span>
+                <EditableText id="v4.services.hero.cta-primary" label="Services Hero · Primary CTA" route="/v4/services" singleLine interactive defaultText="Schedule Free 15-Min Consult" />
                 <ArrowUpRight className="w-4 h-4 devora-icon-arrow-up-right" aria-hidden="true" />
               </a>
               <a href="#v4-mentaya-checker" className="devora-btn-outline-dark">
-                <span>Check OON Benefits</span>
+                <EditableText id="v4.services.hero.cta-secondary" label="Services Hero · Secondary CTA" route="/v4/services" singleLine interactive defaultText="Check OON Benefits" />
               </a>
             </div>
           </div>
@@ -60,19 +72,36 @@ export function ServicesPage() {
               className="lg:col-span-7 devora-gradient-card-diag p-7 sm:p-10 flex flex-col justify-between gap-8"
             >
               <div className="space-y-2">
-                <p className="devora-meta text-xs uppercase text-white/80">
-                  4 Core Specialty Areas
-                </p>
-                <h2 className="devora-h3 text-white">
-                  Individual therapy tailored around high-stakes pressure.
-                </h2>
+                <EditableText
+                  as="p"
+                  id="v4.services.focus.eyebrow"
+                  label="Focus Card · Eyebrow"
+                  route="/v4/services"
+                  singleLine
+                  className="devora-meta text-xs uppercase text-white/80"
+                  defaultText="4 Core Specialty Areas"
+                />
+                <EditableText
+                  as="h2"
+                  id="v4.services.focus.heading"
+                  label="Focus Card · Heading"
+                  route="/v4/services"
+                  className="devora-h3 text-white"
+                  defaultText="Individual therapy tailored around high-stakes pressure."
+                />
               </div>
 
               <div className="flex flex-wrap gap-2.5">
-                {CORE_FOCUS_PILLS.map((pill) => (
-                  <span key={pill} className="devora-glass-pill">
-                    {pill}
-                  </span>
+                {CORE_FOCUS_PILLS.map((pill, idx) => (
+                  <EditableText
+                    key={idx}
+                    id={`v4.services.focus.pill.${idx}`}
+                    label={`Focus Pill #${idx + 1}`}
+                    route="/v4/services"
+                    singleLine
+                    className="devora-glass-pill"
+                    defaultText={pill}
+                  />
                 ))}
               </div>
             </div>
@@ -83,27 +112,48 @@ export function ServicesPage() {
               className="lg:col-span-5 devora-band-pearl ds-card border-[var(--devora-border)] p-7 sm:p-9 flex flex-col justify-between gap-6"
             >
               <div className="space-y-3">
-                <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-                  Out-of-Network Transparency
-                </p>
-                <h2 className="devora-h4 text-[var(--devora-ink)]">
-                  ${PRACTICE_CONFIG.sessionFee} per {PRACTICE_CONFIG.sessionMinutes}-minute session
-                </h2>
-                <p className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                  Choosing not to contract with insurance panels means the only
-                  people who dictate what happens in session are{' '}
-                  <strong className="text-[var(--devora-ink)]">you and me</strong>.
-                </p>
+                <EditableText
+                  as="p"
+                  id="v4.services.oon.eyebrow"
+                  label="OON Summary · Eyebrow"
+                  route="/v4/services"
+                  singleLine
+                  className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+                  defaultText="Out-of-Network Transparency"
+                />
+                <EditableText
+                  as="h2"
+                  id="v4.services.oon.heading"
+                  label="OON Summary · Heading"
+                  route="/v4/services"
+                  className="devora-h4 text-[var(--devora-ink)]"
+                  defaultText={`$${PRACTICE_CONFIG.sessionFee} per ${PRACTICE_CONFIG.sessionMinutes}-minute session`}
+                />
+                <EditableText
+                  as="p"
+                  id="v4.services.oon.body"
+                  label="OON Summary · Body"
+                  route="/v4/services"
+                  className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                  defaultText="Choosing not to contract with insurance panels means the only people who dictate what happens in session are you and me."
+                  richFallback={
+                    <>
+                      Choosing not to contract with insurance panels means the only
+                      people who dictate what happens in session are{' '}
+                      <strong className="text-[var(--devora-ink)]">you and me</strong>.
+                    </>
+                  }
+                />
               </div>
 
               <div className="flex flex-wrap gap-4 text-xs text-[var(--devora-ink)] font-medium pt-3 border-t border-[var(--devora-border)]">
                 <span className="inline-flex items-center gap-1.5">
                   <Video className="w-4 h-4 text-[var(--devora-umber)]" aria-hidden="true" />
-                  <span>Mon–Thu Online MA</span>
+                  <EditableText id="v4.services.oon.tag1" label="OON Summary · Tag 1" route="/v4/services" singleLine defaultText="Mon–Thu Online MA" />
                 </span>
                 <span className="inline-flex items-center gap-1.5">
                   <Receipt className="w-4 h-4 text-[var(--devora-umber)]" aria-hidden="true" />
-                  <span>Monthly Superbills</span>
+                  <EditableText id="v4.services.oon.tag2" label="OON Summary · Tag 2" route="/v4/services" singleLine defaultText="Monthly Superbills" />
                 </span>
               </div>
             </div>
@@ -118,17 +168,31 @@ export function ServicesPage() {
             data-scroll-reveal=""
             className="ds-card border-[var(--devora-border-dark)] bg-[var(--devora-navy-deep)]/65 p-8 sm:p-10 space-y-5"
           >
-            <p className="devora-meta text-xs uppercase text-[var(--devora-on-navy-muted)]">
-              Individual Teletherapy · {PRACTICE_CONFIG.sessionMinutes} Minutes
-            </p>
-            <h2 className="devora-h3 text-white">
-              1×1 Virtual Sessions — ${PRACTICE_CONFIG.sessionFee}
-            </h2>
-            <p className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed">
-              100% online teletherapy for adults across Massachusetts, with
-              immediate weekday openings Monday through Thursday and monthly
-              superbills for out-of-network insurance reimbursement.
-            </p>
+            <EditableText
+              as="p"
+              id="v4.services.card1.eyebrow"
+              label="Service Card 1 · Eyebrow"
+              route="/v4/services"
+              singleLine
+              className="devora-meta text-xs uppercase text-[var(--devora-on-navy-muted)]"
+              defaultText={`Individual Teletherapy · ${PRACTICE_CONFIG.sessionMinutes} Minutes`}
+            />
+            <EditableText
+              as="h2"
+              id="v4.services.card1.heading"
+              label="Service Card 1 · Heading"
+              route="/v4/services"
+              className="devora-h3 text-white"
+              defaultText={`1×1 Virtual Sessions — $${PRACTICE_CONFIG.sessionFee}`}
+            />
+            <EditableText
+              as="p"
+              id="v4.services.card1.body"
+              label="Service Card 1 · Body"
+              route="/v4/services"
+              className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed"
+              defaultText="100% online teletherapy for adults across Massachusetts, with immediate weekday openings Monday through Thursday and monthly superbills for out-of-network insurance reimbursement."
+            />
             <div className="pt-2">
               <a
                 href={PRACTICE_CONFIG.bookingUrl}
@@ -136,7 +200,7 @@ export function ServicesPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-outline-light"
               >
-                <span>Client Portal &amp; Scheduling</span>
+                <EditableText id="v4.services.card1.cta" label="Service Card 1 · CTA" route="/v4/services" singleLine interactive defaultText="Client Portal & Scheduling" />
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -146,19 +210,31 @@ export function ServicesPage() {
             data-scroll-reveal=""
             className="devora-gradient-card p-8 sm:p-10 space-y-5"
           >
-            <p className="devora-meta text-xs uppercase text-white/80">
-              Introductory Call · {PRACTICE_CONFIG.consultationMinutes} Minutes
-            </p>
-            <h2 className="devora-h3 text-white">
-              Free Consultation — $0
-            </h2>
-            <p className="text-base text-white/90 leading-relaxed">
-              Wondering if you’ll actually click with me before spending $
-              {PRACTICE_CONFIG.sessionFee}? Book a free 15-minute intro
-              conversation. We’ll talk candidly about what brought you here,
-              whether I’m the right fit, and what working together actually looks
-              like.
-            </p>
+            <EditableText
+              as="p"
+              id="v4.services.card2.eyebrow"
+              label="Service Card 2 · Eyebrow"
+              route="/v4/services"
+              singleLine
+              className="devora-meta text-xs uppercase text-white/80"
+              defaultText={`Introductory Call · ${PRACTICE_CONFIG.consultationMinutes} Minutes`}
+            />
+            <EditableText
+              as="h2"
+              id="v4.services.card2.heading"
+              label="Service Card 2 · Heading"
+              route="/v4/services"
+              className="devora-h3 text-white"
+              defaultText="Free Consultation — $0"
+            />
+            <EditableText
+              as="p"
+              id="v4.services.card2.body"
+              label="Service Card 2 · Body"
+              route="/v4/services"
+              className="text-base text-white/90 leading-relaxed"
+              defaultText={`Wondering if you’ll actually click with me before spending $${PRACTICE_CONFIG.sessionFee}? Book a free 15-minute intro conversation. We’ll talk candidly about what brought you here, whether I’m the right fit, and what working together actually looks like.`}
+            />
             <div className="pt-2">
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -166,7 +242,7 @@ export function ServicesPage() {
                 rel="noopener noreferrer"
                 className="devora-btn-white"
               >
-                <span>Request Intro Call</span>
+                <EditableText id="v4.services.card2.cta" label="Service Card 2 · CTA" route="/v4/services" singleLine interactive defaultText="Request Intro Call" />
                 <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
               </a>
             </div>
@@ -178,16 +254,29 @@ export function ServicesPage() {
       <section id="v4-mentaya-checker" className="devora-band-linen ds-section">
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-8">
           <div data-scroll-reveal="" className="space-y-3 text-center">
-            <DevoraLabel text="Out-of-Network Reimbursement · Mentaya" align="center" />
-            <h2 className="devora-h2 text-[var(--devora-ink)]">
-              Check Your OON Benefits
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--devora-ink-muted)] max-w-2xl mx-auto leading-relaxed">
-              Your insurance may reimburse you for visits with an out-of-network
-              provider. Check your coverage below right now with just your
-              insurance member ID. I provide a superbill you can submit directly
-              for free—or submit claims through Mentaya for just 5% per claim.
-            </p>
+            <DevoraLabel
+              text="Out-of-Network Reimbursement · Mentaya"
+              align="center"
+              copyId="v4.services.mentaya.eyebrow"
+              copyLabel="Mentaya · Eyebrow"
+              copyRoute="/v4/services"
+            />
+            <EditableText
+              as="h2"
+              id="v4.services.mentaya.heading"
+              label="Mentaya · Heading"
+              route="/v4/services"
+              className="devora-h2 text-[var(--devora-ink)]"
+              defaultText="Check Your OON Benefits"
+            />
+            <EditableText
+              as="p"
+              id="v4.services.mentaya.body"
+              label="Mentaya · Body"
+              route="/v4/services"
+              className="text-base sm:text-lg text-[var(--devora-ink-muted)] max-w-2xl mx-auto leading-relaxed"
+              defaultText="Your insurance may reimburse you for visits with an out-of-network provider. Check your coverage below right now with just your insurance member ID. I provide a superbill you can submit directly for free—or submit claims through Mentaya for just 5% per claim."
+            />
           </div>
 
           <div
@@ -211,13 +300,21 @@ export function ServicesPage() {
         <div className="ds-container space-y-16">
           <div className="max-w-2xl space-y-3">
             <div data-scroll-reveal="">
-              <DevoraLabel text="Specialties & Populations" />
+              <DevoraLabel
+                text="Specialties & Populations"
+                copyId="v4.services.specialties.eyebrow"
+                copyLabel="Specialties · Eyebrow"
+                copyRoute="/v4/services"
+              />
             </div>
             <DevoraColorFillText
               as="h2"
               text="Who I Work Best With"
               className="devora-h2"
               animStyle={animStyle}
+              copyId="v4.services.specialties.heading"
+              copyLabel="Specialties · Heading"
+              copyRoute="/v4/services"
             />
           </div>
 
@@ -235,52 +332,82 @@ export function ServicesPage() {
                 loading="lazy"
                 className="w-full h-auto aspect-[4/3] object-cover"
               />
-              <figcaption className="px-4 py-2.5 text-xs text-white/80 bg-[var(--devora-navy-deep)]">
-                Yes, that’s a Saab 340. I flew on it. It was loud.
-              </figcaption>
+              <EditableText
+                as="figcaption"
+                id="v4.services.aviation.caption"
+                label="Specialty Aviation · Photo Caption"
+                route="/v4/services"
+                singleLine
+                className="px-4 py-2.5 text-xs text-white/80 bg-[var(--devora-navy-deep)]"
+                defaultText="Yes, that’s a Saab 340. I flew on it. It was loud."
+              />
             </figure>
 
             <div data-scroll-reveal="" className="lg:col-span-6 space-y-4">
-              <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-                Pilots · Controllers · Flight Attendants
-              </p>
-              <h3 className="devora-h3 text-[var(--devora-ink)]">
-                Aviation Personnel
-              </h3>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                You’re under a tremendous amount of stress—the kind that the
-                general public just doesn’t understand—and you haven’t dared to
-                deal with it because you’re afraid of getting grounded.
-              </p>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                At long last, things are changing. The FAA announced{' '}
-                <a
-                  href={AVIATION_LINKS.faaTherapyFaq}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
-                >
-                  new guidance in May of 2026
-                </a>{' '}
-                encouraging pilots and air traffic controllers to seek mental
-                health counseling, and on September 24 the US Senate unanimously
-                passed the{' '}
-                <a
-                  href={AVIATION_LINKS.senateBill3258}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
-                >
-                  Aviation Medication Transparency Act of 2026
-                </a>
-                .
-              </p>
+              <EditableText
+                as="p"
+                id="v4.services.aviation.kicker"
+                label="Specialty Aviation · Kicker"
+                route="/v4/services"
+                singleLine
+                className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+                defaultText="Pilots · Controllers · Flight Attendants"
+              />
+              <EditableText
+                as="h3"
+                id="v4.services.aviation.heading"
+                label="Specialty Aviation · Heading"
+                route="/v4/services"
+                className="devora-h3 text-[var(--devora-ink)]"
+                defaultText="Aviation Personnel"
+              />
+              <EditableText
+                as="p"
+                id="v4.services.aviation.p1"
+                label="Specialty Aviation · Paragraph 1"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="You’re under a tremendous amount of stress—the kind that the general public just doesn’t understand—and you haven’t dared to deal with it because you’re afraid of getting grounded."
+              />
+              <EditableText
+                as="p"
+                id="v4.services.aviation.p2"
+                label="Specialty Aviation · Paragraph 2"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="At long last, things are changing. The FAA announced new guidance in May of 2026 encouraging pilots and air traffic controllers to seek mental health counseling, and on September 24 the US Senate unanimously passed the Aviation Medication Transparency Act of 2026."
+                richFallback={
+                  <>
+                    At long last, things are changing. The FAA announced{' '}
+                    <a
+                      href={AVIATION_LINKS.faaTherapyFaq}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
+                    >
+                      new guidance in May of 2026
+                    </a>{' '}
+                    encouraging pilots and air traffic controllers to seek mental
+                    health counseling, and on September 24 the US Senate unanimously
+                    passed the{' '}
+                    <a
+                      href={AVIATION_LINKS.senateBill3258}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
+                    >
+                      Aviation Medication Transparency Act of 2026
+                    </a>
+                    .
+                  </>
+                }
+              />
               <div className="pt-2">
                 <Link
                   to="/v4/aviation-professionals"
                   className="devora-btn-outline-dark"
                 >
-                  <span>Read Aviation Briefing &amp; FAA FAQs</span>
+                  <EditableText id="v4.services.aviation.cta" label="Specialty Aviation · CTA" route="/v4/services" singleLine interactive defaultText="Read Aviation Briefing & FAA FAQs" />
                 </Link>
               </div>
             </div>
@@ -289,26 +416,47 @@ export function ServicesPage() {
           {/* Row 2: Musicians, Performers, Artists, Actors */}
           <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
             <div data-scroll-reveal="" className="order-2 lg:order-1 lg:col-span-6 space-y-4">
-              <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-                Stage · Broadcast · Studio
-              </p>
-              <h3 className="devora-h3 text-[var(--devora-ink)]">
-                Musicians · Performers · Artists · Actors
-              </h3>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                You may be struggling with crippling performance anxiety and
-                self-doubt.{' '}
-                <Link
-                  to="/v4/blog/promoted"
-                  className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
-                >
-                  I know what it feels like
-                </Link>{' '}
-                to be under that pressure and have your mind go completely
-                blank. Let’s talk about the forces at work—external and
-                internal—that combine to knock you off-balance in critical
-                situations.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.services.performers.kicker"
+                label="Specialty Performers · Kicker"
+                route="/v4/services"
+                singleLine
+                className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+                defaultText="Stage · Broadcast · Studio"
+              />
+              <EditableText
+                as="h3"
+                id="v4.services.performers.heading"
+                label="Specialty Performers · Heading"
+                route="/v4/services"
+                className="devora-h3 text-[var(--devora-ink)]"
+                defaultText="Musicians · Performers · Artists · Actors"
+              />
+              <EditableText
+                as="p"
+                id="v4.services.performers.p1"
+                label="Specialty Performers · Paragraph"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="You may be struggling with crippling performance anxiety and self-doubt. I know what it feels like to be under that pressure and have your mind go completely blank. Let’s talk about the forces at work—external and internal—that combine to knock you off-balance in critical situations."
+                richFallback={
+                  <>
+                    You may be struggling with crippling performance anxiety and
+                    self-doubt.{' '}
+                    <Link
+                      to="/v4/blog/promoted"
+                      className="underline font-semibold text-[var(--devora-umber)] hover:text-[var(--devora-ink)]"
+                    >
+                      I know what it feels like
+                    </Link>{' '}
+                    to be under that pressure and have your mind go completely
+                    blank. Let’s talk about the forces at work—external and
+                    internal—that combine to knock you off-balance in critical
+                    situations.
+                  </>
+                }
+              />
               <div className="pt-2 flex flex-wrap gap-3">
                 <a
                   href={PRACTICE_CONFIG.introCallUrl}
@@ -316,11 +464,11 @@ export function ServicesPage() {
                   rel="noopener noreferrer"
                   className="devora-btn-primary"
                 >
-                  <span>Get Started Now</span>
+                  <EditableText id="v4.services.performers.cta1" label="Specialty Performers · Primary CTA" route="/v4/services" singleLine interactive defaultText="Get Started Now" />
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <Link to="/v4/blog/promoted" className="devora-btn-outline-dark">
-                  <span>Read “Promoted *”</span>
+                  <EditableText id="v4.services.performers.cta2" label="Specialty Performers · Secondary CTA" route="/v4/services" singleLine interactive defaultText="Read “Promoted *”" />
                 </Link>
               </div>
             </div>
@@ -357,44 +505,70 @@ export function ServicesPage() {
             </figure>
 
             <div data-scroll-reveal="" className="lg:col-span-6 space-y-4">
-              <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-                Higher Education · Graduate Research
-              </p>
-              <h3 className="devora-h3 text-[var(--devora-ink)]">
-                University Students &amp; PhD Candidates
-              </h3>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                Ten years in university housing taught me about the wide
-                variety of stressors that burden students. If you’re struggling
-                with social adjustment, homesickness, uncertainty about the
-                future, or the downright academic rigor of your program, I can
-                help.
-              </p>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                I have significant experience with graduate students and PhD
-                candidates at any stage of the journey. If you’re paralyzed by
-                procrastination, clashing with your advisor, or terrified of
-                what your dissertation committee will think, let’s figure it out.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.services.students.kicker"
+                label="Specialty Students · Kicker"
+                route="/v4/services"
+                singleLine
+                className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+                defaultText="Higher Education · Graduate Research"
+              />
+              <EditableText
+                as="h3"
+                id="v4.services.students.heading"
+                label="Specialty Students · Heading"
+                route="/v4/services"
+                className="devora-h3 text-[var(--devora-ink)]"
+                defaultText="University Students & PhD Candidates"
+              />
+              <EditableText
+                as="p"
+                id="v4.services.students.p1"
+                label="Specialty Students · Paragraph 1"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="Ten years in university housing taught me about the wide variety of stressors that burden students. If you’re struggling with social adjustment, homesickness, uncertainty about the future, or the downright academic rigor of your program, I can help."
+              />
+              <EditableText
+                as="p"
+                id="v4.services.students.p2"
+                label="Specialty Students · Paragraph 2"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="I have significant experience with graduate students and PhD candidates at any stage of the journey. If you’re paralyzed by procrastination, clashing with your advisor, or terrified of what your dissertation committee will think, let’s figure it out."
+              />
             </div>
           </article>
 
           {/* Row 4: Managers, Leaders & Adult Children of Narcissistic Parents */}
           <article className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
             <div data-scroll-reveal="" className="order-2 lg:order-1 lg:col-span-6 space-y-4">
-              <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-                Leadership · Family Dynamics · Boundaries
-              </p>
-              <h3 className="devora-h3 text-[var(--devora-ink)]">
-                Managers &amp; Adult Children of Narcissistic Parents
-              </h3>
-              <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                Whether you’re carrying a major launch on your shoulders while
-                waiting to be “found out,” or still caught in cycles of
-                people-pleasing shaped by narcissistic or abusive parents, we’ll
-                unravel the hidden agendas running your inner voice—and help you
-                stand firmly in your own life.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.services.leaders.kicker"
+                label="Specialty Leaders · Kicker"
+                route="/v4/services"
+                singleLine
+                className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+                defaultText="Leadership · Family Dynamics · Boundaries"
+              />
+              <EditableText
+                as="h3"
+                id="v4.services.leaders.heading"
+                label="Specialty Leaders · Heading"
+                route="/v4/services"
+                className="devora-h3 text-[var(--devora-ink)]"
+                defaultText="Managers & Adult Children of Narcissistic Parents"
+              />
+              <EditableText
+                as="p"
+                id="v4.services.leaders.p1"
+                label="Specialty Leaders · Paragraph"
+                route="/v4/services"
+                className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="Whether you’re carrying a major launch on your shoulders while waiting to be “found out,” or still caught in cycles of people-pleasing shaped by narcissistic or abusive parents, we’ll unravel the hidden agendas running your inner voice—and help you stand firmly in your own life."
+              />
             </div>
 
             <figure

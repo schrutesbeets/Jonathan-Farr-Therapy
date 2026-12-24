@@ -4,7 +4,7 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 import type { V5OutletContext } from '../V5Layout';
 
 function stripHtmlToText(html: string): string {

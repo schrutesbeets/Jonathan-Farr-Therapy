@@ -110,6 +110,7 @@ const VARIANT_OPTIONS: readonly { id: VariantId; label: string }[] = [
   { id: 'v3', label: 'V3 · Fletcher Editorial' },
   { id: 'v4', label: 'V4 · Devora Modern' },
   { id: 'v5', label: 'V5 · Farr Minimal & Navy' },
+  { id: 'v6', label: 'V6 · Voice & Strategy' },
 ];
 
 const V1_SUPPORTED_SUBPATHS = new Set([
@@ -128,11 +129,17 @@ const V2_V3_SUPPORTED_SUBPATHS = new Set([
   '/contact',
 ]);
 
+const V6_SPECIALTY_SUBPATHS = new Set([
+  '/imposter-syndrome-therapy',
+  '/performers-and-creatives',
+  '/adult-children-of-narcissistic-parents',
+]);
+
 function resolveVariantPath(
   currentPathname: string,
   targetVariant: VariantId,
 ): string {
-  const withoutVariant = currentPathname.replace(/^\/v[12345](?=\/|$)/, '');
+  const withoutVariant = currentPathname.replace(/^\/v[1-6](?=\/|$)/, '');
   const normalized =
     withoutVariant === '/'
       ? ''
@@ -142,6 +149,14 @@ function resolveVariantPath(
     return V1_SUPPORTED_SUBPATHS.has(normalized)
       ? `/v1${normalized}`
       : '/v1';
+  }
+
+  if (targetVariant === 'v6') {
+    const isV6Supported =
+      V2_V3_SUPPORTED_SUBPATHS.has(normalized) ||
+      V6_SPECIALTY_SUBPATHS.has(normalized) ||
+      normalized.startsWith('/blog/');
+    return isV6Supported ? `/v6${normalized}` : '/v6';
   }
 
   const isSupported =
@@ -639,7 +654,7 @@ export function DesignSystemPanel({
                           const routeLabel =
                             entry.route === 'global'
                               ? 'Global'
-                              : entry.route.replace(/^\/v5\/?/, '') || 'Home';
+                              : entry.route.replace(/^\/v[1-5]\/?/, '') || 'Home';
                           return (
                             <li key={entry.id} className="ds-copy-item">
                               <div className="ds-copy-item-head">

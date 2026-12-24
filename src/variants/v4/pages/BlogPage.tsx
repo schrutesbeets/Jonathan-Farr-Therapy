@@ -5,6 +5,7 @@ import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { DevoraLabel } from '../components/DevoraLabel';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function BlogPage() {
   const [selectedCategory, setSelectedCategory] = useState<string>('ALL');
@@ -24,19 +25,31 @@ export function BlogPage() {
           <div className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-end">
             <div className="lg:col-span-7 space-y-4">
               <div data-blur-reveal="">
-                <DevoraLabel text="Essays & Reflections · By Jonathan Farr, LMHC" />
+                <DevoraLabel
+                  text="Essays & Reflections · By Jonathan Farr, LMHC"
+                  copyId="v4.blog.hero.eyebrow"
+                  copyLabel="Blog Hero · Eyebrow"
+                  copyRoute="/v4/blog"
+                />
               </div>
-              <h1 data-blur-reveal="" className="devora-h1 text-[var(--devora-ink)]">
-                Writing &amp; Notes
-              </h1>
-              <p
-                data-blur-reveal=""
+              <EditableText
+                as="h1"
+                id="v4.blog.hero.title"
+                label="Blog Hero · Headline"
+                route="/v4/blog"
+                dataBlurReveal
+                className="devora-h1 text-[var(--devora-ink)]"
+                defaultText="Writing & Notes"
+              />
+              <EditableText
+                as="p"
+                id="v4.blog.hero.body"
+                label="Blog Hero · Body"
+                route="/v4/blog"
+                dataBlurReveal
                 className="text-base sm:text-lg text-[var(--devora-ink-muted)] max-w-2xl leading-relaxed"
-              >
-                Stories about winning arguments without trying to win them,
-                hitting wrong notes on a church Steinway, and flipping how you
-                think about motivation and values.
-              </p>
+                defaultText="Stories about winning arguments without trying to win them, hitting wrong notes on a church Steinway, and flipping how you think about motivation and values."
+              />
             </div>
 
             <div className="lg:col-span-5">
@@ -51,9 +64,15 @@ export function BlogPage() {
                   height={1199}
                   className="w-full h-56 object-cover"
                 />
-                <figcaption className="px-4 py-2 text-xs text-[var(--devora-ink-muted)]">
-                  Above: Oban, Scotland at sunset in August of 2019
-                </figcaption>
+                <EditableText
+                  as="figcaption"
+                  id="v4.blog.hero.caption"
+                  label="Blog Hero · Photo Caption"
+                  route="/v4/blog"
+                  singleLine
+                  className="px-4 py-2 text-xs text-[var(--devora-ink-muted)]"
+                  defaultText="Above: Oban, Scotland at sunset in August of 2019"
+                />
               </figure>
             </div>
           </div>
@@ -92,10 +111,25 @@ export function BlogPage() {
               </div>
 
               <div className="space-y-3">
-                <h2 className="devora-h3 text-white">{featuredPost.title}</h2>
-                <p className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed max-w-2xl">
-                  {featuredPost.excerpt}
-                </p>
+                <EditableText
+                  as="h2"
+                  id={`v4.blog.post.${featuredPost.slug}.title`}
+                  label={`Blog (${featuredPost.slug}) · Title`}
+                  route={`/v4/blog/${featuredPost.slug}`}
+                  singleLine
+                  interactive
+                  className="devora-h3 text-white"
+                  defaultText={featuredPost.title}
+                />
+                <EditableText
+                  as="p"
+                  id={`v4.blog.post.${featuredPost.slug}.excerpt`}
+                  label={`Blog (${featuredPost.slug}) · Excerpt`}
+                  route="/v4/blog"
+                  interactive
+                  className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed max-w-2xl"
+                  defaultText={featuredPost.excerpt}
+                />
               </div>
             </div>
           </Link>
@@ -110,10 +144,20 @@ export function BlogPage() {
             className="flex flex-wrap items-end justify-between gap-6"
           >
             <div className="space-y-3">
-              <DevoraLabel text="All Essays" />
-              <h2 className="devora-h2 text-[var(--devora-ink)]">
-                Explore by topic
-              </h2>
+              <DevoraLabel
+                text="All Essays"
+                copyId="v4.blog.list.eyebrow"
+                copyLabel="Blog List · Eyebrow"
+                copyRoute="/v4/blog"
+              />
+              <EditableText
+                as="h2"
+                id="v4.blog.list.heading"
+                label="Blog List · Heading"
+                route="/v4/blog"
+                className="devora-h2 text-[var(--devora-ink)]"
+                defaultText="Explore by topic"
+              />
             </div>
 
             <div className="flex flex-wrap gap-2" role="group" aria-label="Filter essays by category">
@@ -175,22 +219,55 @@ export function BlogPage() {
                 <div className="px-3 pb-3 space-y-2.5 flex-1 flex flex-col justify-between">
                   <div className="space-y-2">
                     <div className="flex flex-wrap items-center gap-2 text-xs text-[var(--devora-umber)] font-medium">
-                      <span>{post.category}</span>
+                      <EditableText
+                        id={`v4.blog.post.${post.slug}.category`}
+                        label={`Blog (${post.slug}) · Category`}
+                        route={`/v4/blog/${post.slug}`}
+                        singleLine
+                        interactive
+                        defaultText={post.category}
+                      />
                       <span aria-hidden="true">·</span>
-                      <span className="text-[var(--devora-ink-muted)]">
-                        {post.readTime}
-                      </span>
+                      <EditableText
+                        id={`v4.blog.post.${post.slug}.readTime`}
+                        label={`Blog (${post.slug}) · Read Time`}
+                        route={`/v4/blog/${post.slug}`}
+                        singleLine
+                        interactive
+                        className="text-[var(--devora-ink-muted)]"
+                        defaultText={post.readTime}
+                      />
                     </div>
-                    <h3 className="devora-h5 text-[var(--devora-ink)]">
-                      {post.title}
-                    </h3>
-                    <p className="text-sm text-[var(--devora-ink-muted)] leading-relaxed">
-                      {post.excerpt}
-                    </p>
+                    <EditableText
+                      as="h3"
+                      id={`v4.blog.post.${post.slug}.title`}
+                      label={`Blog (${post.slug}) · Title`}
+                      route={`/v4/blog/${post.slug}`}
+                      singleLine
+                      interactive
+                      className="devora-h5 text-[var(--devora-ink)]"
+                      defaultText={post.title}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v4.blog.post.${post.slug}.excerpt`}
+                      label={`Blog (${post.slug}) · Excerpt`}
+                      route="/v4/blog"
+                      interactive
+                      className="text-sm text-[var(--devora-ink-muted)] leading-relaxed"
+                      defaultText={post.excerpt}
+                    />
                   </div>
-                  <p className="text-xs text-[var(--devora-ink-muted)] pt-2 border-t border-[var(--devora-border)]">
-                    {post.dateLabel}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v4.blog.post.${post.slug}.dateLabel`}
+                    label={`Blog (${post.slug}) · Date`}
+                    route={`/v4/blog/${post.slug}`}
+                    singleLine
+                    interactive
+                    className="text-xs text-[var(--devora-ink-muted)] pt-2 border-t border-[var(--devora-border)]"
+                    defaultText={post.dateLabel}
+                  />
                 </div>
               </Link>
             ))}

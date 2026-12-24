@@ -6,16 +6,19 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { BrandLogoMark } from '../../components/BrandLogoMark';
 import { useDesignSystem } from '../../design-system/useDesignSystem';
 import { DesignSystemPanel } from '../../design-system/DesignSystemPanel';
+import { CopyEditorProvider } from '../../copy-editor/CopyEditorProvider';
+import { useCopyEditor } from '../../copy-editor/context';
+import { EditableText } from '../../copy-editor/EditableText';
 
 const HEADER_NAV = [
-  { to: '/v2/about', label: 'About' },
-  { to: '/v2/services', label: 'Services' },
-  { to: '/v2/aviation-professionals', label: 'Aviation' },
-  { to: '/v2/blog', label: 'Writing' },
-  { to: '/v2/contact', label: 'Contact' },
-];
+  { id: 'about', to: '/v2/about', label: 'About' },
+  { id: 'services', to: '/v2/services', label: 'Services' },
+  { id: 'aviation', to: '/v2/aviation-professionals', label: 'Aviation' },
+  { id: 'blog', to: '/v2/blog', label: 'Writing' },
+  { id: 'contact', to: '/v2/contact', label: 'Contact' },
+] as const;
 
-export function V2Layout() {
+function V2LayoutShell() {
   const location = useLocation();
   const rootRef = useRef<HTMLDivElement>(null);
   const headerRef = useRef<HTMLElement>(null);
@@ -24,7 +27,11 @@ export function V2Layout() {
   const lastCollapsedWidthRef = useRef<number>(0);
   const [isScrolled, setIsScrolled] = useState(false);
 
-  const ds = useDesignSystem('v2', rootRef);
+  const copy = useCopyEditor();
+  const ds = useDesignSystem('v2', rootRef, {
+    getCopyEdits: copy.getCopyEditsBundle,
+    onImportCopyEdits: copy.importCopyEdits,
+  });
 
   useScrollReveal(
     location.pathname,
@@ -77,6 +84,7 @@ export function V2Layout() {
       | null;
     if (!header || !inner || !menu) return;
 
+    lastCollapsedWidthRef.current = 0;
     let rafId = 0;
 
     const measureLayout = () => {
@@ -131,12 +139,13 @@ export function V2Layout() {
       observer.disconnect();
       if (rafId) cancelAnimationFrame(rafId);
     };
-  }, []);
+  }, [copy.isEditMode]);
 
   return (
     <div
       ref={rootRef}
       data-variant="v2"
+      data-copy-edit-mode={copy.isEditMode ? 'on' : undefined}
       className="min-h-screen flex flex-col bg-[var(--meriden-cream)] text-[var(--meriden-espresso)]"
     >
       <header
@@ -150,9 +159,15 @@ export function V2Layout() {
             className="flex items-center gap-3 text-[var(--ds-on-accent,var(--meriden-white))] no-underline group"
           >
             <BrandLogoMark className="w-8 h-8 v2-brand-mark" />
-            <span className="font-display text-lg sm:text-xl tracking-tight">
-              Jonathan Farr Therapy
-            </span>
+            <EditableText
+              id="v2.layout.brand.name"
+              label="Header · Brand Name"
+              route="global"
+              singleLine
+              interactive
+              className="font-display text-lg sm:text-xl tracking-tight"
+              defaultText="Jonathan Farr Therapy"
+            />
           </Link>
 
           <nav aria-label="Primary">
@@ -166,18 +181,32 @@ export function V2Layout() {
               } as Record<string, string>)}
             >
               <Menu className="w-4 h-4" aria-hidden="true" />
-              <span>Menu</span>
+              <EditableText
+                id="v2.layout.menu.button"
+                label="Header · Menu Button"
+                route="global"
+                singleLine
+                interactive
+                defaultText="Menu"
+              />
             </button>
 
             <ul ref={menuRef} id="site-menu" className="site-menu">
               {HEADER_NAV.map((item) => (
-                <li key={item.to}>
+                <li key={item.id}>
                   <NavLink
                     to={item.to}
                     aria-current={location.pathname === item.to ? 'page' : undefined}
                     className="nav-link hover:opacity-80 transition-opacity"
                   >
-                    {item.label}
+                    <EditableText
+                      id={`v2.nav.${item.id}`}
+                      label={`Nav · ${item.label}`}
+                      route="global"
+                      singleLine
+                      interactive
+                      defaultText={item.label}
+                    />
                   </NavLink>
                 </li>
               ))}
@@ -188,7 +217,14 @@ export function V2Layout() {
                   rel="noopener noreferrer"
                   className="v2-header-cta"
                 >
-                  <span>Free Consult</span>
+                  <EditableText
+                    id="v2.layout.header.cta"
+                    label="Header · Primary CTA"
+                    route="global"
+                    singleLine
+                    interactive
+                    defaultText="Free Consult"
+                  />
                   <ArrowUpRight className="w-3.5 h-3.5 v2-icon-ur" aria-hidden="true" />
                 </a>
               </li>
@@ -208,17 +244,32 @@ export function V2Layout() {
       >
         <div className="ds-container grid grid-cols-1 md:grid-cols-12 ds-grid-gap items-start">
           <div className="md:col-span-5 space-y-3">
-            <p className="font-display text-2xl sm:text-3xl text-[var(--meriden-vermilion)]">
-              Jonathan Farr, LMHC
-            </p>
-            <p className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-terracotta)]">
-              {PRACTICE_CONFIG.format} · {PRACTICE_CONFIG.availability}
-            </p>
-            <p className="text-sm text-[var(--meriden-espresso)] max-w-md pt-1">
-              Massachusetts Licensed Mental Health Counselor #{PRACTICE_CONFIG.licenseNumber} ·
-              ${PRACTICE_CONFIG.sessionFee} per {PRACTICE_CONFIG.sessionMinutes}-minute online
-              session · Out-of-Network Superbills &amp; Mentaya
-            </p>
+            <EditableText
+              as="p"
+              id="v2.footer.brand"
+              label="Footer · Brand Title"
+              route="global"
+              singleLine
+              className="font-display text-2xl sm:text-3xl text-[var(--meriden-vermilion)]"
+              defaultText="Jonathan Farr, LMHC"
+            />
+            <EditableText
+              as="p"
+              id="v2.footer.subline"
+              label="Footer · Format & Availability"
+              route="global"
+              singleLine
+              className="font-condensed text-sm uppercase tracking-widest text-[var(--meriden-terracotta)]"
+              defaultText={`${PRACTICE_CONFIG.format} · ${PRACTICE_CONFIG.availability}`}
+            />
+            <EditableText
+              as="p"
+              id="v2.footer.credentials"
+              label="Footer · Credentials & Fee"
+              route="global"
+              className="text-sm text-[var(--meriden-espresso)] max-w-md pt-1"
+              defaultText={`Massachusetts Licensed Mental Health Counselor #${PRACTICE_CONFIG.licenseNumber} · $${PRACTICE_CONFIG.sessionFee} per ${PRACTICE_CONFIG.sessionMinutes}-minute online session · Out-of-Network Superbills & Mentaya`}
+            />
             <p className="pt-2">
               <a
                 href={PRACTICE_CONFIG.licenseVerifyUrl}
@@ -227,7 +278,14 @@ export function V2Layout() {
                 className="v2-link-interactive inline-flex items-center gap-1.5 font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4 transition-colors"
               >
                 <ShieldCheck className="w-4 h-4" aria-hidden="true" />
-                <span>Verify MA License #{PRACTICE_CONFIG.licenseNumber}</span>
+                <EditableText
+                  id="v2.footer.verify-license"
+                  label="Footer · Verify License Link"
+                  route="global"
+                  singleLine
+                  interactive
+                  defaultText={`Verify MA License #${PRACTICE_CONFIG.licenseNumber}`}
+                />
               </a>
             </p>
           </div>
@@ -236,12 +294,12 @@ export function V2Layout() {
             <ul className="space-y-2.5 list-none p-0 m-0">
               <li>
                 <Link to="/v2/about" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
-                  About
+                  <EditableText id="v2.nav.about" label="Nav · About" route="global" singleLine interactive defaultText="About" />
                 </Link>
               </li>
               <li>
                 <Link to="/v2/services" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
-                  Services
+                  <EditableText id="v2.nav.services" label="Nav · Services" route="global" singleLine interactive defaultText="Services" />
                 </Link>
               </li>
               <li>
@@ -249,19 +307,19 @@ export function V2Layout() {
                   to="/v2/aviation-professionals"
                   className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors"
                 >
-                  Aviation
+                  <EditableText id="v2.nav.aviation" label="Nav · Aviation" route="global" singleLine interactive defaultText="Aviation" />
                 </Link>
               </li>
             </ul>
             <ul className="space-y-2.5 list-none p-0 m-0">
               <li>
                 <Link to="/v2/blog" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
-                  Writing
+                  <EditableText id="v2.nav.blog" label="Nav · Writing" route="global" singleLine interactive defaultText="Writing" />
                 </Link>
               </li>
               <li>
                 <Link to="/v2/contact" className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors">
-                  Contact
+                  <EditableText id="v2.nav.contact" label="Nav · Contact" route="global" singleLine interactive defaultText="Contact" />
                 </Link>
               </li>
               <li>
@@ -271,22 +329,35 @@ export function V2Layout() {
                   rel="noopener noreferrer"
                   className="v2-link-interactive hover:text-[var(--meriden-terracotta)] underline-offset-4 hover:underline transition-colors"
                 >
-                  Client Portal
+                  <EditableText id="v2.footer.portal" label="Footer · Client Portal Link" route="global" singleLine interactive defaultText="Client Portal" />
                 </a>
               </li>
             </ul>
           </div>
 
           <div className="md:col-span-3 space-y-2 text-sm text-[var(--meriden-espresso)]">
-            <p className="font-condensed uppercase tracking-widest text-xs text-[var(--meriden-vermilion)]">
-              Direct Contact
-            </p>
+            <EditableText
+              as="p"
+              id="v2.footer.contact.heading"
+              label="Footer · Contact Heading"
+              route="global"
+              singleLine
+              className="font-condensed uppercase tracking-widest text-xs text-[var(--meriden-vermilion)]"
+              defaultText="Direct Contact"
+            />
             <p>
               <a
                 href={PRACTICE_CONFIG.phoneHref}
                 className="font-medium hover:text-[var(--meriden-vermilion)] transition-colors"
               >
-                {PRACTICE_CONFIG.phone}
+                <EditableText
+                  id="v2.footer.phone"
+                  label="Footer · Phone"
+                  route="global"
+                  singleLine
+                  interactive
+                  defaultText={PRACTICE_CONFIG.phone}
+                />
               </a>
             </p>
             <p>
@@ -294,19 +365,44 @@ export function V2Layout() {
                 href={`mailto:${PRACTICE_CONFIG.email}`}
                 className="font-medium hover:text-[var(--meriden-vermilion)] transition-colors break-all"
               >
-                {PRACTICE_CONFIG.email}
+                <EditableText
+                  id="v2.footer.email"
+                  label="Footer · Email"
+                  route="global"
+                  singleLine
+                  interactive
+                  defaultText={PRACTICE_CONFIG.email}
+                />
               </a>
             </p>
-            <p className="text-xs text-[var(--meriden-terracotta)] pt-2">
-              Note: Standard email and texting are not HIPAA-encrypted. Leave out
-              sensitive clinical details when reaching out.
-            </p>
+            <EditableText
+              as="p"
+              id="v2.footer.hipaa"
+              label="Footer · HIPAA Notice"
+              route="global"
+              className="text-xs text-[var(--meriden-terracotta)] pt-2"
+              defaultText="Note: Standard email and texting are not HIPAA-encrypted. Leave out sensitive clinical details when reaching out."
+            />
           </div>
         </div>
 
         <div className="ds-container mt-12 pt-6 border-t border-[var(--meriden-vermilion)]/20 flex flex-wrap items-center justify-between gap-4 font-condensed text-xs uppercase tracking-widest text-[var(--meriden-terracotta)]">
-          <p>© {new Date().getFullYear()} Jonathan Farr, LMHC</p>
-          <p>Massachusetts Online Telehealth · All Words Written By A Human</p>
+          <EditableText
+            as="p"
+            id="v2.footer.copyright"
+            label="Footer · Copyright"
+            route="global"
+            singleLine
+            defaultText={`© ${new Date().getFullYear()} Jonathan Farr, LMHC`}
+          />
+          <EditableText
+            as="p"
+            id="v2.footer.tagline"
+            label="Footer · Bottom Tagline"
+            route="global"
+            singleLine
+            defaultText="Massachusetts Online Telehealth · All Words Written By A Human"
+          />
         </div>
       </footer>
 
@@ -315,6 +411,7 @@ export function V2Layout() {
         settings={ds.settings}
         isCustomized={ds.isCustomized}
         statusMessage={ds.statusMessage}
+        copyEditor={copy.panelAdapter}
         onUpdateSection={ds.updateSection}
         onApplyFontPack={ds.applyFontPack}
         onApplyColorPalette={ds.applyColorPalette}
@@ -327,5 +424,13 @@ export function V2Layout() {
         onClearStatus={ds.clearStatus}
       />
     </div>
+  );
+}
+
+export function V2Layout() {
+  return (
+    <CopyEditorProvider variantId="v2">
+      <V2LayoutShell />
+    </CopyEditorProvider>
   );
 }

@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { ArrowRight, Check } from 'lucide-react';
 import { DEVORA_APPROACH_TABS } from '../data/siteContent';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function DevoraApproachTabs() {
   const baseId = useId();
@@ -81,7 +82,14 @@ export function DevoraApproachTabs() {
               onKeyDown={(e) => handleKeyDown(e, idx)}
               className="devora-tab"
             >
-              {tab.label}
+              <EditableText
+                id={`v4.home.approach.${tab.id}.tab`}
+                label={`Approach Tab · ${tab.label}`}
+                route="/v4"
+                singleLine
+                interactive
+                defaultText={tab.label}
+              />
             </button>
           );
         })}
@@ -103,6 +111,9 @@ export function DevoraApproachTabs() {
             isAutocross && autocrossView === 'track'
               ? 'Moore Army Air Field, Ayer, Mass. · Green line marks the driving line'
               : tab.caption;
+          const captionCopyId = isAutocross && autocrossView === 'track'
+            ? `v4.home.approach.${tab.id}.caption.track`
+            : `v4.home.approach.${tab.id}.caption`;
 
           return (
             <div
@@ -127,27 +138,49 @@ export function DevoraApproachTabs() {
               >
                 <div className="grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
                   <div className="lg:col-span-6 space-y-5">
-                    <h3 className="devora-h3 text-[var(--devora-on-navy)]">
-                      {tab.headline}
-                    </h3>
-                    <p className="text-base sm:text-lg text-[var(--devora-on-navy-muted)] leading-relaxed">
-                      {tab.description}
-                    </p>
+                    <EditableText
+                      as="h3"
+                      id={`v4.home.approach.${tab.id}.headline`}
+                      label={`Approach (${tab.label}) · Headline`}
+                      route="/v4"
+                      className="devora-h3 text-[var(--devora-on-navy)]"
+                      defaultText={tab.headline}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v4.home.approach.${tab.id}.description`}
+                      label={`Approach (${tab.label}) · Description`}
+                      route="/v4"
+                      className="text-base sm:text-lg text-[var(--devora-on-navy-muted)] leading-relaxed"
+                      defaultText={tab.description}
+                    />
                     <ul className="space-y-2.5 list-none p-0 m-0 text-sm sm:text-base text-[var(--devora-on-navy)]">
-                      {tab.bullets.map((item) => (
-                        <li key={item} className="flex items-start gap-2.5">
+                      {tab.bullets.map((item, bIdx) => (
+                        <li key={bIdx} className="flex items-start gap-2.5">
                           <Check
                             className="w-4 h-4 shrink-0 mt-1 text-[var(--devora-on-navy)]"
                             aria-hidden="true"
                           />
-                          <span>{item}</span>
+                          <EditableText
+                            id={`v4.home.approach.${tab.id}.bullet.${bIdx}`}
+                            label={`Approach (${tab.label}) · Bullet ${bIdx + 1}`}
+                            route="/v4"
+                            defaultText={item}
+                          />
                         </li>
                       ))}
                     </ul>
 
                     <div className="pt-2 flex flex-wrap gap-3">
                       <Link to={tab.ctaTo} className="devora-btn-white">
-                        <span>{tab.ctaLabel}</span>
+                        <EditableText
+                          id={`v4.home.approach.${tab.id}.cta`}
+                          label={`Approach (${tab.label}) · CTA`}
+                          route="/v4"
+                          singleLine
+                          interactive
+                          defaultText={tab.ctaLabel}
+                        />
                         <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
                       </Link>
 
@@ -161,11 +194,25 @@ export function DevoraApproachTabs() {
                           }
                           className="devora-btn-outline-light"
                         >
-                          <span>
-                            {autocrossView === 'car'
-                              ? 'View Moore AAF Track Line'
-                              : 'View Autocross Car #99'}
-                          </span>
+                          {autocrossView === 'car' ? (
+                            <EditableText
+                              id="v4.home.approach.autocross.toggle-track"
+                              label="Approach · View Track Button"
+                              route="/v4"
+                              singleLine
+                              interactive
+                              defaultText="View Moore AAF Track Line"
+                            />
+                          ) : (
+                            <EditableText
+                              id="v4.home.approach.autocross.toggle-car"
+                              label="Approach · View Car Button"
+                              route="/v4"
+                              singleLine
+                              interactive
+                              defaultText="View Autocross Car #99"
+                            />
+                          )}
                         </button>
                       )}
                     </div>
@@ -182,9 +229,14 @@ export function DevoraApproachTabs() {
                         loading="lazy"
                         className="w-full h-auto aspect-[4/3] object-cover object-top"
                       />
-                      <figcaption className="px-4 py-2.5 text-xs text-[var(--devora-on-navy-muted)]">
-                        {displayCaption}
-                      </figcaption>
+                      <EditableText
+                        as="figcaption"
+                        id={captionCopyId}
+                        label={`Approach (${tab.label}) · Caption`}
+                        route="/v4"
+                        className="px-4 py-2.5 text-xs text-[var(--devora-on-navy-muted)]"
+                        defaultText={displayCaption}
+                      />
                     </figure>
                   </div>
                 </div>

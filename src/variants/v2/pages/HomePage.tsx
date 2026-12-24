@@ -23,6 +23,7 @@ import {
 } from '../components/MeridenShapes';
 import { FaqAccordion } from '../components/FaqAccordion';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function HomePage() {
   const [autocrossView, setAutocrossView] = useState<'car' | 'track'>('car');
@@ -120,24 +121,38 @@ export function HomePage() {
 
           {/* Massive Editorial Headline + Condensed Keywords + Outline Pill CTA */}
           <div className="lg:col-span-7 space-y-6 lg:pl-4">
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.home.hero.eyebrow"
+              label="Home Hero · Eyebrow"
+              route="/v2"
+              singleLine
+              dataHeroEnter
               style={{ '--stagger': 0 } as CSSProperties}
               className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
-            >
-              MASSACHUSETTS ONLINE TELEHEALTH · LMHC #{PRACTICE_CONFIG.licenseNumber}
-            </p>
+              defaultText={`MASSACHUSETTS ONLINE TELEHEALTH · LMHC #${PRACTICE_CONFIG.licenseNumber}`}
+            />
 
             <h1
               data-hero-enter=""
               style={{ '--stagger': 1 } as CSSProperties}
               className="font-display type-hero text-[var(--ds-on-accent)]"
             >
-              Jonathan
-              <br />
-              Farr
-              <br />
-              Therapy
+              <EditableText
+                id="v2.home.hero.title"
+                label="Home Hero · Headline"
+                route="/v2"
+                defaultText="Jonathan Farr Therapy"
+                richFallback={
+                  <>
+                    Jonathan
+                    <br />
+                    Farr
+                    <br />
+                    Therapy
+                  </>
+                }
+              />
             </h1>
 
             <ul
@@ -146,19 +161,29 @@ export function HomePage() {
               aria-label="Core Specialties"
               className="flex flex-wrap items-center gap-x-6 gap-y-2 pt-2 font-condensed text-lg sm:text-xl tracking-[0.18em] uppercase text-[var(--meriden-cream)] list-none p-0 m-0"
             >
-              {HERO_KEYWORDS.map((word) => (
-                <li key={word}>{word}</li>
+              {HERO_KEYWORDS.map((word, idx) => (
+                <EditableText
+                  key={idx}
+                  as="li"
+                  id={`v2.home.hero.keyword.${idx}`}
+                  label={`Home Hero · Keyword ${idx + 1}`}
+                  route="/v2"
+                  singleLine
+                  defaultText={word}
+                />
               ))}
             </ul>
 
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v2.home.hero.body"
+              label="Home Hero · Body"
+              route="/v2"
+              dataHeroEnter
               style={{ '--stagger': 3 } as CSSProperties}
               className="font-prose text-lg sm:text-xl opacity-95 max-w-xl leading-relaxed"
-            >
-              Online therapy in Massachusetts for high-achievers spinning on the
-              broken record of imposter syndrome.
-            </p>
+              defaultText="Online therapy in Massachusetts for high-achievers spinning on the broken record of imposter syndrome."
+            />
 
             <div
               data-hero-enter=""
@@ -171,14 +196,28 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className="btn-pill-light"
               >
-                <span>Schedule Free 15-Min Consult</span>
+                <EditableText
+                  id="v2.home.hero.cta-primary"
+                  label="Home Hero · Primary CTA"
+                  route="/v2"
+                  singleLine
+                  interactive
+                  defaultText="Schedule Free 15-Min Consult"
+                />
                 <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
               </a>
               <Link
                 to="/v2/about"
                 className="v2-link-interactive font-condensed uppercase tracking-widest text-sm text-[var(--meriden-cream)] underline underline-offset-8 hover:text-white transition-colors px-2 py-2"
               >
-                Why “I Was an Imposter, Too” →
+                <EditableText
+                  id="v2.home.hero.cta-secondary"
+                  label="Home Hero · Secondary CTA"
+                  route="/v2"
+                  singleLine
+                  interactive
+                  defaultText="Why “I Was an Imposter, Too” →"
+                />
               </Link>
             </div>
           </div>
@@ -204,18 +243,31 @@ export function HomePage() {
             </div>
 
             <div className="relative z-10 max-w-3xl space-y-5 reveal-on-scroll">
-              <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-terracotta)]">
-                THIS GUY’S DIFFERENT
-              </p>
-              <h2 className="font-display-quote text-3xl sm:text-5xl text-[var(--meriden-terracotta)]">
-                You’re actually good at what you do—you just struggle to believe it.
-              </h2>
-              <p className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] max-w-2xl mx-auto leading-relaxed">
-                I specialize in helping high-achievers struggling with imposter
-                syndrome—especially those with narcissistic or abusive parents—to
-                stop cycles of people-pleasing and emerge into a life that truly
-                belongs to them.
-              </p>
+              <EditableText
+                as="p"
+                id="v2.home.manifesto.eyebrow"
+                label="Manifesto · Eyebrow"
+                route="/v2"
+                singleLine
+                className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-terracotta)]"
+                defaultText="THIS GUY’S DIFFERENT"
+              />
+              <EditableText
+                as="h2"
+                id="v2.home.manifesto.heading"
+                label="Manifesto · Heading"
+                route="/v2"
+                className="font-display-quote text-3xl sm:text-5xl text-[var(--meriden-terracotta)]"
+                defaultText="You’re actually good at what you do—you just struggle to believe it."
+              />
+              <EditableText
+                as="p"
+                id="v2.home.manifesto.body"
+                label="Manifesto · Body"
+                route="/v2"
+                className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] max-w-2xl mx-auto leading-relaxed"
+                defaultText="I specialize in helping high-achievers struggling with imposter syndrome—especially those with narcissistic or abusive parents—to stop cycles of people-pleasing and emerge into a life that truly belongs to them."
+              />
             </div>
           </div>
 
@@ -251,30 +303,43 @@ export function HomePage() {
                 {vinylPaused ? (
                   <>
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Play vinyl</span>
+                    <EditableText id="v2.home.vinyl.play" label="Vinyl · Play Button" route="/v2" singleLine interactive defaultText="Play vinyl" />
                   </>
                 ) : (
                   <>
                     <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pause vinyl</span>
+                    <EditableText id="v2.home.vinyl.pause" label="Vinyl · Pause Button" route="/v2" singleLine interactive defaultText="Pause vinyl" />
                   </>
                 )}
               </button>
             </div>
 
             <div className="md:col-span-7 space-y-3">
-              <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
-                THE BROKEN RECORD
-              </p>
-              <h3 className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]">
-                You’re never enough. Over and over again.
-              </h3>
-              <p className="font-prose text-sm sm:text-base text-[var(--meriden-espresso)] leading-relaxed">
-                Maybe it’s how much you make, how much you do, or how hard you
-                work. Maybe it’s someone else telling you that. Maybe it’s your
-                own inner voice. Either because you’re doing everything you can—or
-                struggling to do anything at all—you end up feeling like a failure.
-              </p>
+              <EditableText
+                as="p"
+                id="v2.home.vinyl.eyebrow"
+                label="Broken Record · Eyebrow"
+                route="/v2"
+                singleLine
+                className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]"
+                defaultText="THE BROKEN RECORD"
+              />
+              <EditableText
+                as="h3"
+                id="v2.home.vinyl.heading"
+                label="Broken Record · Heading"
+                route="/v2"
+                className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]"
+                defaultText="You’re never enough. Over and over again."
+              />
+              <EditableText
+                as="p"
+                id="v2.home.vinyl.body"
+                label="Broken Record · Body"
+                route="/v2"
+                className="font-prose text-sm sm:text-base text-[var(--meriden-espresso)] leading-relaxed"
+                defaultText="Maybe it’s how much you make, how much you do, or how hard you work. Maybe it’s someone else telling you that. Maybe it’s your own inner voice. Either because you’re doing everything you can—or struggling to do anything at all—you end up feeling like a failure."
+              />
             </div>
           </div>
         </div>
@@ -284,12 +349,23 @@ export function HomePage() {
       <section className="bg-[var(--meriden-cream)] border-t-2 border-[var(--meriden-vermilion)]/15 ds-section">
         <div className="ds-container space-y-14">
           <div className="text-center space-y-2 reveal-on-scroll">
-            <p className="font-condensed text-sm uppercase tracking-[0.22em] text-[var(--meriden-vermilion)]">
-              WHY PRIVATE-PAY · MY APPROACH
-            </p>
-            <h2 className="font-display type-h2 text-[var(--meriden-vermilion)]">
-              What Makes This Different
-            </h2>
+            <EditableText
+              as="p"
+              id="v2.home.method.eyebrow"
+              label="Method · Eyebrow"
+              route="/v2"
+              singleLine
+              className="font-condensed text-sm uppercase tracking-[0.22em] text-[var(--meriden-vermilion)]"
+              defaultText="WHY PRIVATE-PAY · MY APPROACH"
+            />
+            <EditableText
+              as="h2"
+              id="v2.home.method.heading"
+              label="Method · Heading"
+              route="/v2"
+              className="font-display type-h2 text-[var(--meriden-vermilion)]"
+              defaultText="What Makes This Different"
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap">
@@ -324,17 +400,34 @@ export function HomePage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <h3 className="font-display type-h3 text-[var(--meriden-vermilion)]">
-                    {pillar.title}
-                  </h3>
-                  <p className="font-condensed text-xs uppercase tracking-[0.18em] text-[var(--meriden-terracotta)]">
-                    {pillar.kicker}
-                  </p>
+                  <EditableText
+                    as="h3"
+                    id={`v2.home.pillar.${pillar.id}.title`}
+                    label={`Pillar (${pillar.title}) · Title`}
+                    route="/v2"
+                    singleLine
+                    className="font-display type-h3 text-[var(--meriden-vermilion)]"
+                    defaultText={pillar.title}
+                  />
+                  <EditableText
+                    as="p"
+                    id={`v2.home.pillar.${pillar.id}.kicker`}
+                    label={`Pillar (${pillar.title}) · Kicker`}
+                    route="/v2"
+                    singleLine
+                    className="font-condensed text-xs uppercase tracking-[0.18em] text-[var(--meriden-terracotta)]"
+                    defaultText={pillar.kicker}
+                  />
                 </div>
 
-                <p className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed max-w-sm">
-                  {pillar.description}
-                </p>
+                <EditableText
+                  as="p"
+                  id={`v2.home.pillar.${pillar.id}.description`}
+                  label={`Pillar (${pillar.title}) · Description`}
+                  route="/v2"
+                  className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed max-w-sm"
+                  defaultText={pillar.description}
+                />
               </article>
             ))}
           </div>
@@ -344,30 +437,60 @@ export function HomePage() {
             <div className="ds-card border-[var(--meriden-vermilion)]/25 bg-[var(--meriden-cream-tint)]/60 p-6 sm:p-10 space-y-6">
               <div className="flex flex-wrap items-end justify-between gap-4 border-b border-[var(--meriden-vermilion)]/20 pb-4">
                 <div>
-                  <p className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]">
-                    UNDER CONSTANT PRESSURE TO PERFORM
-                  </p>
-                  <h3 className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]">
-                    You may be…
-                  </h3>
+                  <EditableText
+                    as="p"
+                    id="v2.home.archetypes.eyebrow"
+                    label="Archetypes · Eyebrow"
+                    route="/v2"
+                    singleLine
+                    className="font-condensed text-xs uppercase tracking-[0.2em] text-[var(--meriden-vermilion)]"
+                    defaultText="UNDER CONSTANT PRESSURE TO PERFORM"
+                  />
+                  <EditableText
+                    as="h3"
+                    id="v2.home.archetypes.heading"
+                    label="Archetypes · Heading"
+                    route="/v2"
+                    singleLine
+                    className="font-display-quote text-2xl sm:text-3xl text-[var(--meriden-terracotta)]"
+                    defaultText="You may be…"
+                  />
                 </div>
                 <Link
                   to="/v2/services"
                   className="v2-link-interactive font-condensed text-xs uppercase tracking-widest text-[var(--meriden-vermilion)] hover:text-[var(--meriden-terracotta)] underline underline-offset-4 transition-colors"
                 >
-                  Explore Services &amp; Out-of-Network Checker →
+                  <EditableText
+                    id="v2.home.archetypes.cta"
+                    label="Archetypes · Services Link"
+                    route="/v2"
+                    singleLine
+                    interactive
+                    defaultText="Explore Services & Out-of-Network Checker →"
+                  />
                 </Link>
               </div>
 
               <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
                 {CLIENT_ARCHETYPES.map((item) => (
                   <div key={item.id} className="v2-archetype-item space-y-1">
-                    <p className="font-condensed uppercase tracking-wider text-base text-[var(--meriden-vermilion)] font-medium">
-                      {item.label}
-                    </p>
-                    <p className="font-prose text-sm text-[var(--meriden-espresso)] leading-relaxed">
-                      {item.detail}
-                    </p>
+                    <EditableText
+                      as="p"
+                      id={`v2.home.archetype.${item.id}.label`}
+                      label={`Archetype (${item.id}) · Label`}
+                      route="/v2"
+                      singleLine
+                      className="font-condensed uppercase tracking-wider text-base text-[var(--meriden-vermilion)] font-medium"
+                      defaultText={item.label}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v2.home.archetype.${item.id}.detail`}
+                      label={`Archetype (${item.id}) · Detail`}
+                      route="/v2"
+                      className="font-prose text-sm text-[var(--meriden-espresso)] leading-relaxed"
+                      defaultText={item.detail}
+                    />
                   </div>
                 ))}
               </div>
@@ -380,27 +503,52 @@ export function HomePage() {
       <section className="bg-[var(--meriden-cream)] border-t-2 border-[var(--meriden-vermilion)]/15 ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-5 space-y-6 reveal-on-scroll">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]">
-              THE AUTOCROSS PRINCIPLE · GRIP VS. SPINOUT
-            </p>
-            <h2 className="font-display type-h2 text-[var(--meriden-vermilion)]">
-              Pressure Cracks Diamonds.
-            </h2>
-            <p className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] leading-relaxed">
-              The tires on your car only have so much grip. Just before they
-              lose it, they tell you—you’ll hear them start to{' '}
-              <strong>chirp</strong>. Knowing that limit doesn’t hold a race car
-              driver back; it’s what gets them around the track <em>faster</em>{' '}
-              without spinning out.
-            </p>
-            <p className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed">
-              Awareness of your limits lets you set boundaries—not from the
-              outside, but from within:
-            </p>
+            <EditableText
+              as="p"
+              id="v2.home.autocross.eyebrow"
+              label="Autocross · Eyebrow"
+              route="/v2"
+              singleLine
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.2em] text-[var(--meriden-terracotta)]"
+              defaultText="THE AUTOCROSS PRINCIPLE · GRIP VS. SPINOUT"
+            />
+            <EditableText
+              as="h2"
+              id="v2.home.autocross.heading"
+              label="Autocross · Heading"
+              route="/v2"
+              className="font-display type-h2 text-[var(--meriden-vermilion)]"
+              defaultText="Pressure Cracks Diamonds."
+            />
+            <EditableText
+              as="p"
+              id="v2.home.autocross.p1"
+              label="Autocross · Paragraph 1"
+              route="/v2"
+              className="font-prose text-base sm:text-lg text-[var(--meriden-espresso)] leading-relaxed"
+              defaultText="The tires on your car only have so much grip. Just before they lose it, they tell you—you’ll hear them start to chirp. Knowing that limit doesn’t hold a race car driver back; it’s what gets them around the track faster without spinning out."
+              richFallback={
+                <>
+                  The tires on your car only have so much grip. Just before they
+                  lose it, they tell you—you’ll hear them start to{' '}
+                  <strong>chirp</strong>. Knowing that limit doesn’t hold a race car
+                  driver back; it’s what gets them around the track <em>faster</em>{' '}
+                  without spinning out.
+                </>
+              }
+            />
+            <EditableText
+              as="p"
+              id="v2.home.autocross.p2"
+              label="Autocross · Paragraph 2"
+              route="/v2"
+              className="font-prose text-base text-[var(--meriden-espresso)] leading-relaxed"
+              defaultText="Awareness of your limits lets you set boundaries—not from the outside, but from within:"
+            />
             <ol className="space-y-2 font-prose text-sm sm:text-base text-[var(--meriden-terracotta)] font-medium pl-5 list-decimal">
-              <li>What would I be able to accomplish?</li>
-              <li>What would it be like if I wrote the story of my own life?</li>
-              <li>Who could I connect with more fully, more deeply?</li>
+              <EditableText as="li" id="v2.home.autocross.q1" label="Autocross · Question 1" route="/v2" defaultText="What would I be able to accomplish?" />
+              <EditableText as="li" id="v2.home.autocross.q2" label="Autocross · Question 2" route="/v2" defaultText="What would it be like if I wrote the story of my own life?" />
+              <EditableText as="li" id="v2.home.autocross.q3" label="Autocross · Question 3" route="/v2" defaultText="Who could I connect with more fully, more deeply?" />
             </ol>
 
             <div className="pt-2 flex flex-wrap gap-3">
@@ -411,14 +559,14 @@ export function HomePage() {
                 }
                 className="btn-pill-vermilion"
               >
-                <span>
-                  {autocrossView === 'car'
-                    ? 'View Moore AAF Track Line'
-                    : 'View Autocross Car #99'}
-                </span>
+                {autocrossView === 'car' ? (
+                  <EditableText id="v2.home.autocross.toggle-track" label="Autocross · View Track Button" route="/v2" singleLine interactive defaultText="View Moore AAF Track Line" />
+                ) : (
+                  <EditableText id="v2.home.autocross.toggle-car" label="Autocross · View Car Button" route="/v2" singleLine interactive defaultText="View Autocross Car #99" />
+                )}
               </button>
               <Link to="/v2/about" className="btn-pill-solid">
-                <span>About Jonathan</span>
+                <EditableText id="v2.home.autocross.cta" label="Autocross · About Button" route="/v2" singleLine interactive defaultText="About Jonathan" />
               </Link>
             </div>
           </div>
@@ -466,14 +614,19 @@ export function HomePage() {
                 </div>
               </div>
 
-              <figcaption
+              <EditableText
                 key={autocrossView}
+                as="figcaption"
+                id={`v2.home.autocross.caption.${autocrossView}`}
+                label={`Autocross · Caption (${autocrossView})`}
+                route="/v2"
                 className="v2-swap-in bg-[var(--meriden-espresso)] text-[var(--meriden-cream)] px-5 py-3 font-condensed text-xs uppercase tracking-widest"
-              >
-                {autocrossView === 'car'
-                  ? 'Me, finding the limit · Photo: Paul Buckley, IG @thepaulbuckley'
-                  : 'Moore Army Air Field, Ayer, Mass. · Green line marks the autocross course'}
-              </figcaption>
+                defaultText={
+                  autocrossView === 'car'
+                    ? 'Me, finding the limit · Photo: Paul Buckley, IG @thepaulbuckley'
+                    : 'Moore Army Air Field, Ayer, Mass. · Green line marks the autocross course'
+                }
+              />
             </figure>
           </div>
         </div>
@@ -486,9 +639,15 @@ export function HomePage() {
       >
         <div className="max-w-[min(64rem,var(--ds-page-max-width))] mx-auto space-y-8 reveal-on-scroll">
           <div className="flex flex-wrap items-center justify-between gap-4 border-b border-white/25 pb-4">
-            <p className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]">
-              THE TIPPING POINT // WHY PEOPLE FINALLY REACH OUT
-            </p>
+            <EditableText
+              as="p"
+              id="v2.home.tipping.eyebrow"
+              label="Tipping Point · Eyebrow"
+              route="/v2"
+              singleLine
+              className="font-condensed text-xs sm:text-sm uppercase tracking-[0.22em] text-[var(--meriden-cream)]"
+              defaultText="THE TIPPING POINT // WHY PEOPLE FINALLY REACH OUT"
+            />
             <div className="flex flex-wrap gap-2">
               {TIPPING_POINTS.map((tp, idx) => (
                 <button
@@ -502,7 +661,14 @@ export function HomePage() {
                       : 'border-white/50 text-[var(--ds-on-accent)] hover:border-white hover:bg-white/10'
                   }`}
                 >
-                  {tp.tag}
+                  <EditableText
+                    id={`v2.home.tipping.${tp.id}.tag`}
+                    label={`Tipping Point (${tp.id}) · Tag`}
+                    route="/v2"
+                    singleLine
+                    interactive
+                    defaultText={tp.tag}
+                  />
                 </button>
               ))}
             </div>
@@ -515,12 +681,22 @@ export function HomePage() {
                 tippingDir === 'next' ? 'v2-quote-in-next' : 'v2-quote-in-prev'
               }`}
             >
-              <blockquote className="font-display-quote text-2xl sm:text-4xl lg:text-5xl text-[var(--ds-on-accent)] leading-tight">
-                {currentTipping.quote}
-              </blockquote>
-              <p className="font-prose text-base sm:text-lg text-[var(--meriden-cream)] max-w-2xl">
-                {currentTipping.subline}
-              </p>
+              <EditableText
+                as="blockquote"
+                id={`v2.home.tipping.${currentTipping.id}.quote`}
+                label={`Tipping Point (${currentTipping.id}) · Quote`}
+                route="/v2"
+                className="font-display-quote text-2xl sm:text-4xl lg:text-5xl text-[var(--ds-on-accent)] leading-tight"
+                defaultText={currentTipping.quote}
+              />
+              <EditableText
+                as="p"
+                id={`v2.home.tipping.${currentTipping.id}.subline`}
+                label={`Tipping Point (${currentTipping.id}) · Subline`}
+                route="/v2"
+                className="font-prose text-base sm:text-lg text-[var(--meriden-cream)] max-w-2xl"
+                defaultText={currentTipping.subline}
+              />
             </div>
           </div>
 
@@ -569,15 +745,26 @@ export function HomePage() {
       <section className="bg-[var(--meriden-cream)] ds-section">
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-10">
           <div className="space-y-2 reveal-on-scroll">
-            <p className="font-condensed text-sm uppercase tracking-[0.22em] text-[var(--meriden-vermilion)]">
-              QUESTIONS BEFORE YOU BOOK
-            </p>
-            <h2 className="font-display type-h2 text-[var(--meriden-vermilion)]">
-              Frequently Asked
-            </h2>
+            <EditableText
+              as="p"
+              id="v2.home.faq.eyebrow"
+              label="Home FAQ · Eyebrow"
+              route="/v2"
+              singleLine
+              className="font-condensed text-sm uppercase tracking-[0.22em] text-[var(--meriden-vermilion)]"
+              defaultText="QUESTIONS BEFORE YOU BOOK"
+            />
+            <EditableText
+              as="h2"
+              id="v2.home.faq.heading"
+              label="Home FAQ · Heading"
+              route="/v2"
+              className="font-display type-h2 text-[var(--meriden-vermilion)]"
+              defaultText="Frequently Asked"
+            />
           </div>
 
-          <FaqAccordion items={HOME_FAQS} groupName="home-faq" />
+          <FaqAccordion items={HOME_FAQS} groupName="home-faq" scope="home" route="/v2" />
         </div>
       </section>
 
@@ -585,14 +772,28 @@ export function HomePage() {
       <section className="bg-[var(--meriden-vermilion)] text-[var(--ds-on-accent)] ds-section text-center">
         <div className="max-w-[min(56rem,var(--ds-page-max-width))] mx-auto space-y-6 reveal-on-scroll">
           <h2 className="font-display type-h2 text-[var(--ds-on-accent)]">
-            Your inner voice sucks.
-            <br />
-            It’s time to change it.
+            <EditableText
+              id="v2.home.closing.heading"
+              label="Home Closing · Heading"
+              route="/v2"
+              defaultText="Your inner voice sucks. It’s time to change it."
+              richFallback={
+                <>
+                  Your inner voice sucks.
+                  <br />
+                  It’s time to change it.
+                </>
+              }
+            />
           </h2>
-          <p className="font-prose text-lg sm:text-xl text-[var(--meriden-cream)] max-w-2xl mx-auto">
-            Book a free, 15-minute conversation with me to see if we’re the
-            right fit.
-          </p>
+          <EditableText
+            as="p"
+            id="v2.home.closing.body"
+            label="Home Closing · Body"
+            route="/v2"
+            className="font-prose text-lg sm:text-xl text-[var(--meriden-cream)] max-w-2xl mx-auto"
+            defaultText="Book a free, 15-minute conversation with me to see if we’re the right fit."
+          />
           <div className="pt-2">
             <a
               href={PRACTICE_CONFIG.introCallUrl}
@@ -600,7 +801,14 @@ export function HomePage() {
               rel="noopener noreferrer"
               className="btn-pill-light"
             >
-              <span>Schedule a Free 15-Minute Consultation</span>
+              <EditableText
+                id="v2.home.closing.cta"
+                label="Home Closing · CTA"
+                route="/v2"
+                singleLine
+                interactive
+                defaultText="Schedule a Free 15-Minute Consultation"
+              />
               <ArrowUpRight className="w-4 h-4 v2-icon-ur" aria-hidden="true" />
             </a>
           </div>

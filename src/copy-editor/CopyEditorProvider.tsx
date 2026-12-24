@@ -1,7 +1,5 @@
 import {
-  createContext,
   useCallback,
-  useContext,
   useEffect,
   useMemo,
   useRef,
@@ -9,6 +7,9 @@ import {
   type ReactNode,
 } from 'react';
 import { useLocation, useNavigate } from 'react-router-dom';
+import type { VariantId } from '../design-system/schema';
+import { CopyEditorContext, type CopyEditorContextValue } from './context';
+import { InlineCopyToolbar } from './InlineCopyToolbar';
 import {
   clearCopyStore,
   fromCopyEditsBundle,
@@ -27,34 +28,6 @@ import {
   type CopyStore,
   MAX_HISTORY_ENTRIES,
 } from './types';
-import { V5InlineToolbar } from './V5InlineToolbar';
-
-interface V5CopyContextValue {
-  isEditMode: boolean;
-  setEditMode: (next: boolean) => void;
-  store: CopyStore;
-  activeSession: ActiveEditSession | null;
-  draftText: string | null;
-  registerNode: (meta: CopyNodeMeta) => void;
-  getValue: (id: string, defaultText: string) => string;
-  isModified: (id: string, defaultText: string) => boolean;
-  getEntry: (id: string) => CopyNodeState | undefined;
-  startEditing: (session: ActiveEditSession) => void;
-  updateDraft: (id: string, nextText: string) => void;
-  commitEdit: (id: string, finalText: string, meta: CopyNodeMeta, instanceId?: string) => void;
-  cancelActiveEdit: () => void;
-  undo: (id: string) => void;
-  redo: (id: string) => void;
-  revertToOriginal: (id: string) => void;
-  restoreRevision: (id: string, revIndex: number) => void;
-  resetAllCopy: () => void;
-  getCopyEditsBundle: () => CopyEditsBundle | undefined;
-  importCopyEdits: (bundle: CopyEditsBundle) => number;
-  jumpToEntry: (id: string, route: string) => void;
-  panelAdapter: CopyEditorPanelAdapter;
-}
-
-const V5CopyContext = createContext<V5CopyContextValue | null>(null);
 
 function moveCaretToEnd(el: HTMLElement): void {
   try {
@@ -97,12 +70,18 @@ function appendRevision(
   };
 }
 
-export function V5CopyProvider({ children }: { children: ReactNode }) {
+export function CopyEditorProvider({
+  variantId,
+  children,
+}: {
+  variantId: VariantId;
+  children: ReactNode;
+}) {
   const location = useLocation();
   const navigate = useNavigate();
 
   const [isEditMode, setIsEditModeState] = useState(false);
-  const [store, setStore] = useState<CopyStore>(() => loadCopyStore());
+  const [store, setStore] = useState<CopyStore>(() => loadCopyStore(variantId));
   const [activeSession, setActiveSession] = useState<ActiveEditSession | null>(null);
   const [draftText, setDraftText] = useState<string | null>(null);
   const [pendingJumpId, setPendingJumpId] = useState<string | null>(null);
@@ -117,26 +96,45 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
   const draftTextRef = useRef<string | null>(draftText);
   draftTextRef.current = draftText;
 
-  // Persist store changes to localStorage
+  const prevVariantRef = useRef<VariantId>(variantId);
+
+  // Reset and reload if variantId ever changes on a mounted provider
   useEffect(() => {
-    saveCopyStore(store);
-  }, [store]);
+    if (prevVariantRef.current === variantId) return;
+    prevVariantRef.current = variantId;
+    registryRef.current.clear();
+    activeSessionRef.current = null;
+    draftTextRef.current = null;
+    setIsEditModeState(false);
+    setActiveSession(null);
+    setDraftText(null);
+    setPendingJumpId(null);
+    setStore(loadCopyStore(variantId));
+  }, [variantId]);
+
+  // Persist store changes to localStorage scoped by variantId
+  useEffect(() => {
+    saveCopyStore(variantId, store);
+  }, [variantId, store]);
 
   const registerNode = useCallback((meta: CopyNodeMeta) => {
     registryRef.current.set(meta.id, meta);
   }, []);
 
-  const getMeta = useCallback((id: string, fallbackOriginal?: string): CopyNodeMeta => {
-    const registered = registryRef.current.get(id);
-    if (registered) return registered;
-    const stored = storeRef.current[id];
-    return {
-      id,
-      label: stored?.label ?? id,
-      route: stored?.route ?? '/v5',
-      defaultText: stored?.original ?? fallbackOriginal ?? stored?.current ?? '',
-    };
-  }, []);
+  const getMeta = useCallback(
+    (id: string, fallbackOriginal?: string): CopyNodeMeta => {
+      const registered = registryRef.current.get(id);
+      if (registered) return registered;
+      const stored = storeRef.current[id];
+      return {
+        id,
+        label: stored?.label ?? id,
+        route: stored?.route ?? `/${variantId}`,
+        defaultText: stored?.original ?? fallbackOriginal ?? stored?.current ?? '',
+      };
+    },
+    [variantId],
+  );
 
   const getValue = useCallback(
     (id: string, defaultText: string): string => {
@@ -211,46 +209,52 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
     [],
   );
 
-  const setEditMode = useCallback((next: boolean) => {
-    if (!next && activeSessionRef.current) {
-      const session = activeSessionRef.current;
-      const currentText =
-        draftTextRef.current ?? session.element.textContent ?? session.valueAtFocus;
-      const meta = getMeta(session.id, session.original);
-      if (currentText !== session.valueAtFocus) {
-        setStore((prev) => ({
-          ...prev,
-          [session.id]: appendRevision(prev[session.id], currentText, meta),
-        }));
+  const setEditMode = useCallback(
+    (next: boolean) => {
+      if (!next && activeSessionRef.current) {
+        const session = activeSessionRef.current;
+        const currentText =
+          draftTextRef.current ?? session.element.textContent ?? session.valueAtFocus;
+        const meta = getMeta(session.id, session.original);
+        if (currentText !== session.valueAtFocus) {
+          setStore((prev) => ({
+            ...prev,
+            [session.id]: appendRevision(prev[session.id], currentText, meta),
+          }));
+        }
+        activeSessionRef.current = null;
+        draftTextRef.current = null;
+        session.element.blur();
+        setActiveSession(null);
+        setDraftText(null);
       }
-      activeSessionRef.current = null;
-      draftTextRef.current = null;
-      session.element.blur();
-      setActiveSession(null);
-      setDraftText(null);
-    }
-    setIsEditModeState(next);
-  }, [getMeta]);
+      setIsEditModeState(next);
+    },
+    [getMeta],
+  );
 
-  const startEditing = useCallback((session: ActiveEditSession) => {
-    // Commit any previous active session if switching straight to another node instance
-    const prev = activeSessionRef.current;
-    if (prev && prev.instanceId !== session.instanceId) {
-      const prevText =
-        draftTextRef.current ?? prev.element.textContent ?? prev.valueAtFocus;
-      if (prevText !== prev.valueAtFocus) {
-        const prevMeta = getMeta(prev.id, prev.original);
-        setStore((s) => ({
-          ...s,
-          [prev.id]: appendRevision(s[prev.id], prevText, prevMeta),
-        }));
+  const startEditing = useCallback(
+    (session: ActiveEditSession) => {
+      // Commit any previous active session if switching straight to another node instance
+      const prev = activeSessionRef.current;
+      if (prev && prev.instanceId !== session.instanceId) {
+        const prevText =
+          draftTextRef.current ?? prev.element.textContent ?? prev.valueAtFocus;
+        if (prevText !== prev.valueAtFocus) {
+          const prevMeta = getMeta(prev.id, prev.original);
+          setStore((s) => ({
+            ...s,
+            [prev.id]: appendRevision(s[prev.id], prevText, prevMeta),
+          }));
+        }
       }
-    }
-    activeSessionRef.current = session;
-    draftTextRef.current = session.valueAtFocus;
-    setActiveSession(session);
-    setDraftText(session.valueAtFocus);
-  }, [getMeta]);
+      activeSessionRef.current = session;
+      draftTextRef.current = session.valueAtFocus;
+      setActiveSession(session);
+      setDraftText(session.valueAtFocus);
+    },
+    [getMeta],
+  );
 
   const updateDraft = useCallback((id: string, nextText: string) => {
     if (activeSessionRef.current?.id === id) {
@@ -384,29 +388,32 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
     if (session) {
       session.element.blur();
     }
-    clearCopyStore();
+    clearCopyStore(variantId);
     setStore({});
     setActiveSession(null);
     setDraftText(null);
-  }, []);
+  }, [variantId]);
 
   const getCopyEditsBundle = useCallback(() => {
     return toCopyEditsBundle(storeRef.current);
   }, []);
 
-  const importCopyEdits = useCallback((bundle: CopyEditsBundle): number => {
-    const count = Object.keys(bundle).length;
-    if (count === 0) return 0;
-    setStore((prev) =>
-      fromCopyEditsBundle(bundle, prev, (id) => {
-        const meta = registryRef.current.get(id);
-        return meta
-          ? { defaultText: meta.defaultText, label: meta.label, route: meta.route }
-          : undefined;
-      }),
-    );
-    return count;
-  }, []);
+  const importCopyEdits = useCallback(
+    (bundle: CopyEditsBundle): number => {
+      const count = Object.keys(bundle).length;
+      if (count === 0) return 0;
+      setStore((prev) =>
+        fromCopyEditsBundle(bundle, prev, variantId, (id) => {
+          const meta = registryRef.current.get(id);
+          return meta
+            ? { defaultText: meta.defaultText, label: meta.label, route: meta.route }
+            : undefined;
+        }),
+      );
+      return count;
+    },
+    [variantId],
+  );
 
   const focusAndFlashNode = useCallback((id: string) => {
     const escapedId =
@@ -418,11 +425,11 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
     );
     if (!target) return false;
     target.scrollIntoView({ behavior: 'smooth', block: 'center' });
-    target.classList.remove('v5-copy-jump-flash');
+    target.classList.remove('copy-jump-flash');
     void target.offsetWidth;
-    target.classList.add('v5-copy-jump-flash');
+    target.classList.add('copy-jump-flash');
     window.setTimeout(() => {
-      target.classList.remove('v5-copy-jump-flash');
+      target.classList.remove('copy-jump-flash');
     }, 1800);
     return true;
   }, []);
@@ -434,8 +441,9 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
       const isGlobal = route === 'global';
       const normalizedCurrent = location.pathname.replace(/\/+$/, '') || '/';
       const normalizedTarget = route.replace(/\/+$/, '') || '/';
+      const variantPrefix = `/${variantId}`;
 
-      if (!isGlobal && normalizedTarget.startsWith('/v5') && normalizedCurrent !== normalizedTarget) {
+      if (!isGlobal && normalizedTarget.startsWith(variantPrefix) && normalizedCurrent !== normalizedTarget) {
         setPendingJumpId(id);
         navigate(normalizedTarget);
         return;
@@ -447,7 +455,7 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
         }
       });
     },
-    [location.pathname, navigate, focusAndFlashNode],
+    [location.pathname, navigate, variantId, focusAndFlashNode],
   );
 
   // Execute pending jump after route navigation or Edit Mode mount
@@ -506,8 +514,9 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
     ],
   );
 
-  const value = useMemo<V5CopyContextValue>(
+  const value = useMemo<CopyEditorContextValue>(
     () => ({
+      variantId,
       isEditMode,
       setEditMode,
       store,
@@ -532,6 +541,7 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
       panelAdapter,
     }),
     [
+      variantId,
       isEditMode,
       setEditMode,
       store,
@@ -558,17 +568,9 @@ export function V5CopyProvider({ children }: { children: ReactNode }) {
   );
 
   return (
-    <V5CopyContext.Provider value={value}>
+    <CopyEditorContext.Provider value={value}>
       {children}
-      <V5InlineToolbar />
-    </V5CopyContext.Provider>
+      <InlineCopyToolbar />
+    </CopyEditorContext.Provider>
   );
-}
-
-export function useV5Copy(): V5CopyContextValue {
-  const ctx = useContext(V5CopyContext);
-  if (!ctx) {
-    throw new Error('useV5Copy must be used inside <V5CopyProvider>');
-  }
-  return ctx;
 }

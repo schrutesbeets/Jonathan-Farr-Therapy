@@ -13,6 +13,7 @@ import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { FletcherFaqAccordion } from '../components/FletcherFaqAccordion';
 import type { V3OutletContext } from '../V3Layout';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function HomePage() {
   const { ambientMotion } = useOutletContext<V3OutletContext>();
@@ -117,12 +118,12 @@ export function HomePage() {
                 {isMotionPaused ? (
                   <>
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Play backdrop</span>
+                    <EditableText id="v3.home.hero.play" label="Hero · Play Backdrop" route="/v3" singleLine interactive defaultText="Play backdrop" />
                   </>
                 ) : (
                   <>
                     <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pause backdrop</span>
+                    <EditableText id="v3.home.hero.pause" label="Hero · Pause Backdrop" route="/v3" singleLine interactive defaultText="Pause backdrop" />
                   </>
                 )}
               </button>
@@ -134,10 +135,23 @@ export function HomePage() {
                 style={{ '--stagger': 1 } as CSSProperties}
                 className="md:col-span-3 space-y-1 text-sm sm:text-base text-[var(--fletcher-on-pine-muted)]"
               >
-                <p className="text-[var(--fletcher-on-pine)] font-medium">
-                  Online Across Massachusetts
-                </p>
-                <p>LMHC #{PRACTICE_CONFIG.licenseNumber} · Mon–Thu Openings</p>
+                <EditableText
+                  as="p"
+                  id="v3.home.hero.location"
+                  label="Hero Ledger · Location"
+                  route="/v3"
+                  singleLine
+                  className="text-[var(--fletcher-on-pine)] font-medium"
+                  defaultText="Online Across Massachusetts"
+                />
+                <EditableText
+                  as="p"
+                  id="v3.home.hero.license"
+                  label="Hero Ledger · License & Hours"
+                  route="/v3"
+                  singleLine
+                  defaultText={`LMHC #${PRACTICE_CONFIG.licenseNumber} · Mon–Thu Openings`}
+                />
               </div>
 
               <div
@@ -150,7 +164,15 @@ export function HomePage() {
                     href={`mailto:${PRACTICE_CONFIG.email}`}
                     className="text-[var(--fletcher-on-pine)] hover:opacity-80 underline underline-offset-4 break-words"
                   >
-                    jonathan@<wbr />jonathanfarrtherapy.com
+                    <EditableText
+                      id="v3.home.hero.email"
+                      label="Hero Ledger · Email"
+                      route="/v3"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.email}
+                      richFallback={<>jonathan@<wbr />jonathanfarrtherapy.com</>}
+                    />
                   </a>
                 </p>
                 <p>
@@ -158,7 +180,14 @@ export function HomePage() {
                     href={PRACTICE_CONFIG.phoneHref}
                     className="hover:text-[var(--fletcher-on-pine)] transition-colors"
                   >
-                    {PRACTICE_CONFIG.phone}
+                    <EditableText
+                      id="v3.home.hero.phone"
+                      label="Hero Ledger · Phone"
+                      route="/v3"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.phone}
+                    />
                   </a>
                 </p>
               </div>
@@ -168,10 +197,14 @@ export function HomePage() {
                 style={{ '--stagger': 3 } as CSSProperties}
                 className="md:col-span-4"
               >
-                <p className="fletcher-lead text-[var(--fletcher-on-pine)]">
-                  Online therapy for high-achievers spinning on the broken
-                  record of imposter syndrome.
-                </p>
+                <EditableText
+                  as="p"
+                  id="v3.home.hero.lead"
+                  label="Hero Ledger · Positioning Line"
+                  route="/v3"
+                  className="fletcher-lead text-[var(--fletcher-on-pine)]"
+                  defaultText="Online therapy for high-achievers spinning on the broken record of imposter syndrome."
+                />
               </div>
             </div>
           </div>
@@ -185,9 +218,14 @@ export function HomePage() {
             style={{ '--scroll-stagger': 0 } as CSSProperties}
             className="lg:col-span-9 reveal-on-scroll"
           >
-            <h1 className="fletcher-h1 text-[var(--fletcher-on-pine)]">
-              You’re actually good at what you do.
-            </h1>
+            <EditableText
+              as="h1"
+              id="v3.home.manifesto.h1"
+              label="Home Manifesto · Headline"
+              route="/v3"
+              className="fletcher-h1 text-[var(--fletcher-on-pine)]"
+              defaultText="You’re actually good at what you do."
+            />
           </div>
 
           <div
@@ -196,24 +234,42 @@ export function HomePage() {
           >
             <div className="grid grid-cols-1 sm:grid-cols-2 ds-grid-gap text-base sm:text-lg leading-relaxed">
               <div className="space-y-4">
-                <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                  Who I Work With
-                </p>
+                <EditableText
+                  as="p"
+                  id="v3.home.specialties.heading"
+                  label="Specialties List · Heading"
+                  route="/v3"
+                  singleLine
+                  className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                  defaultText="Who I Work With"
+                />
                 <ul className="space-y-2 list-none p-0 m-0 text-[var(--fletcher-on-pine)]">
-                  {FLETCHER_SPECIALTIES_LEFT.map((item) => (
-                    <li key={item} className="v3-specialty-item">
-                      {item}
-                    </li>
+                  {FLETCHER_SPECIALTIES_LEFT.map((item, idx) => (
+                    <EditableText
+                      key={idx}
+                      as="li"
+                      id={`v3.home.specialties.left.${idx}`}
+                      label={`Specialties Left #${idx + 1}`}
+                      route="/v3"
+                      className="v3-specialty-item"
+                      defaultText={item}
+                    />
                   ))}
                 </ul>
               </div>
 
               <div className="space-y-4 sm:pt-7">
                 <ul className="space-y-2 list-none p-0 m-0 text-[var(--fletcher-on-pine)]">
-                  {FLETCHER_SPECIALTIES_RIGHT.map((item) => (
-                    <li key={item} className="v3-specialty-item">
-                      {item}
-                    </li>
+                  {FLETCHER_SPECIALTIES_RIGHT.map((item, idx) => (
+                    <EditableText
+                      key={idx}
+                      as="li"
+                      id={`v3.home.specialties.right.${idx}`}
+                      label={`Specialties Right #${idx + 1}`}
+                      route="/v3"
+                      className="v3-specialty-item"
+                      defaultText={item}
+                    />
                   ))}
                 </ul>
               </div>
@@ -224,14 +280,28 @@ export function HomePage() {
                 to="/v3/services"
                 className="v3-link-interactive inline-flex items-center gap-2 text-sm text-[var(--fletcher-on-pine)] underline underline-offset-8 hover:opacity-80 transition-opacity"
               >
-                <span>Explore Services &amp; Rates (${PRACTICE_CONFIG.sessionFee})</span>
+                <EditableText
+                  id="v3.home.specialties.cta-services"
+                  label="Specialties · Services Link"
+                  route="/v3"
+                  singleLine
+                  interactive
+                  defaultText={`Explore Services & Rates ($${PRACTICE_CONFIG.sessionFee})`}
+                />
                 <ArrowRight className="w-4 h-4 v3-icon-r" aria-hidden="true" />
               </Link>
               <Link
                 to="/v3/aviation-professionals"
                 className="v3-link-interactive inline-flex items-center gap-2 text-sm text-[var(--fletcher-on-pine-muted)] underline underline-offset-8 hover:text-[var(--fletcher-on-pine)] transition-colors"
               >
-                <span>Aviation &amp; FAA Briefing</span>
+                <EditableText
+                  id="v3.home.specialties.cta-aviation"
+                  label="Specialties · Aviation Link"
+                  route="/v3"
+                  singleLine
+                  interactive
+                  defaultText="Aviation & FAA Briefing"
+                />
                 <ArrowRight className="w-4 h-4 v3-icon-r" aria-hidden="true" />
               </Link>
             </div>
@@ -254,15 +324,22 @@ export function HomePage() {
 
         <div className="flex items-center justify-center px-6 py-16 sm:px-12 lg:px-20 lg:py-24">
           <div className="max-w-lg space-y-6 reveal-on-scroll v3-reveal-from-right">
-            <h2 className="fletcher-h2 text-[var(--fletcher-pine)]">
-              A grounded space for high-achievers
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed">
-              You struggle to believe the proof of your own competence. Together,
-              we work outside insurance-panel interference—helping you step out
-              of perfectionism, people-pleasing, and inherited family cycles into
-              a life that truly belongs to you.
-            </p>
+            <EditableText
+              as="h2"
+              id="v3.home.split1.heading"
+              label="Home Split 1 · Heading"
+              route="/v3"
+              className="fletcher-h2 text-[var(--fletcher-pine)]"
+              defaultText="A grounded space for high-achievers"
+            />
+            <EditableText
+              as="p"
+              id="v3.home.split1.body"
+              label="Home Split 1 · Body"
+              route="/v3"
+              className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed"
+              defaultText="You struggle to believe the proof of your own competence. Together, we work outside insurance-panel interference—helping you step out of perfectionism, people-pleasing, and inherited family cycles into a life that truly belongs to you."
+            />
             <div className="pt-2 flex flex-wrap items-center gap-5">
               <a
                 href={PRACTICE_CONFIG.introCallUrl}
@@ -270,14 +347,28 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className="fletcher-btn-primary"
               >
-                <span>Make an Appointment</span>
+                <EditableText
+                  id="v3.home.split1.cta-primary"
+                  label="Home Split 1 · Primary CTA"
+                  route="/v3"
+                  singleLine
+                  interactive
+                  defaultText="Make an Appointment"
+                />
                 <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
               <Link
                 to="/v3/about"
                 className="v3-link-interactive text-sm font-medium text-[var(--fletcher-pine)] underline underline-offset-8 hover:text-[var(--fletcher-rust)] transition-colors"
               >
-                Why “I Was an Imposter, Too” →
+                <EditableText
+                  id="v3.home.split1.cta-secondary"
+                  label="Home Split 1 · Secondary CTA"
+                  route="/v3"
+                  singleLine
+                  interactive
+                  defaultText="Why “I Was an Imposter, Too” →"
+                />
               </Link>
             </div>
           </div>
@@ -288,12 +379,23 @@ export function HomePage() {
       <section className="fletcher-band-white fletcher-split-50 border-t border-[var(--fletcher-border)]">
         <div className="order-2 md:order-1 flex items-center justify-center px-6 py-16 sm:px-12 lg:px-20 lg:py-24">
           <div className="max-w-lg text-center space-y-5 reveal-on-scroll v3-reveal-from-left">
-            <blockquote className="fletcher-display fletcher-h3 text-[var(--fletcher-pine)]">
-              “Pressure doesn’t just make diamonds. It cracks them, too.”
-            </blockquote>
-            <p className="fletcher-meta text-sm uppercase tracking-widest text-[var(--fletcher-cypress)]">
-              Jonathan Farr, LMHC
-            </p>
+            <EditableText
+              as="blockquote"
+              id="v3.home.quote.text"
+              label="Home Quote · Text"
+              route="/v3"
+              className="fletcher-display fletcher-h3 text-[var(--fletcher-pine)]"
+              defaultText="“Pressure doesn’t just make diamonds. It cracks them, too.”"
+            />
+            <EditableText
+              as="p"
+              id="v3.home.quote.author"
+              label="Home Quote · Author"
+              route="/v3"
+              singleLine
+              className="fletcher-meta text-sm uppercase tracking-widest text-[var(--fletcher-cypress)]"
+              defaultText="Jonathan Farr, LMHC"
+            />
           </div>
         </div>
 
@@ -319,15 +421,32 @@ export function HomePage() {
                 style={{ '--scroll-stagger': idx } as CSSProperties}
                 className="v3-pillar-item space-y-3 reveal-on-scroll"
               >
-                <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
-                  0{idx + 1} · {pillar.kicker}
-                </p>
-                <h2 className="fletcher-h4 text-[var(--fletcher-on-cypress)]">
-                  {pillar.title}
-                </h2>
-                <p className="text-sm sm:text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed">
-                  {pillar.description}
-                </p>
+                <EditableText
+                  as="p"
+                  id={`v3.home.pillar.${pillar.id}.kicker`}
+                  label={`Pillar 0${idx + 1} · Kicker`}
+                  route="/v3"
+                  singleLine
+                  className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]"
+                  defaultText={`0${idx + 1} · ${pillar.kicker}`}
+                />
+                <EditableText
+                  as="h2"
+                  id={`v3.home.pillar.${pillar.id}.title`}
+                  label={`Pillar 0${idx + 1} · Title`}
+                  route="/v3"
+                  singleLine
+                  className="fletcher-h4 text-[var(--fletcher-on-cypress)]"
+                  defaultText={pillar.title}
+                />
+                <EditableText
+                  as="p"
+                  id={`v3.home.pillar.${pillar.id}.description`}
+                  label={`Pillar 0${idx + 1} · Description`}
+                  route="/v3"
+                  className="text-sm sm:text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed"
+                  defaultText={pillar.description}
+                />
               </article>
             ))}
           </div>
@@ -345,7 +464,7 @@ export function HomePage() {
                       : 'border-[var(--fletcher-border-dark)] text-[var(--fletcher-on-cypress)] hover:border-[var(--fletcher-on-cypress)] hover:bg-white/10'
                   }`}
                 >
-                  At the Limit · Autocross
+                  <EditableText id="v3.home.feature.tab-autocross" label="Feature · Autocross Tab" route="/v3" singleLine interactive defaultText="At the Limit · Autocross" />
                 </button>
                 <button
                   type="button"
@@ -357,25 +476,40 @@ export function HomePage() {
                       : 'border-[var(--fletcher-border-dark)] text-[var(--fletcher-on-cypress)] hover:border-[var(--fletcher-on-cypress)] hover:bg-white/10'
                   }`}
                 >
-                  Pilots, ATCS &amp; Cabin Crew
+                  <EditableText id="v3.home.feature.tab-aviation" label="Feature · Aviation Tab" route="/v3" singleLine interactive defaultText="Pilots, ATCS & Cabin Crew" />
                 </button>
               </div>
 
               <div key={featureTab} className="space-y-6 v3-panel-enter">
                 {featureTab === 'autocross' ? (
                   <>
-                    <h2 className="fletcher-h2 text-[var(--fletcher-on-cypress)]">
-                      Grip vs. spinout.
-                    </h2>
-                    <p className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed">
-                      The tires on your car only have so much grip. Just before
-                      they lose it, they tell you—you’ll hear them start to{' '}
-                      <strong className="text-[var(--fletcher-on-cypress)]">
-                        chirp
-                      </strong>
-                      . Knowing that limit doesn’t hold you back; it’s what lets
-                      you set boundaries from within instead of burning out.
-                    </p>
+                    <EditableText
+                      as="h2"
+                      id="v3.home.feature.autocross.heading"
+                      label="Feature Autocross · Heading"
+                      route="/v3"
+                      className="fletcher-h2 text-[var(--fletcher-on-cypress)]"
+                      defaultText="Grip vs. spinout."
+                    />
+                    <EditableText
+                      as="p"
+                      id="v3.home.feature.autocross.body"
+                      label="Feature Autocross · Body"
+                      route="/v3"
+                      className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed"
+                      defaultText="The tires on your car only have so much grip. Just before they lose it, they tell you—you’ll hear them start to chirp. Knowing that limit doesn’t hold you back; it’s what lets you set boundaries from within instead of burning out."
+                      richFallback={
+                        <>
+                          The tires on your car only have so much grip. Just before
+                          they lose it, they tell you—you’ll hear them start to{' '}
+                          <strong className="text-[var(--fletcher-on-cypress)]">
+                            chirp
+                          </strong>
+                          . Knowing that limit doesn’t hold you back; it’s what lets
+                          you set boundaries from within instead of burning out.
+                        </>
+                      }
+                    />
                     <div className="flex flex-wrap gap-3 pt-1">
                       <button
                         type="button"
@@ -384,34 +518,41 @@ export function HomePage() {
                         }
                         className="fletcher-btn-outline-light"
                       >
-                        <span>
-                          {autocrossView === 'car'
-                            ? 'View Moore AAF Track Line'
-                            : 'View Autocross Car #99'}
-                        </span>
+                        {autocrossView === 'car' ? (
+                          <EditableText id="v3.home.feature.toggle-track" label="Feature · View Track Button" route="/v3" singleLine interactive defaultText="View Moore AAF Track Line" />
+                        ) : (
+                          <EditableText id="v3.home.feature.toggle-car" label="Feature · View Car Button" route="/v3" singleLine interactive defaultText="View Autocross Car #99" />
+                        )}
                       </button>
                       <Link to="/v3/about" className="fletcher-btn-primary">
-                        <span>About Jonathan</span>
+                        <EditableText id="v3.home.feature.autocross.cta" label="Feature Autocross · About Button" route="/v3" singleLine interactive defaultText="About Jonathan" />
                       </Link>
                     </div>
                   </>
                 ) : (
                   <>
-                    <h2 className="fletcher-h2 text-[var(--fletcher-on-cypress)]">
-                      Pilots are people, too.
-                    </h2>
-                    <p className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed">
-                      You don’t have to choose between your career and your
-                      health. With May 2026 FAA guidance and collaborative,
-                      transparent documentation, we protect your dignity and your
-                      certificate.
-                    </p>
+                    <EditableText
+                      as="h2"
+                      id="v3.home.feature.aviation.heading"
+                      label="Feature Aviation · Heading"
+                      route="/v3"
+                      className="fletcher-h2 text-[var(--fletcher-on-cypress)]"
+                      defaultText="Pilots are people, too."
+                    />
+                    <EditableText
+                      as="p"
+                      id="v3.home.feature.aviation.body"
+                      label="Feature Aviation · Body"
+                      route="/v3"
+                      className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed"
+                      defaultText="You don’t have to choose between your career and your health. With May 2026 FAA guidance and collaborative, transparent documentation, we protect your dignity and your certificate."
+                    />
                     <div className="pt-1">
                       <Link
                         to="/v3/aviation-professionals"
                         className="fletcher-btn-primary"
                       >
-                        <span>Read Aviation Briefing &amp; FAA FAQs</span>
+                        <EditableText id="v3.home.feature.aviation.cta" label="Feature Aviation · CTA" route="/v3" singleLine interactive defaultText="Read Aviation Briefing & FAA FAQs" />
                         <ArrowRight className="w-4 h-4 v3-icon-r" aria-hidden="true" />
                       </Link>
                     </div>
@@ -460,16 +601,21 @@ export function HomePage() {
                     }`}
                   />
                 </div>
-                <figcaption
+                <EditableText
                   key={activeMediaKey}
+                  as="figcaption"
+                  id={`v3.home.feature.caption.${activeMediaKey}`}
+                  label={`Feature Media · Caption (${activeMediaKey})`}
+                  route="/v3"
                   className="v3-panel-enter px-5 py-3 fletcher-meta text-xs text-[var(--fletcher-on-pine-muted)]"
-                >
-                  {activeMediaKey === 'aviation'
-                    ? 'Discovery flight from Minuteman Airport (6B6) · Stow, Mass.'
-                    : activeMediaKey === 'car'
-                      ? 'Finding the limit · Photo: Paul Buckley, IG @thepaulbuckley'
-                      : 'Moore Army Air Field, Ayer, Mass. · Green line marks the driving line'}
-                </figcaption>
+                  defaultText={
+                    activeMediaKey === 'aviation'
+                      ? 'Discovery flight from Minuteman Airport (6B6) · Stow, Mass.'
+                      : activeMediaKey === 'car'
+                        ? 'Finding the limit · Photo: Paul Buckley, IG @thepaulbuckley'
+                        : 'Moore Army Air Field, Ayer, Mass. · Green line marks the driving line'
+                  }
+                />
               </figure>
             </div>
           </div>
@@ -482,9 +628,15 @@ export function HomePage() {
           {/* Interactive Tipping Point Switcher */}
           <div className="space-y-8 border-b border-[var(--fletcher-border-dark)] pb-16 reveal-on-scroll">
             <div className="flex flex-wrap items-center justify-between gap-4">
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                The Tipping Point // Why People Reach Out
-              </p>
+              <EditableText
+                as="p"
+                id="v3.home.tipping.eyebrow"
+                label="Tipping Point · Eyebrow"
+                route="/v3"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                defaultText="The Tipping Point // Why People Reach Out"
+              />
               <div className="flex flex-wrap gap-2">
                 {TIPPING_POINTS.map((tp, idx) => (
                   <button
@@ -498,7 +650,14 @@ export function HomePage() {
                         : 'border-[var(--fletcher-border-dark)] text-[var(--fletcher-on-pine-muted)] hover:border-[var(--fletcher-on-pine)] hover:text-[var(--fletcher-on-pine)] hover:bg-white/5'
                     }`}
                   >
-                    {tp.tag}
+                    <EditableText
+                      id={`v3.home.tipping.${tp.id}.tag`}
+                      label={`Tipping Point (${tp.id}) · Tag`}
+                      route="/v3"
+                      singleLine
+                      interactive
+                      defaultText={tp.tag}
+                    />
                   </button>
                 ))}
               </div>
@@ -511,12 +670,22 @@ export function HomePage() {
                   tippingDir === 'next' ? 'v3-quote-in-next' : 'v3-quote-in-prev'
                 }`}
               >
-                <blockquote className="fletcher-display fletcher-h3 text-[var(--fletcher-on-pine)]">
-                  {currentTipping.quote}
-                </blockquote>
-                <p className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-2xl">
-                  {currentTipping.subline}
-                </p>
+                <EditableText
+                  as="blockquote"
+                  id={`v3.home.tipping.${currentTipping.id}.quote`}
+                  label={`Tipping Point (${currentTipping.id}) · Quote`}
+                  route="/v3"
+                  className="fletcher-display fletcher-h3 text-[var(--fletcher-on-pine)]"
+                  defaultText={currentTipping.quote}
+                />
+                <EditableText
+                  as="p"
+                  id={`v3.home.tipping.${currentTipping.id}.subline`}
+                  label={`Tipping Point (${currentTipping.id}) · Subline`}
+                  route="/v3"
+                  className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-2xl"
+                  defaultText={currentTipping.subline}
+                />
               </div>
             </div>
 
@@ -560,18 +729,30 @@ export function HomePage() {
           <div className="space-y-8">
             <div className="flex flex-wrap items-end justify-between gap-4 reveal-on-scroll">
               <div className="space-y-1">
-                <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]">
-                  Essays &amp; Reflections
-                </p>
-                <h2 className="fletcher-h3 text-[var(--fletcher-on-pine)]">
-                  Writing &amp; Notes
-                </h2>
+                <EditableText
+                  as="p"
+                  id="v3.home.writing.eyebrow"
+                  label="Writing Preview · Eyebrow"
+                  route="/v3"
+                  singleLine
+                  className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
+                  defaultText="Essays & Reflections"
+                />
+                <EditableText
+                  as="h2"
+                  id="v3.home.writing.heading"
+                  label="Writing Preview · Heading"
+                  route="/v3"
+                  singleLine
+                  className="fletcher-h3 text-[var(--fletcher-on-pine)]"
+                  defaultText="Writing & Notes"
+                />
               </div>
               <Link
                 to="/v3/blog"
                 className="v3-link-interactive text-sm text-[var(--fletcher-on-pine)] underline underline-offset-8 hover:opacity-80 transition-opacity"
               >
-                Read All Essays →
+                <EditableText id="v3.home.writing.all-link" label="Writing Preview · All Link" route="/v3" singleLine interactive defaultText="Read All Essays →" />
               </Link>
             </div>
 
@@ -591,12 +772,24 @@ export function HomePage() {
                         to={`/v3/blog/${post.slug}`}
                         className="no-underline hover:opacity-80 transition-opacity"
                       >
-                        {post.title}
+                        <EditableText
+                          id={`v3.blog.post.${post.slug}.title`}
+                          label={`Blog (${post.slug}) · Title`}
+                          route={`/v3/blog/${post.slug}`}
+                          singleLine
+                          interactive
+                          defaultText={post.title}
+                        />
                       </Link>
                     </h3>
-                    <p className="text-sm text-[var(--fletcher-on-pine-muted)] leading-relaxed">
-                      {post.excerpt}
-                    </p>
+                    <EditableText
+                      as="p"
+                      id={`v3.blog.post.${post.slug}.excerpt`}
+                      label={`Blog (${post.slug}) · Excerpt`}
+                      route="/v3/blog"
+                      className="text-sm text-[var(--fletcher-on-pine-muted)] leading-relaxed"
+                      defaultText={post.excerpt}
+                    />
                   </div>
 
                   <div>
@@ -604,7 +797,7 @@ export function HomePage() {
                       to={`/v3/blog/${post.slug}`}
                       className="v3-link-interactive inline-flex items-center gap-1.5 text-sm text-[var(--fletcher-on-pine)] underline underline-offset-4 hover:opacity-80 transition-opacity"
                     >
-                      <span>Read Essay</span>
+                      <EditableText id="v3.blog.card.read-cta" label="Blog Card · Read Essay Label" route="/v3/blog" singleLine interactive defaultText="Read Essay" />
                       <ArrowRight className="w-3.5 h-3.5 v3-icon-r" aria-hidden="true" />
                     </Link>
                   </div>
@@ -620,35 +813,60 @@ export function HomePage() {
         <div className="max-w-[min(60rem,var(--ds-page-max-width))] mx-auto space-y-16">
           <div className="space-y-8">
             <div className="space-y-2 reveal-on-scroll">
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
-                Questions Before You Book
-              </p>
-              <h2
-                id="v3-home-faq-heading"
+              <EditableText
+                as="p"
+                id="v3.home.faq.eyebrow"
+                label="Home FAQ · Eyebrow"
+                route="/v3"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]"
+                defaultText="Questions Before You Book"
+              />
+              <EditableText
+                as="h2"
+                htmlId="v3-home-faq-heading"
+                id="v3.home.faq.heading"
+                label="Home FAQ · Heading"
+                route="/v3"
                 className="fletcher-h2 text-[var(--fletcher-pine)]"
-              >
-                Frequently Asked
-              </h2>
+                defaultText="Frequently Asked"
+              />
             </div>
 
             <FletcherFaqAccordion
               items={V3_HOME_FAQS}
               tone="light"
               labelledBy="v3-home-faq-heading"
+              scope="home"
+              route="/v3"
             />
           </div>
 
           <div className="pt-8 border-t border-[var(--fletcher-border)] grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
             <div className="lg:col-span-7 space-y-3">
               <h2 className="fletcher-h2 text-[var(--fletcher-pine)]">
-                Your inner voice sucks.
-                <br />
-                It’s time to change it.
+                <EditableText
+                  id="v3.home.closing.heading"
+                  label="Home Closing · Heading"
+                  route="/v3"
+                  defaultText="Your inner voice sucks. It’s time to change it."
+                  richFallback={
+                    <>
+                      Your inner voice sucks.
+                      <br />
+                      It’s time to change it.
+                    </>
+                  }
+                />
               </h2>
-              <p className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 max-w-xl">
-                Book a free, 15-minute conversation with me to see if we’re the
-                right fit.
-              </p>
+              <EditableText
+                as="p"
+                id="v3.home.closing.body"
+                label="Home Closing · Body"
+                route="/v3"
+                className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 max-w-xl"
+                defaultText="Book a free, 15-minute conversation with me to see if we’re the right fit."
+              />
             </div>
             <div className="lg:col-span-5 lg:text-right">
               <a
@@ -657,7 +875,14 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className="fletcher-btn-primary"
               >
-                <span>Schedule Free 15-Min Consultation</span>
+                <EditableText
+                  id="v3.home.closing.cta"
+                  label="Home Closing · CTA"
+                  route="/v3"
+                  singleLine
+                  interactive
+                  defaultText="Schedule Free 15-Min Consultation"
+                />
                 <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
             </div>

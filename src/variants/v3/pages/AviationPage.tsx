@@ -7,6 +7,7 @@ import {
 } from '../data/siteContent';
 import { FletcherFaqAccordion } from '../components/FletcherFaqAccordion';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 const OFFICIAL_RESOURCES = [
   {
@@ -48,7 +49,13 @@ export function AviationPage() {
               className="inline-flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
             >
               <Plane className="w-4 h-4" aria-hidden="true" />
-              <span>Pilots · Air Traffic Control Specialists · Flight Attendants</span>
+              <EditableText
+                id="v3.aviation.hero.eyebrow"
+                label="Aviation Hero · Eyebrow"
+                route="/v3/aviation-professionals"
+                singleLine
+                defaultText="Pilots · Air Traffic Control Specialists · Flight Attendants"
+              />
             </div>
 
             <h1
@@ -56,31 +63,42 @@ export function AviationPage() {
               style={{ '--stagger': 1 } as CSSProperties}
               className="fletcher-h1 text-[var(--fletcher-on-pine)]"
             >
-              Pilots are
-              <br />
-              people, too.
+              <EditableText
+                id="v3.aviation.hero.title"
+                label="Aviation Hero · Headline"
+                route="/v3/aviation-professionals"
+                defaultText="Pilots are people, too."
+                richFallback={
+                  <>
+                    Pilots are
+                    <br />
+                    people, too.
+                  </>
+                }
+              />
             </h1>
 
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v3.aviation.hero.quote"
+              label="Aviation Hero · Subheadline"
+              route="/v3/aviation-professionals"
+              dataHeroEnter
               style={{ '--stagger': 2 } as CSSProperties}
               className="fletcher-display text-2xl sm:text-3xl text-[var(--fletcher-on-pine)]"
-            >
-              You don’t have to choose between your career and your health.
-            </p>
+              defaultText="You don’t have to choose between your career and your health."
+            />
 
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v3.aviation.hero.body"
+              label="Aviation Hero · Body"
+              route="/v3/aviation-professionals"
+              dataHeroEnter
               style={{ '--stagger': 3 } as CSSProperties}
               className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-2xl leading-relaxed"
-            >
-              Flying is a core part of your identity—and your livelihood.
-              Whether you’ve been thinking about therapy while worried it could
-              ground you, your medical application got deferred and you need a
-              therapist to help get you back in the sky, or you’re a flight
-              attendant at your breaking point, you need care from a clinician
-              who knows your world.
-            </p>
+              defaultText="Flying is a core part of your identity—and your livelihood. Whether you’ve been thinking about therapy while worried it could ground you, your medical application got deferred and you need a therapist to help get you back in the sky, or you’re a flight attendant at your breaking point, you need care from a clinician who knows your world."
+            />
 
             <div
               data-hero-enter=""
@@ -93,7 +111,14 @@ export function AviationPage() {
                 rel="noopener noreferrer"
                 className="fletcher-btn-primary"
               >
-                <span>Schedule Free 15-Minute Consultation</span>
+                <EditableText
+                  id="v3.aviation.hero.cta"
+                  label="Aviation Hero · CTA"
+                  route="/v3/aviation-professionals"
+                  singleLine
+                  interactive
+                  defaultText="Schedule Free 15-Minute Consultation"
+                />
                 <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
             </div>
@@ -112,9 +137,15 @@ export function AviationPage() {
                 height={1200}
                 className="w-full h-auto aspect-[4/3] object-cover object-top"
               />
-              <figcaption className="px-4 py-2.5 fletcher-meta text-xs text-[var(--fletcher-on-pine-muted)]">
-                Me on a discovery flight from Minuteman Airport (6B6)
-              </figcaption>
+              <EditableText
+                as="figcaption"
+                id="v3.aviation.hero.caption"
+                label="Aviation Hero · Photo Caption"
+                route="/v3/aviation-professionals"
+                singleLine
+                className="px-4 py-2.5 fletcher-meta text-xs text-[var(--fletcher-on-pine-muted)]"
+                defaultText="Me on a discovery flight from Minuteman Airport (6B6)"
+              />
             </figure>
           </div>
         </div>
@@ -124,34 +155,66 @@ export function AviationPage() {
       <section className="fletcher-band-white ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap">
           <div className="lg:col-span-7 space-y-5 reveal-on-scroll">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
-              Aviation-Informed Counseling · 12+ Years Experience
-            </p>
-            <h2 className="fletcher-h2 text-[var(--fletcher-pine)]">
-              Transparent documentation. Zero surprises.
-            </h2>
-            <p className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed">
-              I come to this work with a passion for human flight and a strong
-              awareness of your context: constant crossing of time zones,
-              stretches away from family, and the daily uncertainties of the job
-              so you don’t have to spend half your session explaining how
-              aviation works.
-            </p>
-            <p className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed">
-              <strong className="text-[var(--fletcher-pine)]">I’ll bring</strong> my
-              knowledge, enthusiasm, and skill with clinical documentation. When
-              the FAA requests records, I know how to satisfy those
-              requirements—and it is always a{' '}
-              <strong className="text-[var(--fletcher-pine)]">
-                transparent, collaborative process
-              </strong>{' '}
-              where you review every word before anything is shared.
-            </p>
-            <p className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed">
-              <strong className="text-[var(--fletcher-pine)]">You’ll bring</strong> a
-              desire for change and a willingness to be candid. Apprehension,
-              confusion, worry, frustration—all of that is welcome in the room.
-            </p>
+            <EditableText
+              as="p"
+              id="v3.aviation.care.eyebrow"
+              label="Aviation Care · Eyebrow"
+              route="/v3/aviation-professionals"
+              singleLine
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]"
+              defaultText="Aviation-Informed Counseling · 12+ Years Experience"
+            />
+            <EditableText
+              as="h2"
+              id="v3.aviation.care.heading"
+              label="Aviation Care · Heading"
+              route="/v3/aviation-professionals"
+              className="fletcher-h2 text-[var(--fletcher-pine)]"
+              defaultText="Transparent documentation. Zero surprises."
+            />
+            <EditableText
+              as="p"
+              id="v3.aviation.care.p1"
+              label="Aviation Care · Paragraph 1"
+              route="/v3/aviation-professionals"
+              className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed"
+              defaultText="I come to this work with a passion for human flight and a strong awareness of your context: constant crossing of time zones, stretches away from family, and the daily uncertainties of the job so you don’t have to spend half your session explaining how aviation works."
+            />
+            <EditableText
+              as="p"
+              id="v3.aviation.care.p2"
+              label="Aviation Care · Paragraph 2"
+              route="/v3/aviation-professionals"
+              className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed"
+              defaultText="I’ll bring my knowledge, enthusiasm, and skill with clinical documentation. When the FAA requests records, I know how to satisfy those requirements—and it is always a transparent, collaborative process where you review every word before anything is shared."
+              richFallback={
+                <>
+                  <strong className="text-[var(--fletcher-pine)]">I’ll bring</strong> my
+                  knowledge, enthusiasm, and skill with clinical documentation. When
+                  the FAA requests records, I know how to satisfy those
+                  requirements—and it is always a{' '}
+                  <strong className="text-[var(--fletcher-pine)]">
+                    transparent, collaborative process
+                  </strong>{' '}
+                  where you review every word before anything is shared.
+                </>
+              }
+            />
+            <EditableText
+              as="p"
+              id="v3.aviation.care.p3"
+              label="Aviation Care · Paragraph 3"
+              route="/v3/aviation-professionals"
+              className="text-base sm:text-lg text-[var(--fletcher-pine)]/85 leading-relaxed"
+              defaultText="You’ll bring a desire for change and a willingness to be candid. Apprehension, confusion, worry, frustration—all of that is welcome in the room."
+              richFallback={
+                <>
+                  <strong className="text-[var(--fletcher-pine)]">You’ll bring</strong> a
+                  desire for change and a willingness to be candid. Apprehension,
+                  confusion, worry, frustration—all of that is welcome in the room.
+                </>
+              }
+            />
           </div>
 
           <aside
@@ -161,14 +224,24 @@ export function AviationPage() {
           >
             <div className="flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-pine)] border-b border-[var(--fletcher-border)] pb-3">
               <FileCheck2 className="w-4 h-4 text-[var(--fletcher-rust)]" aria-hidden="true" />
-              <span>Things Are Changing // Official FAA &amp; PMHC Links</span>
+              <EditableText
+                id="v3.aviation.resources.eyebrow"
+                label="Aviation Resources · Eyebrow"
+                route="/v3/aviation-professionals"
+                singleLine
+                defaultText="Things Are Changing // Official FAA & PMHC Links"
+              />
             </div>
-            <p className="text-sm text-[var(--fletcher-pine)]/85">
-              Up until recently, aviation mental health was left in the shadows.
-              These official resources outline your rights and pathways:
-            </p>
+            <EditableText
+              as="p"
+              id="v3.aviation.resources.intro"
+              label="Aviation Resources · Intro"
+              route="/v3/aviation-professionals"
+              className="text-sm text-[var(--fletcher-pine)]/85"
+              defaultText="Up until recently, aviation mental health was left in the shadows. These official resources outline your rights and pathways:"
+            />
             <ul className="space-y-1.5 list-none p-0 m-0">
-              {OFFICIAL_RESOURCES.map((res) => (
+              {OFFICIAL_RESOURCES.map((res, idx) => (
                 <li key={res.href}>
                   <a
                     href={res.href}
@@ -176,7 +249,13 @@ export function AviationPage() {
                     rel="noopener noreferrer"
                     className="v3-resource-link flex items-start justify-between gap-3 text-sm font-medium text-[var(--fletcher-rust)] hover:text-[var(--fletcher-oxblood)] underline decoration-1 underline-offset-4"
                   >
-                    <span>{res.label}</span>
+                    <EditableText
+                      id={`v3.aviation.resources.item.${idx}`}
+                      label={`Aviation Resource #${idx + 1}`}
+                      route="/v3/aviation-professionals"
+                      interactive
+                      defaultText={res.label}
+                    />
                     <ExternalLink
                       className="w-4 h-4 shrink-0 mt-0.5 v3-icon-ur"
                       aria-hidden="true"
@@ -193,19 +272,31 @@ export function AviationPage() {
       <section className="fletcher-band-dark ds-section">
         <div className="max-w-[min(60rem,var(--ds-page-max-width))] mx-auto grid grid-cols-1 md:grid-cols-12 ds-grid-gap items-center reveal-on-scroll">
           <div className="md:col-span-8 space-y-3">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
-              2026 Regulatory Shift
-            </p>
-            <h2 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
-              May 2026 FAA Guidance &amp; Senate Bill 3258
-            </h2>
-            <p className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed">
-              The FAA announced updated guidance encouraging pilots and air
-              traffic controllers to seek mental health counseling, followed by
-              unanimous US Senate passage of the Aviation Medication
-              Transparency Act of 2026. Seeking support earlier protects both
-              your livelihood and your well-being.
-            </p>
+            <EditableText
+              as="p"
+              id="v3.aviation.policy.eyebrow"
+              label="Policy Shift · Eyebrow"
+              route="/v3/aviation-professionals"
+              singleLine
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]"
+              defaultText="2026 Regulatory Shift"
+            />
+            <EditableText
+              as="h2"
+              id="v3.aviation.policy.heading"
+              label="Policy Shift · Heading"
+              route="/v3/aviation-professionals"
+              className="fletcher-h3 text-[var(--fletcher-on-cypress)]"
+              defaultText="May 2026 FAA Guidance & Senate Bill 3258"
+            />
+            <EditableText
+              as="p"
+              id="v3.aviation.policy.body"
+              label="Policy Shift · Body"
+              route="/v3/aviation-professionals"
+              className="text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed"
+              defaultText="The FAA announced updated guidance encouraging pilots and air traffic controllers to seek mental health counseling, followed by unanimous US Senate passage of the Aviation Medication Transparency Act of 2026. Seeking support earlier protects both your livelihood and your well-being."
+            />
           </div>
           <div className="md:col-span-4 md:text-right">
             <a
@@ -214,7 +305,7 @@ export function AviationPage() {
               rel="noopener noreferrer"
               className="fletcher-btn-outline-light"
             >
-              <span>Read Bill S.3258</span>
+              <EditableText id="v3.aviation.policy.cta" label="Policy Shift · CTA" route="/v3/aviation-professionals" singleLine interactive defaultText="Read Bill S.3258" />
               <ExternalLink className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
             </a>
           </div>
@@ -225,21 +316,32 @@ export function AviationPage() {
       <section className="fletcher-band-white ds-section">
         <div className="max-w-[min(58rem,var(--ds-page-max-width))] mx-auto space-y-10">
           <div className="space-y-2 reveal-on-scroll">
-            <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]">
-              FAA Reporting, Diagnosis &amp; Medication
-            </p>
-            <h2
-              id="v3-aviation-faq-heading"
+            <EditableText
+              as="p"
+              id="v3.aviation.faq.eyebrow"
+              label="Aviation FAQ · Eyebrow"
+              route="/v3/aviation-professionals"
+              singleLine
+              className="fletcher-meta text-xs uppercase text-[var(--fletcher-cypress)]"
+              defaultText="FAA Reporting, Diagnosis & Medication"
+            />
+            <EditableText
+              as="h2"
+              htmlId="v3-aviation-faq-heading"
+              id="v3.aviation.faq.heading"
+              label="Aviation FAQ · Heading"
+              route="/v3/aviation-professionals"
               className="fletcher-h2 text-[var(--fletcher-pine)]"
-            >
-              Still Have Questions?
-            </h2>
+              defaultText="Still Have Questions?"
+            />
           </div>
 
           <FletcherFaqAccordion
             items={AVIATION_FAQS}
             tone="light"
             labelledBy="v3-aviation-faq-heading"
+            scope="aviation"
+            route="/v3/aviation-professionals"
           />
 
           <div className="pt-4 reveal-on-scroll">
@@ -249,7 +351,14 @@ export function AviationPage() {
               rel="noopener noreferrer"
               className="fletcher-btn-primary"
             >
-              <span>Book Your Free 15-Minute Consultation</span>
+              <EditableText
+                id="v3.aviation.footer.cta"
+                label="Aviation Footer · CTA"
+                route="/v3/aviation-professionals"
+                singleLine
+                interactive
+                defaultText="Book Your Free 15-Minute Consultation"
+              />
               <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
             </a>
           </div>

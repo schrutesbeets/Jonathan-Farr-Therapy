@@ -1,3 +1,4 @@
+import type { VariantId } from '../design-system/schema';
 import {
   type CopyEditsBundle,
   type CopyRevision,
@@ -5,7 +6,9 @@ import {
   MAX_HISTORY_ENTRIES,
 } from './types';
 
-export const COPY_STORAGE_KEY = 'jft-v5-copy-edits';
+export function getCopyStorageKey(variantId: VariantId): string {
+  return `jft-${variantId}-copy-edits`;
+}
 
 function isRecord(value: unknown): value is Record<string, unknown> {
   return typeof value === 'object' && value !== null && !Array.isArray(value);
@@ -29,10 +32,10 @@ function sanitizeHistory(raw: unknown): CopyRevision[] {
   return out;
 }
 
-export function loadCopyStore(): CopyStore {
+export function loadCopyStore(variantId: VariantId): CopyStore {
   if (typeof window === 'undefined') return {};
   try {
-    const raw = window.localStorage.getItem(COPY_STORAGE_KEY);
+    const raw = window.localStorage.getItem(getCopyStorageKey(variantId));
     if (!raw) return {};
     const parsed: unknown = JSON.parse(raw);
     if (!isRecord(parsed)) return {};
@@ -61,7 +64,7 @@ export function loadCopyStore(): CopyStore {
         current: entry.current,
         original,
         label: typeof entry.label === 'string' ? entry.label : id,
-        route: typeof entry.route === 'string' ? entry.route : '/v5',
+        route: typeof entry.route === 'string' ? entry.route : `/${variantId}`,
         history: effectiveHistory,
         historyIndex,
       };
@@ -72,24 +75,25 @@ export function loadCopyStore(): CopyStore {
   }
 }
 
-export function saveCopyStore(store: CopyStore): void {
+export function saveCopyStore(variantId: VariantId, store: CopyStore): void {
   if (typeof window === 'undefined') return;
   try {
+    const key = getCopyStorageKey(variantId);
     const keys = Object.keys(store);
     if (keys.length === 0) {
-      window.localStorage.removeItem(COPY_STORAGE_KEY);
+      window.localStorage.removeItem(key);
     } else {
-      window.localStorage.setItem(COPY_STORAGE_KEY, JSON.stringify(store));
+      window.localStorage.setItem(key, JSON.stringify(store));
     }
   } catch {
     // Ignore storage quota or private-mode restrictions
   }
 }
 
-export function clearCopyStore(): void {
+export function clearCopyStore(variantId: VariantId): void {
   if (typeof window === 'undefined') return;
   try {
-    window.localStorage.removeItem(COPY_STORAGE_KEY);
+    window.localStorage.removeItem(getCopyStorageKey(variantId));
   } catch {
     // Ignore storage errors
   }
@@ -115,6 +119,7 @@ export function toCopyEditsBundle(store: CopyStore): CopyEditsBundle | undefined
 export function fromCopyEditsBundle(
   bundle: CopyEditsBundle,
   existingStore: CopyStore,
+  variantId: VariantId,
   getKnownDefault?: (id: string) => { defaultText: string; label: string; route: string } | undefined,
 ): CopyStore {
   const next: CopyStore = { ...existingStore };
@@ -162,7 +167,7 @@ export function fromCopyEditsBundle(
       current: imported.text,
       original,
       label: imported.label ?? known?.label ?? existing?.label ?? id,
-      route: imported.route ?? known?.route ?? existing?.route ?? '/v5',
+      route: imported.route ?? known?.route ?? existing?.route ?? `/${variantId}`,
       history: trimmedHistory,
       historyIndex,
     };

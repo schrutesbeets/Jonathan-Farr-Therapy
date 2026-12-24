@@ -1,6 +1,6 @@
 # Technical Architecture & Design System Guide
 
-This document describes the application architecture, routing, 38-token Design System, variant structure, scroll-reveal choreography, static asset resolution, and GitHub Pages CI/CD pipeline for the consolidated Jonathan Farr Therapy redesign preview.
+This document describes the application architecture, routing, 38-token Design System, variant structure, scroll-reveal choreography, static asset resolution, and GitHub Pages CI/CD pipeline for the consolidated Jonathan Farr Therapy redesign preview. Section 7 captures the production information architecture, SEO/AEO, structured data, and analytics requirements to apply when launching the selected variant on `jonathanfarrtherapy.com` (paired with [tone-of-voice.md](./tone-of-voice.md)).
 
 ---
 
@@ -116,3 +116,71 @@ Each variant layout calls `useDesignSystem(variantId, rootRef)` and mounts `Desi
 ### Pre-Commit Secret Audit (`scripts/security-audit.mjs`)
 - Executed via `npm run audit:secrets`.
 - Recursively scans `src`, `public`, `app`, `lib`, and `components` (skipping `.env.example`, `node_modules`, `.next`, `.git`, `dist`) for API keys, private key blocks, and dangerous public env prefixes (`NEXT_PUBLIC_*` / `VITE_*SECRET|PRIVATE_KEY|TOKEN`).
+
+---
+
+## 7. Production Information Architecture, SEO/AEO & Growth Strategy (2027 Readiness)
+
+The current repository serves as a multi-variant design preview hub (`/` → `/v1`–`/v5`). When promoting the chosen variant to `jonathanfarrtherapy.com`, pair the visual design system and [tone-of-voice.md](./tone-of-voice.md) with the strategic architecture below so the live site earns both high-fee client trust and visibility across Google and AI assistants (ChatGPT, Claude, Perplexity).
+
+### 7.1 Strategic Page Architecture (4-Specialty + Micro-Niche Framework)
+
+A generic `Services` page with a bulleted list of populations no longer competes in search or AI retrieval. Each specialty page should have **one clear job**, pairing broader core specialties with high-intent micro-niches.
+
+- **Core Pages:**
+  - `/` — Home (5-second differentiator, clear Who/What/Where, autocross/tire-chirp reframe, clinical fingerprint, primary consultation CTA)
+  - `/about` — Story, credentials (`LMHC #10134`), license verification, and candid fit criteria
+  - `/services` — Logistics hub (100% virtual, 55-minute individual sessions, private-pay rationale, Mentaya out-of-network eligibility widget, named plain-English ACT framing, and links to each specialty page)
+  - `/blog` & `/blog/:slug` — Narrative essays that reinforce Jonathan's clinical fingerprint and metaphors
+  - `/contact` — Low-friction consultation booking, direct phone/email, and plain-English HIPAA reminder
+- **Recommended 4 Specialty & Micro-Niche Pages:**
+  1. **`/aviation-professionals` *(Micro-Niche Anchor — Existing)*:** Pilots, Air Traffic Control Specialists (ATCS), and Flight Attendants in Massachusetts. Covers FAA medical guidance, confidentiality, documentation fluency, and aviation-specific FAQs.
+  2. **`/imposter-syndrome-therapy` *(Core Broad Specialty — Proposed)*:** High-achieving adults, managers, and leaders across Massachusetts. Anchors Jonathan's primary positioning around imposter syndrome, burnout limits, and values-driven work (ACT).
+  3. **`/performers-and-creatives` *(Second Micro-Niche — Proposed)*:** Musicians, actors, TV presenters, journalists, and creatives dealing with performance anxiety and perfectionism—naturally cross-linked with *Promoted \**.
+  4. **`/adult-children-of-narcissistic-parents` *(High-Intent Relational Specialty — Proposed)*:** Breaking people-pleasing cycles, fear of abandonment, and boundary-setting from within. *(Alternative priority: swap or follow with `/phd-and-graduate-students` as Specialty #5 depending on caseload demand.)*
+- **Method Visibility:** Name **Acceptance and Commitment Therapy (ACT)** and cognitive reframing clearly on `/services` and `/imposter-syndrome-therapy`. If search demand justifies it post-launch, add a dedicated method page (`/act-therapy-massachusetts`).
+
+### 7.2 Production Rendering, Metadata & Crawlability (SPA vs. Live Site)
+
+- **Current Preview Reality:** `index.html` mounts a client-only Vite SPA (`<div id="root"></div>`) with a single shared `<title>` and `<meta name="description">`, and `src/App.tsx` manages client-side routing across `/v1`–`/v5`. That works cleanly for the GitHub Pages preview hub, but leaves non-JS or fast-pass crawlers (including several LLM fetchers) seeing identical metadata across routes.
+- **Production Requirement:** Ship **pre-rendered / static HTML per route** when launching on `jonathanfarrtherapy.com`—via Vite SSG/prerendering, Astro/Next.js, or transferring the finalized design tokens and copy into clean semantic Squarespace pages.
+- **Per-Route `<head>` Checklist:**
+  - Unique `<title>` and `<meta name="description">` tailored to each page's single job (and Massachusetts geography where relevant).
+  - Self-referencing `<link rel="canonical">` and OpenGraph/social preview tags.
+  - One semantic `<h1>` per page with clean `H2`/`H3` question-format hierarchy matching client prompts.
+  - Valid `robots.txt` and auto-generated `sitemap.xml` covering all canonical routes and blog posts (excluding any preview/variant routes).
+
+### 7.3 Structured Data (JSON-LD Schema Markup)
+
+Embed valid JSON-LD directly in the pre-rendered HTML of each production route so Google and AI systems can verify Jonathan's identity, licensure, geography, and answers unambiguously:
+
+| Route / Page Type | Recommended Schema Types | Key Properties |
+| :--- | :--- | :--- |
+| **Home / Site-wide** | `MedicalBusiness` (or `ProfessionalService`) + `Person` | Practice name, `url`, `telephone` (`(617) 329-1075`), `email`, `areaServed: "Massachusetts"`, `priceRange` (verify `$225` vs. `$200`), `availableService` (Teletherapy / Individual Counseling), `sameAs` (SimplePractice, GBP, Psychology Today/PMHC links). |
+| **About (`/about`)** | `Person` | `name: "Jonathan Farr"`, `jobTitle: "Licensed Mental Health Counselor"`, `hasCredential` (MA LMHC `#10134`, B.S. BU, M.Ed. UMass Amherst, M.S. Northeastern), `knowsAbout` (Imposter Syndrome, Aviation Mental Health, Acceptance and Commitment Therapy, Performance Anxiety). |
+| **Specialty & Micro-Niche Pages** | `Service` (or `MedicalTherapy`) + `FAQPage` | Specific population/condition served, `areaServed: "Massachusetts"`, `provider` referencing Jonathan's `Person` `@id`. Every `FAQPage` entry **must** mirror visible FAQ copy word-for-word—never emit hidden or mismatched schema. |
+| **Blog Posts (`/blog/:slug`)** | `BlogPosting` | `headline`, `datePublished`, `dateModified`, `author` linked to Jonathan's `Person` `@id`, `description`, `image`. |
+
+### 7.4 Local Entity Authority (Google Business Profile for Virtual-Only Practices)
+
+Even for a 100% telehealth practice, a verified **Google Business Profile (GBP)** acts as a major trust and entity signal for both local Google rankings and AI discovery.
+
+- **Strategic Option to Evaluate:** Google prohibits PO boxes and virtual mailboxes for GBP verification. If local/AI discovery is a priority, Jonathan can consider a compliant part-time or hourly Massachusetts office arrangement that meets Google's physical-presence verification guidelines solely to establish and maintain a verified GBP (configured appropriately for appointment-only/hybrid or service-area rules).
+- **Integration:** Once live, keep Name/Address/Phone (`NAP`) details consistent across the site footer, `/contact`, directory listings, and `sameAs` schema links.
+
+### 7.5 Privacy-Safe Analytics & Inquiry Attribution (HIPAA-Conscious)
+
+Track what drives consultations without collecting Protected Health Information (PHI) or violating client trust:
+
+- **Google Search Console:** Monitor search queries, impressions, CTR, and indexing across specialty/micro-niche pages and blog essays.
+- **Privacy-Respecting Web Analytics:** Use a cookie-minimal, privacy-first analytics tool (e.g., Plausible, Fathom, or carefully configured analytics without ad-tracking features) to track landing pages, scroll/engagement, and outbound clicks to SimplePractice consultation booking and the Mentaya eligibility widget.
+- **Manual Intake Attribution:** Add a simple, non-sensitive *"How did you find me?"* prompt to the consultation request workflow (e.g., Google search, ChatGPT / Claude / Perplexity, therapist or colleague referral, Pilot Mental Health Campaign, podcast/social) to directly measure AI and specialty-page conversion.
+- **Strict HIPAA Guardrail:** Never pass PHI, clinical notes, or free-text form contents into analytics events. Do **not** install third-party advertising pixels (Meta Pixel, Google Ads remarketing) or session-replay scripts (e.g., Hotjar/Clarity) on clinical, contact, or consultation pages.
+
+### 7.6 Experience & Premium-Fee Alignment
+
+Technical quality backs up the \$225 private-pay positioning—when the site feels fast, coherent, and intentional, prospective clients trust the caliber of the clinical work before they ever book:
+
+- **Core Web Vitals:** Retain hero image preloading, self-hosted optimized media (`public/media/`), and `prefers-reduced-motion` support across motion hooks.
+- **Frictionless Conversion:** Keep one unmistakable primary CTA (*"Schedule a Free, 15-Minute Consultation"*) accessible across header, hero, specialty closes, and mobile nav—paired with transparent fee info and the Mentaya eligibility checker.
+- **Design System Discipline:** Lock the winning variant's finalized tokens (typography, contrast, spacing, surface hierarchy) before launch so every core, specialty, and blog route feels like one cohesive, boutique practice.

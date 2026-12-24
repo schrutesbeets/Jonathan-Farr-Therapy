@@ -2,6 +2,7 @@ import { useEffect, useRef, useState, type CSSProperties, type FormEvent } from 
 import { ArrowUpRight, Calendar, CheckCircle2, Copy, Lock, Mail, Phone } from 'lucide-react';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface ContactDraft {
   name: string;
@@ -261,30 +262,46 @@ export function ContactPage() {
       <section className="fletcher-band-black ds-section fletcher-hero-offset">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div className="lg:col-span-6 space-y-6">
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v3.contact.hero.eyebrow"
+              label="Contact Hero · Eyebrow"
+              route="/v3/contact"
+              singleLine
+              dataHeroEnter
               style={{ '--stagger': 0 } as CSSProperties}
               className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)]"
-            >
-              Accepting New Clients · {PRACTICE_CONFIG.availability}
-            </p>
+              defaultText={`Accepting New Clients · ${PRACTICE_CONFIG.availability}`}
+            />
             <h1
               data-hero-enter=""
               style={{ '--stagger': 1 } as CSSProperties}
               className="fletcher-h1 text-[var(--fletcher-on-pine)]"
             >
-              Make an
-              <br />
-              Appointment
+              <EditableText
+                id="v3.contact.hero.title"
+                label="Contact Hero · Headline"
+                route="/v3/contact"
+                defaultText="Make an Appointment"
+                richFallback={
+                  <>
+                    Make an
+                    <br />
+                    Appointment
+                  </>
+                }
+              />
             </h1>
-            <p
-              data-hero-enter=""
+            <EditableText
+              as="p"
+              id="v3.contact.hero.body"
+              label="Contact Hero · Body"
+              route="/v3/contact"
+              dataHeroEnter
               style={{ '--stagger': 2 } as CSSProperties}
               className="text-base sm:text-lg text-[var(--fletcher-on-pine-muted)] max-w-xl leading-relaxed"
-            >
-              Schedule a free, 15-minute consultation to talk through what
-              brought you here and make sure we’re the right fit.
-            </p>
+              defaultText="Schedule a free, 15-minute consultation to talk through what brought you here and make sure we’re the right fit."
+            />
             <div
               data-hero-enter=""
               style={{ '--stagger': 3 } as CSSProperties}
@@ -296,7 +313,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="fletcher-btn-primary"
               >
-                <span>Request Intro Call</span>
+                <EditableText
+                  id="v3.contact.hero.cta-primary"
+                  label="Contact Hero · Primary CTA"
+                  route="/v3/contact"
+                  singleLine
+                  interactive
+                  defaultText="Request Intro Call"
+                />
                 <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
               </a>
               <a
@@ -305,7 +329,14 @@ export function ContactPage() {
                 rel="noopener noreferrer"
                 className="fletcher-btn-outline-light"
               >
-                <span>Request Alternate Time</span>
+                <EditableText
+                  id="v3.contact.hero.cta-secondary"
+                  label="Contact Hero · Secondary CTA"
+                  route="/v3/contact"
+                  singleLine
+                  interactive
+                  defaultText="Request Alternate Time"
+                />
               </a>
             </div>
           </div>
@@ -336,19 +367,34 @@ export function ContactPage() {
             <div className="space-y-3 border-b border-[var(--fletcher-border-dark)] pb-6">
               <div className="flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Direct Scheduling Paths</span>
+                <EditableText id="v3.contact.direct.eyebrow" label="Contact Direct · Eyebrow" route="/v3/contact" singleLine defaultText="Direct Scheduling Paths" />
               </div>
-              <h2 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
-                Book online or reach out directly.
-              </h2>
-              <p className="text-sm sm:text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed">
-                Visit my TherapyFinder profile and click{' '}
-                <strong className="text-[var(--fletcher-on-cypress)]">
-                  “Request Intro Call”
-                </strong>{' '}
-                to grab a 15-minute slot directly on my calendar, or use
-                SimplePractice for alternate Monday–Thursday availability.
-              </p>
+              <EditableText
+                as="h2"
+                id="v3.contact.direct.heading"
+                label="Contact Direct · Heading"
+                route="/v3/contact"
+                className="fletcher-h3 text-[var(--fletcher-on-cypress)]"
+                defaultText="Book online or reach out directly."
+              />
+              <EditableText
+                as="p"
+                id="v3.contact.direct.body"
+                label="Contact Direct · Body"
+                route="/v3/contact"
+                className="text-sm sm:text-base text-[var(--fletcher-on-cypress-muted)] leading-relaxed"
+                defaultText="Visit my TherapyFinder profile and click “Request Intro Call” to grab a 15-minute slot directly on my calendar, or use SimplePractice for alternate Monday–Thursday availability."
+                richFallback={
+                  <>
+                    Visit my TherapyFinder profile and click{' '}
+                    <strong className="text-[var(--fletcher-on-cypress)]">
+                      “Request Intro Call”
+                    </strong>{' '}
+                    to grab a 15-minute slot directly on my calendar, or use
+                    SimplePractice for alternate Monday–Thursday availability.
+                  </>
+                }
+              />
               <div className="pt-2 flex flex-wrap gap-3">
                 <a
                   href={PRACTICE_CONFIG.introCallUrl}
@@ -356,7 +402,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="fletcher-btn-primary"
                 >
-                  <span>TherapyFinder Calendar</span>
+                  <EditableText id="v3.contact.direct.cta-primary" label="Contact Direct · Calendar Button" route="/v3/contact" singleLine interactive defaultText="TherapyFinder Calendar" />
                   <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
                 </a>
                 <a
@@ -366,15 +412,21 @@ export function ContactPage() {
                   className="fletcher-btn-outline-light"
                 >
                   <Lock className="w-4 h-4" aria-hidden="true" />
-                  <span>Client Portal</span>
+                  <EditableText id="v3.contact.direct.cta-portal" label="Contact Direct · Portal Button" route="/v3/contact" singleLine interactive defaultText="Client Portal" />
                 </a>
               </div>
             </div>
 
             <div className="space-y-4">
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
-                Phone &amp; Email
-              </p>
+              <EditableText
+                as="p"
+                id="v3.contact.phone-email.heading"
+                label="Contact · Phone & Email Heading"
+                route="/v3/contact"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]"
+                defaultText="Phone & Email"
+              />
               <div className="space-y-3 text-base text-[var(--fletcher-on-cypress)]">
                 <p className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 shrink-0" aria-hidden="true" />
@@ -382,7 +434,7 @@ export function ContactPage() {
                     href={PRACTICE_CONFIG.phoneHref}
                     className="font-medium underline underline-offset-4 hover:opacity-80"
                   >
-                    {PRACTICE_CONFIG.phone}
+                    <EditableText id="v3.contact.phone" label="Contact · Phone" route="/v3/contact" singleLine interactive defaultText={PRACTICE_CONFIG.phone} />
                   </a>
                 </p>
                 <p className="flex items-center gap-2.5">
@@ -391,16 +443,34 @@ export function ContactPage() {
                     href={`mailto:${PRACTICE_CONFIG.email}`}
                     className="font-medium underline underline-offset-4 hover:opacity-80 break-words"
                   >
-                    jonathan@<wbr />jonathanfarrtherapy.com
+                    <EditableText
+                      id="v3.contact.email"
+                      label="Contact · Email"
+                      route="/v3/contact"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.email}
+                      richFallback={<>jonathan@<wbr />jonathanfarrtherapy.com</>}
+                    />
                   </a>
                 </p>
               </div>
-              <p className="text-xs text-[var(--fletcher-on-cypress-muted)] border border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/45 p-3.5 leading-relaxed">
-                <strong className="text-[var(--fletcher-on-cypress)]">Note:</strong>{' '}
-                When texting or emailing me, be sure to leave out sensitive
-                information or clinical details. Standard texting and email
-                aren’t secure to HIPAA standards.
-              </p>
+              <EditableText
+                as="p"
+                id="v3.contact.hipaa"
+                label="Contact · HIPAA Notice"
+                route="/v3/contact"
+                className="text-xs text-[var(--fletcher-on-cypress-muted)] border border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/45 p-3.5 leading-relaxed"
+                defaultText="Note: When texting or emailing me, be sure to leave out sensitive information or clinical details. Standard texting and email aren’t secure to HIPAA standards."
+                richFallback={
+                  <>
+                    <strong className="text-[var(--fletcher-on-cypress)]">Note:</strong>{' '}
+                    When texting or emailing me, be sure to leave out sensitive
+                    information or clinical details. Standard texting and email
+                    aren’t secure to HIPAA standards.
+                  </>
+                }
+              />
             </div>
           </div>
 
@@ -410,16 +480,31 @@ export function ContactPage() {
             className="lg:col-span-7 ds-card border-[var(--fletcher-border-dark)] bg-[var(--fletcher-pine)]/35 p-6 sm:p-10 space-y-6 reveal-on-scroll"
           >
             <div className="space-y-2">
-              <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
-                Non-Clinical Consultation Draft
-              </p>
-              <h2 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
-                Send an Availability Note
-              </h2>
-              <p className="text-sm text-[var(--fletcher-on-cypress-muted)]">
-                Prepare a brief scheduling message (kept local until you choose
-                to open your email app).
-              </p>
+              <EditableText
+                as="p"
+                id="v3.contact.form.eyebrow"
+                label="Contact Form · Eyebrow"
+                route="/v3/contact"
+                singleLine
+                className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]"
+                defaultText="Non-Clinical Consultation Draft"
+              />
+              <EditableText
+                as="h2"
+                id="v3.contact.form.heading"
+                label="Contact Form · Heading"
+                route="/v3/contact"
+                className="fletcher-h3 text-[var(--fletcher-on-cypress)]"
+                defaultText="Send an Availability Note"
+              />
+              <EditableText
+                as="p"
+                id="v3.contact.form.intro"
+                label="Contact Form · Intro"
+                route="/v3/contact"
+                className="text-sm text-[var(--fletcher-on-cypress-muted)]"
+                defaultText="Prepare a brief scheduling message (kept local until you choose to open your email app)."
+              />
             </div>
 
             <div
@@ -445,11 +530,9 @@ export function ContactPage() {
             >
               <div className="ds-field-group">
                 <label htmlFor="v3-contact-name" className="ds-field-label">
-                  Your Name
+                  <EditableText id="v3.contact.form.name.label" label="Form · Name Label" route="/v3/contact" singleLine interactive defaultText="Your Name" />
                 </label>
-                <span id="v3-name-hint" className="fletcher-field-hint">
-                  First name or initials are completely fine.
-                </span>
+                <EditableText id="v3.contact.form.name.hint" label="Form · Name Hint" route="/v3/contact" singleLine htmlId="v3-name-hint" className="fletcher-field-hint" defaultText="First name or initials are completely fine." />
                 <input
                   id="v3-contact-name"
                   name="name"
@@ -467,17 +550,15 @@ export function ContactPage() {
                   <span className="fletcher-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please enter your name or preferred initials.</span>
+                  <EditableText id="v3.contact.form.name.error" label="Form · Name Error" route="/v3/contact" singleLine defaultText="Please enter your name or preferred initials." />
                 </div>
               </div>
 
               <div className="ds-field-group">
                 <label htmlFor="v3-contact-email" className="ds-field-label">
-                  Email Address
+                  <EditableText id="v3.contact.form.email.label" label="Form · Email Label" route="/v3/contact" singleLine interactive defaultText="Email Address" />
                 </label>
-                <span id="v3-email-hint" className="fletcher-field-hint">
-                  Format: you@example.com
-                </span>
+                <EditableText id="v3.contact.form.email.hint" label="Form · Email Hint" route="/v3/contact" singleLine htmlId="v3-email-hint" className="fletcher-field-hint" defaultText="Format: you@example.com" />
                 <input
                   id="v3-contact-email"
                   name="email"
@@ -495,18 +576,16 @@ export function ContactPage() {
                   <span className="fletcher-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Enter an email address in the format you@example.com.</span>
+                  <EditableText id="v3.contact.form.email.error" label="Form · Email Error" route="/v3/contact" singleLine defaultText="Enter an email address in the format you@example.com." />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="ds-field-group">
                   <label htmlFor="v3-contact-topic" className="ds-field-label">
-                    What Brings You Here
+                    <EditableText id="v3.contact.form.topic.label" label="Form · Topic Label" route="/v3/contact" singleLine interactive defaultText="What Brings You Here" />
                   </label>
-                  <span id="v3-topic-hint" className="fletcher-field-hint">
-                    Choose the closest fit.
-                  </span>
+                  <EditableText id="v3.contact.form.topic.hint" label="Form · Topic Hint" route="/v3/contact" singleLine htmlId="v3-topic-hint" className="fletcher-field-hint" defaultText="Choose the closest fit." />
                   <select
                     id="v3-contact-topic"
                     name="topic"
@@ -541,17 +620,15 @@ export function ContactPage() {
                     <span className="fletcher-error-badge" role="img" aria-label="Error">
                       !
                     </span>
-                    <span>Please select a focus area from the list.</span>
+                    <EditableText id="v3.contact.form.topic.error" label="Form · Topic Error" route="/v3/contact" singleLine defaultText="Please select a focus area from the list." />
                   </div>
                 </div>
 
                 <div className="ds-field-group">
                   <label htmlFor="v3-contact-window" className="ds-field-label">
-                    Preferred Mon–Thu Window
+                    <EditableText id="v3.contact.form.window.label" label="Form · Window Label" route="/v3/contact" singleLine interactive defaultText="Preferred Mon–Thu Window" />
                   </label>
-                  <span id="v3-window-hint" className="fletcher-field-hint">
-                    Optional Eastern Time preference.
-                  </span>
+                  <EditableText id="v3.contact.form.window.hint" label="Form · Window Hint" route="/v3/contact" singleLine htmlId="v3-window-hint" className="fletcher-field-hint" defaultText="Optional Eastern Time preference." />
                   <input
                     id="v3-contact-window"
                     name="preferredWindow"
@@ -567,11 +644,9 @@ export function ContactPage() {
 
               <div className="ds-field-group">
                 <label htmlFor="v3-contact-message" className="ds-field-label">
-                  Brief Logistics Note (Optional)
+                  <EditableText id="v3.contact.form.message.label" label="Form · Message Label" route="/v3/contact" singleLine interactive defaultText="Brief Logistics Note (Optional)" />
                 </label>
-                <span id="v3-message-hint" className="fletcher-field-hint">
-                  Keep this high-level—avoid medical, diagnostic, or personal clinical details.
-                </span>
+                <EditableText id="v3.contact.form.message.hint" label="Form · Message Hint" route="/v3/contact" htmlId="v3-message-hint" className="fletcher-field-hint" defaultText="Keep this high-level—avoid medical, diagnostic, or personal clinical details." />
                 <textarea
                   id="v3-contact-message"
                   name="message"
@@ -594,25 +669,28 @@ export function ContactPage() {
                     checked={ackPrivacy}
                     onChange={(e) => setAckPrivacy(e.target.checked)}
                   />
-                  <span>
-                    I understand standard email is not HIPAA-encrypted and I have
-                    left out sensitive clinical details.
-                  </span>
+                  <EditableText
+                    id="v3.contact.form.ack.label"
+                    label="Form · Privacy Consent Label"
+                    route="/v3/contact"
+                    interactive
+                    defaultText="I understand standard email is not HIPAA-encrypted and I have left out sensitive clinical details."
+                  />
                 </label>
                 <div id="v3-ack-error" className="fletcher-error-msg">
                   <span className="fletcher-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please confirm you have omitted sensitive clinical details.</span>
+                  <EditableText id="v3.contact.form.ack.error" label="Form · Privacy Consent Error" route="/v3/contact" singleLine defaultText="Please confirm you have omitted sensitive clinical details." />
                 </div>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button type="submit" className="fletcher-btn-primary">
-                  <span>Prepare Email Inquiry</span>
+                  <EditableText id="v3.contact.form.submit" label="Form · Submit Button" route="/v3/contact" singleLine interactive defaultText="Prepare Email Inquiry" />
                 </button>
                 <button type="reset" className="fletcher-btn-outline-light">
-                  <span>Clear</span>
+                  <EditableText id="v3.contact.form.reset" label="Form · Clear Button" route="/v3/contact" singleLine interactive defaultText="Clear" />
                 </button>
               </div>
             </form>

@@ -176,7 +176,7 @@ export function buildCssVars(
     };
   }
 
-  if (variantId === 'v5') {
+  if (variantId === 'v5' || variantId === 'v6') {
     return {
       ...sharedVars,
       '--surface-bg': colors.pageBg,

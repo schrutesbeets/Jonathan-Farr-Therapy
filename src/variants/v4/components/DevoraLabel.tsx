@@ -1,13 +1,21 @@
+import { EditableText } from '../../../copy-editor/EditableText';
+
 interface DevoraLabelProps {
   text: string;
   tone?: 'light' | 'dark';
   align?: 'start' | 'center';
+  copyId?: string;
+  copyLabel?: string;
+  copyRoute?: string;
 }
 
 export function DevoraLabel({
   text,
   tone = 'light',
   align = 'start',
+  copyId,
+  copyLabel,
+  copyRoute,
 }: DevoraLabelProps) {
   return (
     <div
@@ -16,7 +24,17 @@ export function DevoraLabel({
       }`}
     >
       <span className="devora-label-dot" aria-hidden="true" />
-      <span>{text}</span>
+      {copyId ? (
+        <EditableText
+          id={copyId}
+          label={copyLabel ?? text}
+          route={copyRoute}
+          singleLine
+          defaultText={text}
+        />
+      ) : (
+        <span>{text}</span>
+      )}
     </div>
   );
 }

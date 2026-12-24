@@ -17,6 +17,7 @@ import { DevoraColorFillText } from '../components/DevoraColorFillText';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
 import type { V4OutletContext } from '../V4Layout';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function HomePage() {
   const { ambientMotion, animStyle } = useOutletContext<V4OutletContext>();
@@ -90,6 +91,9 @@ export function HomePage() {
                 <DevoraLabel
                   text="Online Across Massachusetts · LMHC #10134"
                   tone="dark"
+                  copyId="v4.home.hero.eyebrow"
+                  copyLabel="Home Hero · Eyebrow"
+                  copyRoute="/v4"
                 />
               </div>
               <button
@@ -100,12 +104,12 @@ export function HomePage() {
                 {isMotionPaused ? (
                   <>
                     <Play className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Play backdrop</span>
+                    <EditableText id="v4.home.hero.play" label="Hero · Play Backdrop" route="/v4" singleLine interactive defaultText="Play backdrop" />
                   </>
                 ) : (
                   <>
                     <Pause className="w-3.5 h-3.5" aria-hidden="true" />
-                    <span>Pause backdrop</span>
+                    <EditableText id="v4.home.hero.pause" label="Hero · Pause Backdrop" route="/v4" singleLine interactive defaultText="Pause backdrop" />
                   </>
                 )}
               </button>
@@ -114,9 +118,15 @@ export function HomePage() {
             {/* Devora Asymmetric Headline + Right-Anchored Subcopy */}
             <div className="space-y-8">
               <div className="max-w-4xl space-y-6">
-                <h1 data-blur-reveal="" className="devora-h1 text-white">
-                  You’re actually good at what you do.
-                </h1>
+                <EditableText
+                  as="h1"
+                  id="v4.home.hero.h1"
+                  label="Home Hero · Headline"
+                  route="/v4"
+                  dataBlurReveal
+                  className="devora-h1 text-white"
+                  defaultText="You’re actually good at what you do."
+                />
                 <div data-blur-reveal="" className="flex flex-wrap gap-3">
                   <a
                     href={PRACTICE_CONFIG.introCallUrl}
@@ -124,24 +134,25 @@ export function HomePage() {
                     rel="noopener noreferrer"
                     className="devora-btn-white"
                   >
-                    <span>Schedule Free 15-Min Consult</span>
+                    <EditableText id="v4.home.hero.cta-primary" label="Home Hero · Primary CTA" route="/v4" singleLine interactive defaultText="Schedule Free 15-Min Consult" />
                     <ArrowUpRight className="w-4 h-4 devora-icon-arrow-up-right" aria-hidden="true" />
                   </a>
                   <Link to="/v4/services" className="devora-btn-outline-light">
-                    <span>Explore Services</span>
+                    <EditableText id="v4.home.hero.cta-secondary" label="Home Hero · Secondary CTA" route="/v4" singleLine interactive defaultText="Explore Services" />
                   </Link>
                 </div>
               </div>
 
               <div className="flex justify-end">
-                <p
-                  data-blur-reveal=""
+                <EditableText
+                  as="p"
+                  id="v4.home.hero.body"
+                  label="Home Hero · Body"
+                  route="/v4"
+                  dataBlurReveal
                   className="max-w-sm text-base sm:text-lg text-white/85 leading-relaxed"
-                >
-                  Online therapy for high-achievers spinning on the broken record
-                  of imposter syndrome—aviation professionals, performers,
-                  leaders, academics, and adult children of narcissistic parents.
-                </p>
+                  defaultText="Online therapy for high-achievers spinning on the broken record of imposter syndrome—aviation professionals, performers, leaders, academics, and adult children of narcissistic parents."
+                />
               </div>
             </div>
 
@@ -153,12 +164,23 @@ export function HomePage() {
                 className="lg:col-span-5 devora-gradient-card p-1.5 flex flex-col justify-between"
               >
                 <div className="p-4 sm:p-5 space-y-1.5">
-                  <p className="devora-meta text-xs uppercase text-white/75">
-                    Private-Pay Telehealth · Mon–Thu
-                  </p>
-                  <p className="devora-h5 text-white">
-                    Immediate openings without insurance interference.
-                  </p>
+                  <EditableText
+                    as="p"
+                    id="v4.home.hero.card-eyebrow"
+                    label="Hero Card · Eyebrow"
+                    route="/v4"
+                    singleLine
+                    className="devora-meta text-xs uppercase text-white/75"
+                    defaultText="Private-Pay Telehealth · Mon–Thu"
+                  />
+                  <EditableText
+                    as="p"
+                    id="v4.home.hero.card-title"
+                    label="Hero Card · Title"
+                    route="/v4"
+                    className="devora-h5 text-white"
+                    defaultText="Immediate openings without insurance interference."
+                  />
                 </div>
                 <div className="overflow-hidden rounded-[calc(var(--ds-card-radius,20px)-6px)] bg-[var(--devora-navy-deep)]">
                   <img
@@ -177,11 +199,14 @@ export function HomePage() {
                 data-blur-reveal=""
                 className="lg:col-span-7 rounded-[var(--ds-card-radius,20px)] border border-white/25 bg-[var(--devora-linen)] text-[var(--devora-ink)] p-6 sm:p-8 flex flex-col justify-between gap-8"
               >
-                <blockquote className="devora-h4 text-[var(--devora-ink)]">
-                  “You’re never enough. Over and over again—either doing
-                  everything you can, or struggling to do anything at all. Let’s
-                  change that inner voice.”
-                </blockquote>
+                <EditableText
+                  as="blockquote"
+                  id="v4.home.hero.quote"
+                  label="Hero Card · Quote"
+                  route="/v4"
+                  className="devora-h4 text-[var(--devora-ink)]"
+                  defaultText="“You’re never enough. Over and over again—either doing everything you can, or struggling to do anything at all. Let’s change that inner voice.”"
+                />
 
                 <div className="flex flex-wrap items-center justify-between gap-4 pt-4 border-t border-[var(--devora-border)]">
                   <div className="flex items-center gap-3.5">
@@ -193,13 +218,24 @@ export function HomePage() {
                       className="w-12 h-12 rounded-full object-cover object-top border border-[var(--devora-border-strong)]"
                     />
                     <div>
-                      <p className="font-semibold text-sm text-[var(--devora-ink)]">
-                        {PRACTICE_CONFIG.clinician}
-                      </p>
-                      <p className="text-xs text-[var(--devora-ink-muted)]">
-                        ${PRACTICE_CONFIG.sessionFee} / {PRACTICE_CONFIG.sessionMinutes} min ·{' '}
-                        {PRACTICE_CONFIG.credentials}
-                      </p>
+                      <EditableText
+                        as="p"
+                        id="v4.home.hero.clinician"
+                        label="Hero Card · Clinician Name"
+                        route="/v4"
+                        singleLine
+                        className="font-semibold text-sm text-[var(--devora-ink)]"
+                        defaultText={PRACTICE_CONFIG.clinician}
+                      />
+                      <EditableText
+                        as="p"
+                        id="v4.home.hero.rate"
+                        label="Hero Card · Rate Summary"
+                        route="/v4"
+                        singleLine
+                        className="text-xs text-[var(--devora-ink-muted)]"
+                        defaultText={`$${PRACTICE_CONFIG.sessionFee} / ${PRACTICE_CONFIG.sessionMinutes} min · ${PRACTICE_CONFIG.credentials}`}
+                      />
                     </div>
                   </div>
 
@@ -207,7 +243,7 @@ export function HomePage() {
                     to="/v4/about"
                     className="inline-flex items-center gap-1.5 text-sm font-medium text-[var(--devora-umber)] underline underline-offset-4 hover:text-[var(--devora-ink)]"
                   >
-                    <span>Why “I Was an Imposter, Too”</span>
+                    <EditableText id="v4.home.hero.about-link" label="Hero Card · About Link" route="/v4" singleLine interactive defaultText="Why “I Was an Imposter, Too”" />
                     <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
                   </Link>
                 </div>
@@ -222,22 +258,32 @@ export function HomePage() {
         <div className="ds-container space-y-12">
           <div className="max-w-3xl mx-auto text-center space-y-5">
             <div data-scroll-reveal="">
-              <DevoraLabel text="The Broken Record" align="center" />
+              <DevoraLabel
+                text="The Broken Record"
+                align="center"
+                copyId="v4.home.challenges.eyebrow"
+                copyLabel="Challenges · Eyebrow"
+                copyRoute="/v4"
+              />
             </div>
             <DevoraColorFillText
               as="h2"
               text="Pressure doesn’t just make diamonds. It cracks them, too."
               className="devora-h2"
               animStyle={animStyle}
+              copyId="v4.home.challenges.heading"
+              copyLabel="Challenges · Heading"
+              copyRoute="/v4"
             />
-            <p
-              data-scroll-reveal=""
+            <EditableText
+              as="p"
+              id="v4.home.challenges.body"
+              label="Challenges · Body"
+              route="/v4"
+              dataScrollReveal
               className="text-base sm:text-lg text-[var(--devora-ink-muted)] max-w-2xl mx-auto"
-            >
-              You struggle to believe the proof of your own competence—leaving
-              you exhausted by high-stakes expectations, perfectionism, or old
-              family rules.
-            </p>
+              defaultText="You struggle to believe the proof of your own competence—leaving you exhausted by high-stakes expectations, perfectionism, or old family rules."
+            />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
@@ -262,10 +308,22 @@ export function HomePage() {
                   aria-hidden="true"
                 />
                 <div className="devora-challenge-copy relative z-10 p-7 sm:p-8 space-y-2.5 text-white">
-                  <h3 className="devora-h5 text-white">{card.title}</h3>
-                  <p className="text-sm sm:text-base text-white/85 leading-relaxed">
-                    {card.description}
-                  </p>
+                  <EditableText
+                    as="h3"
+                    id={`v4.home.challenge.${card.id}.title`}
+                    label={`Challenge (${card.id}) · Title`}
+                    route="/v4"
+                    className="devora-h5 text-white"
+                    defaultText={card.title}
+                  />
+                  <EditableText
+                    as="p"
+                    id={`v4.home.challenge.${card.id}.description`}
+                    label={`Challenge (${card.id}) · Description`}
+                    route="/v4"
+                    className="text-sm sm:text-base text-white/85 leading-relaxed"
+                    defaultText={card.description}
+                  />
                 </div>
               </article>
             ))}
@@ -278,19 +336,34 @@ export function HomePage() {
         <div className="ds-container space-y-10">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div data-scroll-reveal="" className="max-w-2xl space-y-4">
-              <DevoraLabel text="Core Method" tone="dark" />
-              <h2 className="devora-h2 text-[var(--devora-on-navy)]">
-                Therapy that turns awareness into traction.
-              </h2>
+              <DevoraLabel
+                text="Core Method"
+                tone="dark"
+                copyId="v4.home.method.eyebrow"
+                copyLabel="Core Method · Eyebrow"
+                copyRoute="/v4"
+              />
+              <EditableText
+                as="h2"
+                id="v4.home.method.heading"
+                label="Core Method · Heading"
+                route="/v4"
+                className="devora-h2 text-[var(--devora-on-navy)]"
+                defaultText="Therapy that turns awareness into traction."
+              />
             </div>
 
             <div data-scroll-reveal="" className="max-w-md space-y-4">
-              <p className="text-base text-[var(--devora-on-navy-muted)]">
-                Combining ACT, IFS, CBT, and Person-Centered care with direct
-                candor and vivid metaphors so you can set boundaries from within.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.home.method.body"
+                label="Core Method · Body"
+                route="/v4"
+                className="text-base text-[var(--devora-on-navy-muted)]"
+                defaultText="Combining ACT, IFS, CBT, and Person-Centered care with direct candor and vivid metaphors so you can set boundaries from within."
+              />
               <Link to="/v4/services" className="devora-btn-white">
-                <span>View Services &amp; Fees</span>
+                <EditableText id="v4.home.method.cta" label="Core Method · CTA" route="/v4" singleLine interactive defaultText="View Services & Fees" />
                 <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
               </Link>
             </div>
@@ -308,18 +381,26 @@ export function HomePage() {
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div className="max-w-2xl space-y-4">
               <div data-scroll-reveal="">
-                <DevoraLabel text="Why Private Pay" />
+                <DevoraLabel
+                  text="Why Private Pay"
+                  copyId="v4.home.metrics.eyebrow"
+                  copyLabel="Private Pay · Eyebrow"
+                  copyRoute="/v4"
+                />
               </div>
               <DevoraColorFillText
                 as="h2"
                 text="Real clinical clarity. Zero insurance clutter."
                 className="devora-h2"
                 animStyle={animStyle}
+                copyId="v4.home.metrics.heading"
+                copyLabel="Private Pay · Heading"
+                copyRoute="/v4"
               />
             </div>
             <div data-scroll-reveal="">
               <Link to="/v4/about" className="devora-btn-primary">
-                <span>About Jonathan</span>
+                <EditableText id="v4.home.metrics.cta" label="Private Pay · About CTA" route="/v4" singleLine interactive defaultText="About Jonathan" />
                 <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
               </Link>
             </div>
@@ -343,21 +424,38 @@ export function HomePage() {
             </div>
 
             <div className="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-4 content-center">
-              {DEVORA_PRACTICE_METRICS.map((metric) => (
+              {DEVORA_PRACTICE_METRICS.map((metric, idx) => (
                 <article
-                  key={metric.value}
+                  key={idx}
                   data-scroll-reveal=""
                   className="devora-stat-card"
                 >
-                  <p className="devora-h3 text-[var(--devora-umber)] font-medium">
-                    {metric.value}
-                  </p>
-                  <p className="font-semibold text-base text-[var(--devora-ink)]">
-                    {metric.label}
-                  </p>
-                  <p className="text-sm text-[var(--devora-ink-muted)] leading-relaxed">
-                    {metric.detail}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v4.home.metric.${idx}.value`}
+                    label={`Metric #${idx + 1} · Value`}
+                    route="/v4"
+                    singleLine
+                    className="devora-h3 text-[var(--devora-umber)] font-medium"
+                    defaultText={metric.value}
+                  />
+                  <EditableText
+                    as="p"
+                    id={`v4.home.metric.${idx}.label`}
+                    label={`Metric #${idx + 1} · Label`}
+                    route="/v4"
+                    singleLine
+                    className="font-semibold text-base text-[var(--devora-ink)]"
+                    defaultText={metric.label}
+                  />
+                  <EditableText
+                    as="p"
+                    id={`v4.home.metric.${idx}.detail`}
+                    label={`Metric #${idx + 1} · Detail`}
+                    route="/v4"
+                    className="text-sm text-[var(--devora-ink-muted)] leading-relaxed"
+                    defaultText={metric.detail}
+                  />
                 </article>
               ))}
             </div>
@@ -388,7 +486,13 @@ export function HomePage() {
             data-scroll-reveal=""
             className="flex flex-wrap items-center justify-between gap-4"
           >
-            <DevoraLabel text="The Tipping Point · Why People Reach Out" tone="dark" />
+            <DevoraLabel
+              text="The Tipping Point · Why People Reach Out"
+              tone="dark"
+              copyId="v4.home.tipping.eyebrow"
+              copyLabel="Tipping Point · Eyebrow"
+              copyRoute="/v4"
+            />
             <div className="flex flex-wrap gap-2">
               {TIPPING_POINTS.map((tp, idx) => (
                 <button
@@ -401,7 +505,14 @@ export function HomePage() {
                       : 'border-white/30 text-white/80 hover:border-white hover:text-white'
                   }`}
                 >
-                  {tp.tag}
+                  <EditableText
+                    id={`v4.home.tipping.${tp.id}.tag`}
+                    label={`Tipping Point (${tp.id}) · Tag`}
+                    route="/v4"
+                    singleLine
+                    interactive
+                    defaultText={tp.tag}
+                  />
                 </button>
               ))}
             </div>
@@ -411,12 +522,22 @@ export function HomePage() {
             key={currentTipping.id}
             className="devora-panel-animate max-w-4xl min-h-[12rem] space-y-4"
           >
-            <blockquote className="devora-h3 text-white">
-              {currentTipping.quote}
-            </blockquote>
-            <p className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed">
-              {currentTipping.subline}
-            </p>
+            <EditableText
+              as="blockquote"
+              id={`v4.home.tipping.${currentTipping.id}.quote`}
+              label={`Tipping Point (${currentTipping.id}) · Quote`}
+              route="/v4"
+              className="devora-h3 text-white"
+              defaultText={currentTipping.quote}
+            />
+            <EditableText
+              as="p"
+              id={`v4.home.tipping.${currentTipping.id}.subline`}
+              label={`Tipping Point (${currentTipping.id}) · Subline`}
+              route="/v4"
+              className="text-base sm:text-lg text-white/80 max-w-2xl leading-relaxed"
+              defaultText={currentTipping.subline}
+            />
           </div>
 
           <div className="space-y-8">
@@ -456,22 +577,16 @@ export function HomePage() {
 
             <div className="grid grid-cols-1 md:grid-cols-3 gap-4 border-t border-white/20 pt-6">
               <div data-scroll-reveal="" className="devora-stat-card is-dark">
-                <p className="devora-h4 text-white">100%</p>
-                <p className="text-sm text-white/80">
-                  Confidential 1×1 virtual telehealth across Massachusetts
-                </p>
+                <EditableText as="p" id="v4.home.tipping.stat1.value" label="Tipping Stat 1 · Value" route="/v4" singleLine className="devora-h4 text-white" defaultText="100%" />
+                <EditableText as="p" id="v4.home.tipping.stat1.label" label="Tipping Stat 1 · Label" route="/v4" className="text-sm text-white/80" defaultText="Confidential 1×1 virtual telehealth across Massachusetts" />
               </div>
               <div data-scroll-reveal="" className="devora-stat-card is-dark">
-                <p className="devora-h4 text-white">Free 15m</p>
-                <p className="text-sm text-white/80">
-                  Introductory call to verify fit before spending ${PRACTICE_CONFIG.sessionFee}
-                </p>
+                <EditableText as="p" id="v4.home.tipping.stat2.value" label="Tipping Stat 2 · Value" route="/v4" singleLine className="devora-h4 text-white" defaultText="Free 15m" />
+                <EditableText as="p" id="v4.home.tipping.stat2.label" label="Tipping Stat 2 · Label" route="/v4" className="text-sm text-white/80" defaultText={`Introductory call to verify fit before spending $${PRACTICE_CONFIG.sessionFee}`} />
               </div>
               <div data-scroll-reveal="" className="devora-stat-card is-dark">
-                <p className="devora-h4 text-white">5% / Free</p>
-                <p className="text-sm text-white/80">
-                  Submit superbills via Mentaya or file yourself for free
-                </p>
+                <EditableText as="p" id="v4.home.tipping.stat3.value" label="Tipping Stat 3 · Value" route="/v4" singleLine className="devora-h4 text-white" defaultText="5% / Free" />
+                <EditableText as="p" id="v4.home.tipping.stat3.label" label="Tipping Stat 3 · Label" route="/v4" className="text-sm text-white/80" defaultText="Submit superbills via Mentaya or file yourself for free" />
               </div>
             </div>
           </div>
@@ -483,18 +598,30 @@ export function HomePage() {
         <div className="ds-container space-y-12">
           <div className="flex flex-wrap items-end justify-between gap-6">
             <div data-scroll-reveal="" className="max-w-2xl space-y-4">
-              <DevoraLabel text="Who I Work With" />
-              <h2 className="devora-h2 text-[var(--devora-ink)]">
-                Support shaped around your world.
-              </h2>
+              <DevoraLabel
+                text="Who I Work With"
+                copyId="v4.home.populations.eyebrow"
+                copyLabel="Populations · Eyebrow"
+                copyRoute="/v4"
+              />
+              <EditableText
+                as="h2"
+                id="v4.home.populations.heading"
+                label="Populations · Heading"
+                route="/v4"
+                className="devora-h2 text-[var(--devora-ink)]"
+                defaultText="Support shaped around your world."
+              />
             </div>
-            <p
-              data-scroll-reveal=""
+            <EditableText
+              as="p"
+              id="v4.home.populations.body"
+              label="Populations · Body"
+              route="/v4"
+              dataScrollReveal
               className="max-w-md text-base text-[var(--devora-ink-muted)]"
-            >
-              Whether you’re in the cockpit, onstage, leading a launch, writing
-              a dissertation, or breaking free from a narcissistic family cycle.
-            </p>
+              defaultText="Whether you’re in the cockpit, onstage, leading a launch, writing a dissertation, or breaking free from a narcissistic family cycle."
+            />
           </div>
 
           <div className="divide-y divide-[var(--devora-border)] border-t border-b border-[var(--devora-border)]">
@@ -505,12 +632,23 @@ export function HomePage() {
                 className="devora-population-row py-8 grid grid-cols-1 lg:grid-cols-12 gap-6 items-center"
               >
                 <div className="lg:col-span-4 space-y-1">
-                  <p className="devora-meta text-xs text-[var(--devora-umber)] font-medium">
-                    {row.tag}
-                  </p>
-                  <h3 className="devora-h4 text-[var(--devora-ink)]">
-                    {row.title}
-                  </h3>
+                  <EditableText
+                    as="p"
+                    id={`v4.home.pop.${row.id}.tag`}
+                    label={`Population (${row.id}) · Tag`}
+                    route="/v4"
+                    singleLine
+                    className="devora-meta text-xs text-[var(--devora-umber)] font-medium"
+                    defaultText={row.tag}
+                  />
+                  <EditableText
+                    as="h3"
+                    id={`v4.home.pop.${row.id}.title`}
+                    label={`Population (${row.id}) · Title`}
+                    route="/v4"
+                    className="devora-h4 text-[var(--devora-ink)]"
+                    defaultText={row.title}
+                  />
                 </div>
 
                 <div
@@ -526,14 +664,26 @@ export function HomePage() {
                 </div>
 
                 <div className="lg:col-span-5 flex flex-col sm:flex-row lg:flex-col xl:flex-row items-start sm:items-center lg:items-start xl:items-center justify-between gap-4">
-                  <p className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                    {row.description}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v4.home.pop.${row.id}.description`}
+                    label={`Population (${row.id}) · Description`}
+                    route="/v4"
+                    className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                    defaultText={row.description}
+                  />
                   <Link
                     to={row.to}
                     className="shrink-0 inline-flex items-center gap-1.5 text-sm font-medium text-[var(--devora-umber)] underline underline-offset-4 hover:text-[var(--devora-ink)]"
                   >
-                    <span>{row.linkLabel}</span>
+                    <EditableText
+                      id={`v4.home.pop.${row.id}.link`}
+                      label={`Population (${row.id}) · Link`}
+                      route="/v4"
+                      singleLine
+                      interactive
+                      defaultText={row.linkLabel}
+                    />
                     <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
                   </Link>
                 </div>
@@ -551,13 +701,23 @@ export function HomePage() {
             className="flex flex-wrap items-end justify-between gap-6"
           >
             <div className="space-y-4">
-              <DevoraLabel text="Writing & Notes" />
-              <h2 className="devora-h2 text-[var(--devora-ink)]">
-                Essays on perfectionism, values, and courage.
-              </h2>
+              <DevoraLabel
+                text="Writing & Notes"
+                copyId="v4.home.writing.eyebrow"
+                copyLabel="Writing Preview · Eyebrow"
+                copyRoute="/v4"
+              />
+              <EditableText
+                as="h2"
+                id="v4.home.writing.heading"
+                label="Writing Preview · Heading"
+                route="/v4"
+                className="devora-h2 text-[var(--devora-ink)]"
+                defaultText="Essays on perfectionism, values, and courage."
+              />
             </div>
             <Link to="/v4/blog" className="devora-btn-primary">
-              <span>View All Essays</span>
+              <EditableText id="v4.home.writing.all-cta" label="Writing Preview · All Essays CTA" route="/v4" singleLine interactive defaultText="View All Essays" />
               <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
             </Link>
           </div>
@@ -597,10 +757,25 @@ export function HomePage() {
               </div>
 
               <div className="space-y-3">
-                <h3 className="devora-h3 text-white">{featuredPost.title}</h3>
-                <p className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed max-w-2xl">
-                  {featuredPost.excerpt}
-                </p>
+                <EditableText
+                  as="h3"
+                  id={`v4.blog.post.${featuredPost.slug}.title`}
+                  label={`Blog (${featuredPost.slug}) · Title`}
+                  route={`/v4/blog/${featuredPost.slug}`}
+                  singleLine
+                  interactive
+                  className="devora-h3 text-white"
+                  defaultText={featuredPost.title}
+                />
+                <EditableText
+                  as="p"
+                  id={`v4.blog.post.${featuredPost.slug}.excerpt`}
+                  label={`Blog (${featuredPost.slug}) · Excerpt`}
+                  route="/v4/blog"
+                  interactive
+                  className="text-base text-[var(--devora-on-navy-muted)] leading-relaxed max-w-2xl"
+                  defaultText={featuredPost.excerpt}
+                />
               </div>
             </div>
           </Link>
@@ -652,12 +827,25 @@ export function HomePage() {
                       {post.readTime}
                     </span>
                   </div>
-                  <h3 className="devora-h4 text-[var(--devora-ink)]">
-                    {post.title}
-                  </h3>
-                  <p className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed">
-                    {post.excerpt}
-                  </p>
+                  <EditableText
+                    as="h3"
+                    id={`v4.blog.post.${post.slug}.title`}
+                    label={`Blog (${post.slug}) · Title`}
+                    route={`/v4/blog/${post.slug}`}
+                    singleLine
+                    interactive
+                    className="devora-h4 text-[var(--devora-ink)]"
+                    defaultText={post.title}
+                  />
+                  <EditableText
+                    as="p"
+                    id={`v4.blog.post.${post.slug}.excerpt`}
+                    label={`Blog (${post.slug}) · Excerpt`}
+                    route="/v4/blog"
+                    interactive
+                    className="text-sm sm:text-base text-[var(--devora-ink-muted)] leading-relaxed"
+                    defaultText={post.excerpt}
+                  />
                 </div>
               </Link>
             ))}
@@ -672,20 +860,32 @@ export function HomePage() {
             data-scroll-reveal=""
             className="lg:col-span-5 space-y-6 lg:sticky lg:top-28"
           >
-            <DevoraLabel text="FAQs" />
-            <h2
-              id="v4-home-faq-heading"
+            <DevoraLabel
+              text="FAQs"
+              copyId="v4.home.faq.eyebrow"
+              copyLabel="Home FAQ · Eyebrow"
+              copyRoute="/v4"
+            />
+            <EditableText
+              as="h2"
+              htmlId="v4-home-faq-heading"
+              id="v4.home.faq.heading"
+              label="Home FAQ · Heading"
+              route="/v4"
               className="devora-h2 text-[var(--devora-ink)]"
-            >
-              Clarity before you reach out.
-            </h2>
-            <p className="text-base text-[var(--devora-ink-muted)] max-w-md">
-              Straight answers on private-pay rates, superbills, AI policy, and
-              how we figure out if we’re a fit.
-            </p>
+              defaultText="Clarity before you reach out."
+            />
+            <EditableText
+              as="p"
+              id="v4.home.faq.body"
+              label="Home FAQ · Body"
+              route="/v4"
+              className="text-base text-[var(--devora-ink-muted)] max-w-md"
+              defaultText="Straight answers on private-pay rates, superbills, AI policy, and how we figure out if we’re a fit."
+            />
             <div className="flex flex-wrap gap-3">
               <Link to="/v4/contact" className="devora-btn-primary">
-                <span>Get in Touch</span>
+                <EditableText id="v4.home.faq.cta-contact" label="Home FAQ · Contact CTA" route="/v4" singleLine interactive defaultText="Get in Touch" />
                 <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
               </Link>
               <a
@@ -694,7 +894,7 @@ export function HomePage() {
                 rel="noopener noreferrer"
                 className="devora-btn-outline-dark"
               >
-                <span>Request Intro Call</span>
+                <EditableText id="v4.home.faq.cta-intro" label="Home FAQ · Intro Call CTA" route="/v4" singleLine interactive defaultText="Request Intro Call" />
               </a>
             </div>
           </div>
@@ -704,6 +904,8 @@ export function HomePage() {
               items={V4_HOME_FAQS}
               tone="light"
               labelledBy="v4-home-faq-heading"
+              scope="home"
+              route="/v4"
             />
           </div>
         </div>

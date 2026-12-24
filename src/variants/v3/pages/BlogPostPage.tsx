@@ -4,6 +4,15 @@ import { ArrowLeft, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
+import { EditableText } from '../../../copy-editor/EditableText';
+
+function stripHtmlToText(html: string): string {
+  if (typeof DOMParser === 'undefined') {
+    return html.replace(/<[^>]+>/g, '');
+  }
+  const parsed = new DOMParser().parseFromString(`<span>${html}</span>`, 'text/html');
+  return parsed.body.textContent ?? '';
+}
 
 function domNodeToReact(node: ChildNode, key: string): ReactNode {
   if (node.nodeType === Node.TEXT_NODE) {
@@ -70,20 +79,40 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <section className="fletcher-band-black ds-section fletcher-hero-offset text-center space-y-6">
-        <h1 className="fletcher-h2 text-[var(--fletcher-on-pine)]">
-          Essay Not Found
-        </h1>
-        <p className="text-base text-[var(--fletcher-on-pine-muted)]">
-          That post couldn’t be located.
-        </p>
+        <EditableText
+          as="h1"
+          id="v3.blog.notfound.heading"
+          label="Blog Not Found · Heading"
+          route="/v3/blog"
+          singleLine
+          className="fletcher-h2 text-[var(--fletcher-on-pine)]"
+          defaultText="Essay Not Found"
+        />
+        <EditableText
+          as="p"
+          id="v3.blog.notfound.body"
+          label="Blog Not Found · Body"
+          route="/v3/blog"
+          className="text-base text-[var(--fletcher-on-pine-muted)]"
+          defaultText="That post couldn’t be located."
+        />
         <div>
           <Link to="/v3/blog" className="fletcher-btn-outline-light">
-            <span>Back to All Writing</span>
+            <EditableText
+              id="v3.blog.notfound.cta"
+              label="Blog Not Found · CTA"
+              route="/v3/blog"
+              singleLine
+              interactive
+              defaultText="Back to All Writing"
+            />
           </Link>
         </div>
       </section>
     );
   }
+
+  const postRoute = `/v3/blog/${post.slug}`;
 
   return (
     <article className="overflow-x-clip">
@@ -97,7 +126,14 @@ export function BlogPostPage() {
             className="v3-link-interactive inline-flex items-center gap-2 fletcher-meta text-xs uppercase text-[var(--fletcher-on-pine-muted)] hover:text-[var(--fletcher-on-pine)] underline underline-offset-4 transition-colors"
           >
             <ArrowLeft className="w-4 h-4 v3-icon-l" aria-hidden="true" />
-            <span>Back to All Writing</span>
+            <EditableText
+              id="v3.blogpost.back"
+              label="Blog Post · Back Link"
+              route={postRoute}
+              singleLine
+              interactive
+              defaultText="Back to All Writing"
+            />
           </Link>
 
           <div
@@ -105,28 +141,53 @@ export function BlogPostPage() {
             style={{ '--stagger': 1 } as CSSProperties}
             className="flex flex-wrap items-center gap-3 fletcher-meta text-xs sm:text-sm uppercase text-[var(--fletcher-on-pine-muted)]"
           >
-            <span>{post.category}</span>
+            <EditableText
+              id={`v3.blog.post.${post.slug}.category`}
+              label={`Blog (${post.slug}) · Category`}
+              route={postRoute}
+              singleLine
+              defaultText={post.category}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.dateLabel}</span>
+            <EditableText
+              id={`v3.blog.post.${post.slug}.dateLabel`}
+              label={`Blog (${post.slug}) · Date`}
+              route={postRoute}
+              singleLine
+              defaultText={post.dateLabel}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.readTime}</span>
+            <EditableText
+              id={`v3.blog.post.${post.slug}.readTime`}
+              label={`Blog (${post.slug}) · Read Time`}
+              route={postRoute}
+              singleLine
+              defaultText={post.readTime}
+            />
           </div>
 
-          <h1
-            data-hero-enter=""
+          <EditableText
+            as="h1"
+            id={`v3.blog.post.${post.slug}.title`}
+            label={`Blog (${post.slug}) · Title`}
+            route={postRoute}
+            dataHeroEnter
             style={{ '--stagger': 2 } as CSSProperties}
             className="fletcher-h2 text-[var(--fletcher-on-pine)]"
-          >
-            {post.title}
-          </h1>
+            defaultText={post.title}
+          />
 
-          <p
-            data-hero-enter=""
+          <EditableText
+            as="p"
+            id="v3.blogpost.byline"
+            label="Blog Post · Author Byline"
+            route={postRoute}
+            singleLine
+            dataHeroEnter
             style={{ '--stagger': 3 } as CSSProperties}
             className="fletcher-meta text-xs uppercase tracking-widest text-[var(--fletcher-on-pine-muted)]"
-          >
-            Written by Jonathan Farr, LMHC
-          </p>
+            defaultText="Written by Jonathan Farr, LMHC"
+          />
         </div>
       </header>
 
@@ -167,29 +228,44 @@ export function BlogPostPage() {
               }
               if (block.type === 'heading') {
                 return (
-                  <h2
+                  <EditableText
                     key={idx}
+                    as="h2"
+                    id={`v3.blog.post.${post.slug}.block.${idx}`}
+                    label={`Essay (${post.slug}) · Heading #${idx + 1}`}
+                    route={postRoute}
                     className="fletcher-h3 text-[var(--fletcher-pine)] pt-4"
-                  >
-                    {block.text}
-                  </h2>
+                    defaultText={block.text}
+                  />
                 );
               }
               if (block.type === 'list') {
                 return (
                   <ul key={idx} className="list-disc pl-6 space-y-2.5">
                     {block.items.map((item, i) => (
-                      <li key={i}>
-                        <RichInlineHtml html={item} />
-                      </li>
+                      <EditableText
+                        key={i}
+                        as="li"
+                        id={`v3.blog.post.${post.slug}.block.${idx}.item.${i}`}
+                        label={`Essay (${post.slug}) · List #${idx + 1} Item ${i + 1}`}
+                        route={postRoute}
+                        defaultText={stripHtmlToText(item)}
+                        richFallback={<RichInlineHtml html={item} />}
+                      />
                     ))}
                   </ul>
                 );
               }
               return (
-                <p key={idx}>
-                  <RichInlineHtml html={block.html} />
-                </p>
+                <EditableText
+                  key={idx}
+                  as="p"
+                  id={`v3.blog.post.${post.slug}.block.${idx}`}
+                  label={`Essay (${post.slug}) · Paragraph #${idx + 1}`}
+                  route={postRoute}
+                  defaultText={stripHtmlToText(block.html)}
+                  richFallback={<RichInlineHtml html={block.html} />}
+                />
               );
             })}
           </div>
@@ -199,15 +275,31 @@ export function BlogPostPage() {
       {/* Closing Slate Cypress Consultation Invitation */}
       <aside className="fletcher-band-dark ds-section">
         <div className="max-w-3xl mx-auto space-y-4 reveal-on-scroll">
-          <p className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]">
-            Work With Jonathan
-          </p>
-          <h2 className="fletcher-h3 text-[var(--fletcher-on-cypress)]">
-            Ready to turn suffering into steady progress?
-          </h2>
-          <p className="text-base text-[var(--fletcher-on-cypress-muted)]">
-            Schedule a free 15-minute intro consultation to see if we’re a fit.
-          </p>
+          <EditableText
+            as="p"
+            id="v3.blogpost.cta.eyebrow"
+            label="Blog CTA Band · Eyebrow"
+            route={postRoute}
+            singleLine
+            className="fletcher-meta text-xs uppercase text-[var(--fletcher-on-cypress-muted)]"
+            defaultText="Work With Jonathan"
+          />
+          <EditableText
+            as="h2"
+            id="v3.blogpost.cta.heading"
+            label="Blog CTA Band · Heading"
+            route={postRoute}
+            className="fletcher-h3 text-[var(--fletcher-on-cypress)]"
+            defaultText="Ready to turn suffering into steady progress?"
+          />
+          <EditableText
+            as="p"
+            id="v3.blogpost.cta.body"
+            label="Blog CTA Band · Body"
+            route={postRoute}
+            className="text-base text-[var(--fletcher-on-cypress-muted)]"
+            defaultText="Schedule a free 15-minute intro consultation to see if we’re a fit."
+          />
           <div className="pt-2">
             <a
               href={PRACTICE_CONFIG.introCallUrl}
@@ -215,7 +307,14 @@ export function BlogPostPage() {
               rel="noopener noreferrer"
               className="fletcher-btn-primary"
             >
-              <span>Schedule Free 15-Minute Consultation</span>
+              <EditableText
+                id="v3.blogpost.cta.button"
+                label="Blog CTA Band · Button"
+                route={postRoute}
+                singleLine
+                interactive
+                defaultText="Schedule Free 15-Minute Consultation"
+              />
               <ArrowUpRight className="w-4 h-4 v3-icon-ur" aria-hidden="true" />
             </a>
           </div>

@@ -6,6 +6,7 @@ import {
   V1_MEDIA,
 } from '../data/siteContent';
 import { V1MediaFigure } from './V1MediaLightbox';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function V1AutocrossConsole() {
   const sliderId = useId();
@@ -46,46 +47,95 @@ export function V1AutocrossConsole() {
         >
           <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
             <Gauge className="w-4 h-4" aria-hidden="true" />
-            <span>02 // THE AUTOCROSS PRINCIPLE: GRIP VS. SPINOUT</span>
+            <EditableText
+              id="v1.autocross.eyebrow"
+              label="Autocross · Eyebrow"
+              route="/v1"
+              singleLine
+              defaultText="02 // THE AUTOCROSS PRINCIPLE: GRIP VS. SPINOUT"
+            />
           </div>
 
-          <h2 className="heading-section font-bold">
-            What if you could live life <em className="font-editorial">at</em> or{' '}
-            <em className="font-editorial">near</em> the limit—instead of
-            constantly trying to push past it?
-          </h2>
+          <EditableText
+            as="h2"
+            id="v1.autocross.heading"
+            label="Autocross · Heading"
+            route="/v1"
+            className="heading-section font-bold"
+            defaultText="What if you could live life at or near the limit—instead of constantly trying to push past it?"
+            richFallback={
+              <>
+                What if you could live life <em className="font-editorial">at</em> or{' '}
+                <em className="font-editorial">near</em> the limit—instead of
+                constantly trying to push past it?
+              </>
+            }
+          />
 
-          <p className="text-[var(--surface-dark-muted)] leading-relaxed">
-            The tires on a race car only have so much grip. Just before they lose
-            that grip, they tell you—you’ll hear them start to{' '}
-            <strong className="text-[var(--surface-dark-ink)]">chirp</strong>.
-            Chances are, that’s where you are right now, and it’s a frightening
-            place. You’re afraid you’re going to lose grip completely and spin out.
-          </p>
+          <EditableText
+            as="p"
+            id="v1.autocross.body1"
+            label="Autocross · Paragraph 1"
+            route="/v1"
+            className="text-[var(--surface-dark-muted)] leading-relaxed"
+            defaultText="The tires on a race car only have so much grip. Just before they lose that grip, they tell you—you’ll hear them start to chirp. Chances are, that’s where you are right now, and it’s a frightening place. You’re afraid you’re going to lose grip completely and spin out."
+            richFallback={
+              <>
+                The tires on a race car only have so much grip. Just before they lose
+                that grip, they tell you—you’ll hear them start to{' '}
+                <strong className="text-[var(--surface-dark-ink)]">chirp</strong>.
+                Chances are, that’s where you are right now, and it’s a frightening
+                place. You’re afraid you’re going to lose grip completely and spin out.
+              </>
+            }
+          />
 
-          <p className="text-[var(--surface-dark-muted)] leading-relaxed">
-            Does that mean settling for limitations?{' '}
-            <strong className="text-[var(--surface-dark-ink)]">
-              Absolutely not.
-            </strong>{' '}
-            It’s that very chirping of the tires that tells an autocross driver
-            where the limit is—and knowing that limit is what gets them around
-            the track <em>faster</em>. Developing that awareness so you can set
-            real boundaries without burning out is what we do together.
-          </p>
+          <EditableText
+            as="p"
+            id="v1.autocross.body2"
+            label="Autocross · Paragraph 2"
+            route="/v1"
+            className="text-[var(--surface-dark-muted)] leading-relaxed"
+            defaultText="Does that mean settling for limitations? Absolutely not. It’s that very chirping of the tires that tells an autocross driver where the limit is—and knowing that limit is what gets them around the track faster. Developing that awareness so you can set real boundaries without burning out is what we do together."
+            richFallback={
+              <>
+                Does that mean settling for limitations?{' '}
+                <strong className="text-[var(--surface-dark-ink)]">
+                  Absolutely not.
+                </strong>{' '}
+                It’s that very chirping of the tires that tells an autocross driver
+                where the limit is—and knowing that limit is what gets them around
+                the track <em>faster</em>. Developing that awareness so you can set
+                real boundaries without burning out is what we do together.
+              </>
+            }
+          />
 
           {/* Interactive Braun Grip Telemetry Console */}
           <div className="ds-card border-[var(--surface-dark-ink)]/18 bg-[var(--surface-dark-ink)]/5 p-5 sm:p-6 space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--surface-dark-ink)]/15 pb-3">
               <div>
-                <p className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]">
-                  INTERACTIVE DIAGNOSTIC // TRACTION DIAL
-                </p>
+                <EditableText
+                  as="p"
+                  id="v1.autocross.dial.eyebrow"
+                  label="Autocross Dial · Eyebrow"
+                  route="/v1"
+                  singleLine
+                  className="font-technical text-[11px] uppercase tracking-widest text-[var(--surface-dark-muted)]"
+                  defaultText="INTERACTIVE DIAGNOSTIC // TRACTION DIAL"
+                />
                 <label
                   htmlFor={sliderId}
                   className="text-sm font-semibold text-[var(--surface-dark-ink)]"
                 >
-                  Where are your tires right now?
+                  <EditableText
+                    id="v1.autocross.dial.label"
+                    label="Autocross Dial · Question Label"
+                    route="/v1"
+                    singleLine
+                    interactive
+                    defaultText="Where are your tires right now?"
+                  />
                 </label>
               </div>
               <span
@@ -199,21 +249,41 @@ export function V1AutocrossConsole() {
 
               {/* Live Telemetry Readout */}
               <div className="sm:col-span-7 space-y-2.5" aria-live="polite">
-                <p
+                <EditableText
+                  as="p"
+                  id={`v1.autocross.zone.${currentZone.id}.badge`}
+                  label={`Autocross Zone (${currentZone.id}) · Badge`}
+                  route="/v1"
+                  singleLine
                   className="font-technical text-xs uppercase tracking-widest"
                   style={{ color: zoneAccent }}
-                >
-                  {currentZone.badge}
-                </p>
-                <h3 className="text-lg font-bold text-[var(--surface-dark-ink)] leading-snug">
-                  {currentZone.headline}
-                </h3>
+                  defaultText={currentZone.badge}
+                />
+                <EditableText
+                  as="h3"
+                  id={`v1.autocross.zone.${currentZone.id}.headline`}
+                  label={`Autocross Zone (${currentZone.id}) · Headline`}
+                  route="/v1"
+                  className="text-lg font-bold text-[var(--surface-dark-ink)] leading-snug"
+                  defaultText={currentZone.headline}
+                />
                 <p className="font-technical text-[11px] uppercase tracking-wider text-[var(--surface-dark-muted)] border-y border-[var(--surface-dark-ink)]/15 py-1.5">
-                  TIRE TELEMETRY: {currentZone.tireState}
+                  <EditableText
+                    id={`v1.autocross.zone.${currentZone.id}.tireState`}
+                    label={`Autocross Zone (${currentZone.id}) · Tire State`}
+                    route="/v1"
+                    singleLine
+                    defaultText={`TIRE TELEMETRY: ${currentZone.tireState}`}
+                  />
                 </p>
-                <p className="text-sm text-[var(--surface-dark-muted)] leading-relaxed">
-                  {currentZone.reflection}
-                </p>
+                <EditableText
+                  as="p"
+                  id={`v1.autocross.zone.${currentZone.id}.reflection`}
+                  label={`Autocross Zone (${currentZone.id}) · Reflection`}
+                  route="/v1"
+                  className="text-sm text-[var(--surface-dark-muted)] leading-relaxed"
+                  defaultText={currentZone.reflection}
+                />
               </div>
             </div>
           </div>
@@ -225,9 +295,14 @@ export function V1AutocrossConsole() {
           className="lg:col-span-5 space-y-4 reveal-on-scroll v1-scroll-media"
         >
           <div className="flex flex-wrap items-center justify-between gap-2">
-            <span className="font-technical text-xs uppercase tracking-widest text-[var(--surface-dark-muted)]">
-              AUTOCROSS // AT THE LIMIT
-            </span>
+            <EditableText
+              id="v1.autocross.media.eyebrow"
+              label="Autocross Media · Label"
+              route="/v1"
+              singleLine
+              className="font-technical text-xs uppercase tracking-widest text-[var(--surface-dark-muted)]"
+              defaultText="AUTOCROSS // AT THE LIMIT"
+            />
             <div
               className="inline-flex border border-[var(--surface-dark-ink)]/25 p-0.5 bg-[var(--surface-dark-ink)]/5"
               role="group"
@@ -239,7 +314,14 @@ export function V1AutocrossConsole() {
                 aria-pressed={photoView === 'car'}
                 className={`v1-segment-btn ${photoView === 'car' ? 'is-active' : ''}`}
               >
-                CAR #99
+                <EditableText
+                  id="v1.autocross.media.tab-car"
+                  label="Autocross Media · Car Button"
+                  route="/v1"
+                  singleLine
+                  interactive
+                  defaultText="CAR #99"
+                />
               </button>
               <button
                 type="button"
@@ -247,7 +329,14 @@ export function V1AutocrossConsole() {
                 aria-pressed={photoView === 'track'}
                 className={`v1-segment-btn ${photoView === 'track' ? 'is-active' : ''}`}
               >
-                MOORE AAF LINE
+                <EditableText
+                  id="v1.autocross.media.tab-track"
+                  label="Autocross Media · Track Button"
+                  route="/v1"
+                  singleLine
+                  interactive
+                  defaultText="MOORE AAF LINE"
+                />
               </button>
             </div>
           </div>
@@ -257,6 +346,7 @@ export function V1AutocrossConsole() {
             gallery={[V1_MEDIA.autocrossCar, V1_MEDIA.autocrossTrack]}
             tone="dark"
             aspectClassName="aspect-[4/3]"
+            route="/v1"
           />
         </div>
       </div>
@@ -264,12 +354,24 @@ export function V1AutocrossConsole() {
       {/* Bottom Interactive Boundary Telemetry (3 Expandable Questions) */}
       <div className="ds-card border-[var(--surface-dark-ink)]/15 bg-[var(--surface-dark-ink)]/5 p-6 sm:p-8 space-y-5 reveal-on-scroll">
         <div className="flex flex-wrap items-baseline justify-between gap-3 border-b border-[var(--surface-dark-ink)]/15 pb-3">
-          <p className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
-            BOUNDARY TELEMETRY // 3 QUESTIONS TO TEST RIGHT NOW
-          </p>
-          <p className="text-xs text-[var(--surface-dark-muted)]">
-            Select a question to see what changes when a boundary holds.
-          </p>
+          <EditableText
+            as="p"
+            id="v1.autocross.boundaries.eyebrow"
+            label="Boundaries · Eyebrow"
+            route="/v1"
+            singleLine
+            className="font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]"
+            defaultText="BOUNDARY TELEMETRY // 3 QUESTIONS TO TEST RIGHT NOW"
+          />
+          <EditableText
+            as="p"
+            id="v1.autocross.boundaries.hint"
+            label="Boundaries · Helper Hint"
+            route="/v1"
+            singleLine
+            className="text-xs text-[var(--surface-dark-muted)]"
+            defaultText="Select a question to see what changes when a boundary holds."
+          />
         </div>
 
         <div className="grid grid-cols-1 md:grid-cols-3 ds-grid-gap">
@@ -294,9 +396,14 @@ export function V1AutocrossConsole() {
                     <span className="font-technical text-xs text-[var(--accent-signal)] block">
                       QUESTION {item.index}
                     </span>
-                    <span className="text-sm sm:text-base font-semibold text-[var(--surface-dark-ink)] block leading-snug">
-                      {item.question}
-                    </span>
+                    <EditableText
+                      id={`v1.autocross.boundary.${idx}.question`}
+                      label={`Boundary Question ${item.index}`}
+                      route="/v1"
+                      interactive
+                      className="text-sm sm:text-base font-semibold text-[var(--surface-dark-ink)] block leading-snug"
+                      defaultText={item.question}
+                    />
                   </div>
                   <ChevronDown
                     className={`w-4 h-4 shrink-0 mt-1 text-[var(--accent-signal)] transition-transform ${
@@ -307,7 +414,12 @@ export function V1AutocrossConsole() {
                 </button>
                 {isOpen && (
                   <div className="px-4 pb-4 pt-1 border-t border-[var(--surface-dark-ink)]/12 text-xs sm:text-sm text-[var(--surface-dark-muted)] leading-relaxed">
-                    {item.reflection}
+                    <EditableText
+                      id={`v1.autocross.boundary.${idx}.reflection`}
+                      label={`Boundary Reflection ${item.index}`}
+                      route="/v1"
+                      defaultText={item.reflection}
+                    />
                   </div>
                 )}
               </div>

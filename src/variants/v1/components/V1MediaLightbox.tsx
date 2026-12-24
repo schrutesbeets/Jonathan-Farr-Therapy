@@ -10,6 +10,7 @@ import {
 } from 'react';
 import { ChevronLeft, ChevronRight, X } from 'lucide-react';
 import type { V1MediaItem } from '../data/siteContent';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface LightboxState {
   gallery: V1MediaItem[];
@@ -137,12 +138,16 @@ export function V1MediaLightboxProvider({ children }: { children: ReactNode }) {
           <div className="v1-dialog-panel">
             <div className="flex flex-wrap items-center justify-between gap-3 px-4 sm:px-6 py-3.5 border-b border-[var(--border-hairline)] bg-[var(--surface-card)]">
               <div className="flex items-center gap-3 min-w-0">
-                <h2
-                  id={titleId}
+                <EditableText
+                  as="h2"
+                  htmlId={titleId}
+                  id={`v1.media.${activeMedia.id}.title`}
+                  label={`Media Title · ${activeMedia.title}`}
+                  route="global"
+                  singleLine
                   className="text-sm sm:text-base font-bold text-[var(--ink-primary)] truncate"
-                >
-                  {activeMedia.title}
-                </h2>
+                  defaultText={activeMedia.title}
+                />
                 {hasMultiple && state && (
                   <span className="font-technical text-xs text-[var(--ink-muted)] shrink-0">
                     [{state.index + 1}/{state.gallery.length}]
@@ -177,7 +182,14 @@ export function V1MediaLightboxProvider({ children }: { children: ReactNode }) {
                   aria-label="Close photo preview"
                   className="v1-dialog-close-btn"
                 >
-                  <span>Close</span>
+                  <EditableText
+                    id="v1.media.lightbox.close"
+                    label="Lightbox · Close Button"
+                    route="global"
+                    singleLine
+                    interactive
+                    defaultText="Close"
+                  />
                   <X className="w-4 h-4" aria-hidden="true" />
                 </button>
               </div>
@@ -201,14 +213,25 @@ export function V1MediaLightboxProvider({ children }: { children: ReactNode }) {
             {(activeMedia.caption || activeMedia.credit) && (
               <div className="px-4 sm:px-6 py-3.5 border-t border-[var(--border-hairline)] bg-[var(--surface-bg)] flex flex-wrap items-center justify-between gap-2 text-xs">
                 {activeMedia.caption && (
-                  <p className="text-[var(--ink-secondary)] leading-relaxed">
-                    {activeMedia.caption}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v1.media.${activeMedia.id}.caption`}
+                    label={`Caption · ${activeMedia.title}`}
+                    route="global"
+                    className="text-[var(--ink-secondary)] leading-relaxed"
+                    defaultText={activeMedia.caption}
+                  />
                 )}
                 {activeMedia.credit && (
-                  <p className="font-technical text-[var(--ink-muted)] uppercase">
-                    {activeMedia.credit}
-                  </p>
+                  <EditableText
+                    as="p"
+                    id={`v1.media.${activeMedia.id}.credit`}
+                    label={`Credit · ${activeMedia.title}`}
+                    route="global"
+                    singleLine
+                    className="font-technical text-[var(--ink-muted)] uppercase"
+                    defaultText={activeMedia.credit}
+                  />
                 )}
               </div>
             )}
@@ -227,6 +250,8 @@ interface V1MediaFigureProps {
   className?: string;
   tone?: 'light' | 'dark';
   showCaption?: boolean;
+  editIdPrefix?: string;
+  route?: string;
 }
 
 export function V1MediaFigure({
@@ -237,6 +262,8 @@ export function V1MediaFigure({
   className = '',
   tone = 'light',
   showCaption = true,
+  editIdPrefix,
+  route = '/v1',
 }: V1MediaFigureProps) {
   const { openMedia } = useV1Lightbox();
 
@@ -249,6 +276,8 @@ export function V1MediaFigure({
 
   const isDark = tone === 'dark';
   const hasFooter = showCaption && Boolean(media.caption || media.credit);
+  const captionId = editIdPrefix ? `${editIdPrefix}.caption` : `v1.media.${media.id}.caption`;
+  const creditId = editIdPrefix ? `${editIdPrefix}.credit` : `v1.media.${media.id}.credit`;
 
   return (
     <figure
@@ -287,11 +316,23 @@ export function V1MediaFigure({
               : 'border-[var(--border-hairline)] text-[var(--ink-secondary)]'
           }`}
         >
-          {media.caption && <span>{media.caption}</span>}
+          {media.caption && (
+            <EditableText
+              id={captionId}
+              label={`Caption · ${media.title}`}
+              route={route}
+              defaultText={media.caption}
+            />
+          )}
           {media.credit && (
-            <span className="font-technical text-[11px] opacity-80">
-              {media.credit}
-            </span>
+            <EditableText
+              id={creditId}
+              label={`Credit · ${media.title}`}
+              route={route}
+              singleLine
+              className="font-technical text-[11px] opacity-80"
+              defaultText={media.credit}
+            />
           )}
         </figcaption>
       )}

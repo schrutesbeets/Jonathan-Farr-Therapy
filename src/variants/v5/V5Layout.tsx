@@ -6,8 +6,9 @@ import { useScrollReveal } from '../../hooks/useScrollReveal';
 import { useDesignSystem } from '../../design-system/useDesignSystem';
 import { DesignSystemPanel } from '../../design-system/DesignSystemPanel';
 import { BrandLogoMark } from '../../components/BrandLogoMark';
-import { V5CopyProvider, useV5Copy } from './copy-editor/V5CopyContext';
-import { EditableText } from './copy-editor/EditableText';
+import { CopyEditorProvider } from '../../copy-editor/CopyEditorProvider';
+import { useCopyEditor } from '../../copy-editor/context';
+import { EditableText } from '../../copy-editor/EditableText';
 
 export interface V5OutletContext {
   ambientMotion: boolean;
@@ -25,7 +26,7 @@ const NAV_ITEMS = [
 function V5LayoutShell() {
   const location = useLocation();
   const rootRef = useRef<HTMLDivElement>(null);
-  const copy = useV5Copy();
+  const copy = useCopyEditor();
   const ds = useDesignSystem('v5', rootRef, {
     getCopyEdits: copy.getCopyEditsBundle,
     onImportCopyEdits: copy.importCopyEdits,
@@ -410,8 +411,8 @@ function V5LayoutShell() {
 
 export function V5Layout() {
   return (
-    <V5CopyProvider>
+    <CopyEditorProvider variantId="v5">
       <V5LayoutShell />
-    </V5CopyProvider>
+    </CopyEditorProvider>
   );
 }

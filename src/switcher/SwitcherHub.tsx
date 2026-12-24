@@ -9,6 +9,7 @@ export function SwitcherHub() {
   const [v3Custom, setV3Custom] = useState(false);
   const [v4Custom, setV4Custom] = useState(false);
   const [v5Custom, setV5Custom] = useState(false);
+  const [v6Custom, setV6Custom] = useState(false);
 
   useEffect(() => {
     setV1Custom(hasCustomSettings('v1'));
@@ -16,6 +17,7 @@ export function SwitcherHub() {
     setV3Custom(hasCustomSettings('v3'));
     setV4Custom(hasCustomSettings('v4'));
     setV5Custom(hasCustomSettings('v5'));
+    setV6Custom(hasCustomSettings('v6'));
   }, []);
 
   return (
@@ -34,6 +36,31 @@ export function SwitcherHub() {
 
       <main>
         <div className="switcher-container switcher-grid">
+          <article className="switcher-card">
+            <div>
+              <div className="switcher-chip-row">
+                <span className="switcher-chip">Variation 06 · Voice &amp; 2027 Strategy</span>
+                <span className={`switcher-chip ${v6Custom ? 'is-custom' : ''}`}>
+                  {v6Custom ? 'Customized' : 'Default Theme'}
+                </span>
+              </div>
+              <h2>Minimal Grid with Tone of Voice Updates</h2>
+              <p className="switcher-card-desc">
+                Built on V5&rsquo;s Farr Minimal &amp; Navy layout with the full Tone of Voice
+                guide (Clinical Fingerprint, plain-English ACT, premium-fee trust, AEO copy) and
+                2027 architecture: 4 dedicated specialty/micro-niche routes, per-route head &amp;
+                JSON-LD schema, and HIPAA-safe inquiry attribution.
+              </p>
+            </div>
+            <div className="switcher-card-footer">
+              <Link className="switcher-button" to="/v6">
+                <span>Launch Variation 06</span>
+                <span aria-hidden="true">→</span>
+              </Link>
+              <span className="switcher-path-meta">Route: /v6 · Independent Design System</span>
+            </div>
+          </article>
+
           <article className="switcher-card">
             <div>
               <div className="switcher-chip-row">

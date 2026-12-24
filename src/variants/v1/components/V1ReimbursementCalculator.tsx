@@ -1,6 +1,7 @@
 import { useId, useState } from 'react';
 import { ArrowDown, Calculator } from 'lucide-react';
 import { PRACTICE_CONFIG } from '../data/siteContent';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 const REIMBURSEMENT_PRESETS = [0, 50, 60, 70, 80] as const;
 
@@ -23,18 +24,36 @@ export function V1ReimbursementCalculator() {
         <div className="space-y-1">
           <div className="inline-flex items-center gap-2 font-technical text-xs uppercase tracking-widest text-[var(--accent-signal)]">
             <Calculator className="w-4 h-4" aria-hidden="true" />
-            <span>OON REIMBURSEMENT ESTIMATOR // ${fee} BASE RATE</span>
+            <EditableText
+              id="v1.services.calc.eyebrow"
+              label="OON Calculator · Eyebrow"
+              route="/v1/services"
+              singleLine
+              defaultText={`OON REIMBURSEMENT ESTIMATOR // $${fee} BASE RATE`}
+            />
           </div>
-          <h2 className="text-xl sm:text-2xl font-bold">
-            Model your actual net cost after out-of-network benefits.
-          </h2>
+          <EditableText
+            as="h2"
+            id="v1.services.calc.heading"
+            label="OON Calculator · Heading"
+            route="/v1/services"
+            className="text-xl sm:text-2xl font-bold"
+            defaultText="Model your actual net cost after out-of-network benefits."
+          />
         </div>
 
         <a
           href="#v1-mentaya-checker"
           className="inline-flex items-center gap-1.5 font-technical text-xs uppercase tracking-wider text-[var(--accent-signal)] hover:underline"
         >
-          <span>Check Exact Plan Below</span>
+          <EditableText
+            id="v1.services.calc.jump"
+            label="OON Calculator · Jump Link"
+            route="/v1/services"
+            singleLine
+            interactive
+            defaultText="Check Exact Plan Below"
+          />
           <ArrowDown className="w-3.5 h-3.5" aria-hidden="true" />
         </a>
       </div>
@@ -48,7 +67,14 @@ export function V1ReimbursementCalculator() {
                 htmlFor={sliderId}
                 className="font-technical text-xs uppercase tracking-wider text-[var(--ink-secondary)]"
               >
-                Estimated Plan OON Coverage
+                <EditableText
+                  id="v1.services.calc.coverage-label"
+                  label="OON Calculator · Coverage Label"
+                  route="/v1/services"
+                  singleLine
+                  interactive
+                  defaultText="Estimated Plan OON Coverage"
+                />
               </label>
               <span className="font-technical text-sm font-bold text-[var(--accent-signal)]">
                 {reimbursementPct}% REIMBURSED
@@ -87,9 +113,15 @@ export function V1ReimbursementCalculator() {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div className="space-y-2">
-              <p className="font-technical text-xs uppercase tracking-wider text-[var(--ink-secondary)]">
-                Claim Filing Method
-              </p>
+              <EditableText
+                as="p"
+                id="v1.services.calc.filing-label"
+                label="OON Calculator · Filing Method Label"
+                route="/v1/services"
+                singleLine
+                className="font-technical text-xs uppercase tracking-wider text-[var(--ink-secondary)]"
+                defaultText="Claim Filing Method"
+              />
               <div
                 className="grid grid-cols-2 border border-[var(--border-hairline)] bg-[var(--surface-bg)] p-0.5"
                 role="group"
@@ -103,7 +135,14 @@ export function V1ReimbursementCalculator() {
                     filingMethod === 'self' ? 'is-active' : ''
                   }`}
                 >
-                  Self-File (0%)
+                  <EditableText
+                    id="v1.services.calc.filing-self"
+                    label="OON Calculator · Self-File Button"
+                    route="/v1/services"
+                    singleLine
+                    interactive
+                    defaultText="Self-File (0%)"
+                  />
                 </button>
                 <button
                   type="button"
@@ -113,15 +152,28 @@ export function V1ReimbursementCalculator() {
                     filingMethod === 'mentaya' ? 'is-active' : ''
                   }`}
                 >
-                  Mentaya (5%)
+                  <EditableText
+                    id="v1.services.calc.filing-mentaya"
+                    label="OON Calculator · Mentaya Button"
+                    route="/v1/services"
+                    singleLine
+                    interactive
+                    defaultText="Mentaya (5%)"
+                  />
                 </button>
               </div>
             </div>
 
             <div className="space-y-2">
-              <p className="font-technical text-xs uppercase tracking-wider text-[var(--ink-secondary)]">
-                Session Cadence
-              </p>
+              <EditableText
+                as="p"
+                id="v1.services.calc.cadence-label"
+                label="OON Calculator · Cadence Label"
+                route="/v1/services"
+                singleLine
+                className="font-technical text-xs uppercase tracking-wider text-[var(--ink-secondary)]"
+                defaultText="Session Cadence"
+              />
               <div
                 className="grid grid-cols-2 border border-[var(--border-hairline)] bg-[var(--surface-bg)] p-0.5"
                 role="group"
@@ -135,7 +187,14 @@ export function V1ReimbursementCalculator() {
                     cadence === 2 ? 'is-active' : ''
                   }`}
                 >
-                  Biweekly (2/mo)
+                  <EditableText
+                    id="v1.services.calc.cadence-biweekly"
+                    label="OON Calculator · Biweekly Button"
+                    route="/v1/services"
+                    singleLine
+                    interactive
+                    defaultText="Biweekly (2/mo)"
+                  />
                 </button>
                 <button
                   type="button"
@@ -145,7 +204,14 @@ export function V1ReimbursementCalculator() {
                     cadence === 4 ? 'is-active' : ''
                   }`}
                 >
-                  Weekly (4/mo)
+                  <EditableText
+                    id="v1.services.calc.cadence-weekly"
+                    label="OON Calculator · Weekly Button"
+                    route="/v1/services"
+                    singleLine
+                    interactive
+                    defaultText="Weekly (4/mo)"
+                  />
                 </button>
               </div>
             </div>
@@ -158,9 +224,14 @@ export function V1ReimbursementCalculator() {
           className="lg:col-span-6 ds-card border-[var(--surface-dark)] bg-[var(--surface-dark)] text-[var(--surface-dark-ink)] p-6 space-y-5"
         >
           <div className="flex items-center justify-between border-b border-[var(--surface-dark-ink)]/15 pb-3 font-technical text-xs uppercase tracking-widest">
-            <span className="text-[var(--surface-dark-muted)]">
-              ESTIMATED OUT-OF-POCKET
-            </span>
+            <EditableText
+              id="v1.services.calc.readout-title"
+              label="OON Calculator · Readout Title"
+              route="/v1/services"
+              singleLine
+              className="text-[var(--surface-dark-muted)]"
+              defaultText="ESTIMATED OUT-OF-POCKET"
+            />
             <span className="text-[var(--accent-signal)]">
               {filingMethod === 'mentaya' ? 'AUTO-FILED' : 'SUPERBILL SELF-FILE'}
             </span>
@@ -168,25 +239,43 @@ export function V1ReimbursementCalculator() {
 
           <div className="grid grid-cols-3 gap-4">
             <div>
-              <p className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]">
-                Net / Session
-              </p>
+              <EditableText
+                as="p"
+                id="v1.services.calc.metric-session"
+                label="OON Calculator · Net Session Label"
+                route="/v1/services"
+                singleLine
+                className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]"
+                defaultText="Net / Session"
+              />
               <p className="text-2xl sm:text-3xl font-bold text-[var(--accent-signal)] mt-1">
                 ${Math.round(netPerSession)}
               </p>
             </div>
             <div>
-              <p className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]">
-                Net / Month
-              </p>
+              <EditableText
+                as="p"
+                id="v1.services.calc.metric-month"
+                label="OON Calculator · Net Month Label"
+                route="/v1/services"
+                singleLine
+                className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]"
+                defaultText="Net / Month"
+              />
               <p className="text-2xl sm:text-3xl font-bold mt-1">
                 ${Math.round(netMonthly)}
               </p>
             </div>
             <div>
-              <p className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]">
-                Est. Annual Back
-              </p>
+              <EditableText
+                as="p"
+                id="v1.services.calc.metric-annual"
+                label="OON Calculator · Annual Back Label"
+                route="/v1/services"
+                singleLine
+                className="font-technical text-[11px] uppercase text-[var(--surface-dark-muted)]"
+                defaultText="Est. Annual Back"
+              />
               <p className="text-2xl sm:text-3xl font-bold mt-1">
                 ${Math.round(annualReimbursed).toLocaleString()}
               </p>
@@ -198,7 +287,13 @@ export function V1ReimbursementCalculator() {
             {filingMethod === 'mentaya'
               ? ` minus Mentaya’s $${mentayaFee.toFixed(0)} (5%) automated filing fee`
               : ' with free monthly superbills'}
-            . Actual reimbursement depends on meeting your plan’s OON deductible.
+            .{' '}
+            <EditableText
+              id="v1.services.calc.disclaimer"
+              label="OON Calculator · Disclaimer"
+              route="/v1/services"
+              defaultText="Actual reimbursement depends on meeting your plan’s OON deductible."
+            />
           </p>
         </div>
       </div>

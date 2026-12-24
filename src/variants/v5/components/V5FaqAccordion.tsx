@@ -1,7 +1,7 @@
 import { useRef, useState } from 'react';
 import { Plus } from 'lucide-react';
 import type { FaqEntry } from '../data/siteContent';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface V5FaqAccordionProps {
   items: FaqEntry[];

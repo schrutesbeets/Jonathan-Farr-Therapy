@@ -1,4 +1,4 @@
-import type { CopyEditsBundle, CopyRevision } from '../../../design-system/schema';
+import type { CopyEditsBundle, CopyRevision } from '../design-system/schema';
 
 export type { CopyEditsBundle, CopyRevision };
 

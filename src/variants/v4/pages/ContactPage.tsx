@@ -13,6 +13,7 @@ import {
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { DevoraLabel } from '../components/DevoraLabel';
 import { assetUrl } from '../../../lib/assetUrl';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface ContactDraft {
   name: string;
@@ -281,18 +282,29 @@ export function ContactPage() {
               <div data-blur-reveal="">
                 <DevoraLabel
                   text={`Accepting New Clients · ${PRACTICE_CONFIG.availability}`}
+                  copyId="v4.contact.hero.eyebrow"
+                  copyLabel="Contact Hero · Eyebrow"
+                  copyRoute="/v4/contact"
                 />
               </div>
-              <h1 data-blur-reveal="" className="devora-h1 text-[var(--devora-ink)]">
-                Let’s talk.
-              </h1>
-              <p
-                data-blur-reveal=""
+              <EditableText
+                as="h1"
+                id="v4.contact.hero.title"
+                label="Contact Hero · Headline"
+                route="/v4/contact"
+                dataBlurReveal
+                className="devora-h1 text-[var(--devora-ink)]"
+                defaultText="Let’s talk."
+              />
+              <EditableText
+                as="p"
+                id="v4.contact.hero.body"
+                label="Contact Hero · Body"
+                route="/v4/contact"
+                dataBlurReveal
                 className="text-base sm:text-lg text-[var(--devora-ink-muted)] leading-relaxed"
-              >
-                Schedule a free, 15-minute consultation to talk through what
-                brought you here and make sure we’re the right fit.
-              </p>
+                defaultText="Schedule a free, 15-minute consultation to talk through what brought you here and make sure we’re the right fit."
+              />
             </div>
 
             <div
@@ -301,16 +313,26 @@ export function ContactPage() {
             >
               <div className="flex items-center gap-2 devora-meta text-xs uppercase font-semibold text-[var(--devora-umber)]">
                 <Calendar className="w-4 h-4" aria-hidden="true" />
-                <span>Direct Scheduling Paths</span>
+                <EditableText id="v4.contact.direct.eyebrow" label="Contact Direct · Eyebrow" route="/v4/contact" singleLine defaultText="Direct Scheduling Paths" />
               </div>
-              <p className="text-sm text-[var(--devora-ink-muted)] leading-relaxed">
-                Visit my TherapyFinder profile and click{' '}
-                <strong className="text-[var(--devora-ink)]">
-                  “Request Intro Call”
-                </strong>{' '}
-                to grab a 15-minute slot directly on my calendar, or use
-                SimplePractice for alternate Monday–Thursday availability.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.contact.direct.body"
+                label="Contact Direct · Body"
+                route="/v4/contact"
+                className="text-sm text-[var(--devora-ink-muted)] leading-relaxed"
+                defaultText="Visit my TherapyFinder profile and click “Request Intro Call” to grab a 15-minute slot directly on my calendar, or use SimplePractice for alternate Monday–Thursday availability."
+                richFallback={
+                  <>
+                    Visit my TherapyFinder profile and click{' '}
+                    <strong className="text-[var(--devora-ink)]">
+                      “Request Intro Call”
+                    </strong>{' '}
+                    to grab a 15-minute slot directly on my calendar, or use
+                    SimplePractice for alternate Monday–Thursday availability.
+                  </>
+                }
+              />
               <div className="flex flex-wrap gap-3">
                 <a
                   href={PRACTICE_CONFIG.introCallUrl}
@@ -318,7 +340,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="devora-btn-primary"
                 >
-                  <span>TherapyFinder Calendar</span>
+                  <EditableText id="v4.contact.direct.cta-primary" label="Contact Direct · Calendar Button" route="/v4/contact" singleLine interactive defaultText="TherapyFinder Calendar" />
                   <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
                 </a>
                 <a
@@ -327,7 +349,7 @@ export function ContactPage() {
                   rel="noopener noreferrer"
                   className="devora-btn-outline-dark"
                 >
-                  <span>Alternate Time</span>
+                  <EditableText id="v4.contact.direct.cta-alt" label="Contact Direct · Alternate Time Button" route="/v4/contact" singleLine interactive defaultText="Alternate Time" />
                 </a>
                 <a
                   href={PRACTICE_CONFIG.bookingUrl}
@@ -336,7 +358,7 @@ export function ContactPage() {
                   className="devora-btn-outline-dark"
                 >
                   <Lock className="w-4 h-4" aria-hidden="true" />
-                  <span>Client Portal</span>
+                  <EditableText id="v4.contact.direct.cta-portal" label="Contact Direct · Portal Button" route="/v4/contact" singleLine interactive defaultText="Client Portal" />
                 </a>
               </div>
             </div>
@@ -345,9 +367,15 @@ export function ContactPage() {
               data-blur-reveal=""
               className="ds-card border-[var(--devora-border)] bg-[var(--devora-white)] p-6 space-y-4"
             >
-              <p className="devora-meta text-xs uppercase font-semibold text-[var(--devora-umber)]">
-                Phone &amp; Email
-              </p>
+              <EditableText
+                as="p"
+                id="v4.contact.phone-email.heading"
+                label="Contact · Phone & Email Heading"
+                route="/v4/contact"
+                singleLine
+                className="devora-meta text-xs uppercase font-semibold text-[var(--devora-umber)]"
+                defaultText="Phone & Email"
+              />
               <div className="space-y-2.5 text-base text-[var(--devora-ink)]">
                 <p className="flex items-center gap-2.5">
                   <Phone className="w-4 h-4 shrink-0 text-[var(--devora-umber)]" aria-hidden="true" />
@@ -355,7 +383,7 @@ export function ContactPage() {
                     href={PRACTICE_CONFIG.phoneHref}
                     className="font-medium underline underline-offset-4 hover:text-[var(--devora-umber)]"
                   >
-                    {PRACTICE_CONFIG.phone}
+                    <EditableText id="v4.contact.phone" label="Contact · Phone" route="/v4/contact" singleLine interactive defaultText={PRACTICE_CONFIG.phone} />
                   </a>
                 </p>
                 <p className="flex items-center gap-2.5">
@@ -364,16 +392,34 @@ export function ContactPage() {
                     href={`mailto:${PRACTICE_CONFIG.email}`}
                     className="font-medium underline underline-offset-4 hover:text-[var(--devora-umber)] break-words"
                   >
-                    jonathan@<wbr />jonathanfarrtherapy.com
+                    <EditableText
+                      id="v4.contact.email"
+                      label="Contact · Email"
+                      route="/v4/contact"
+                      singleLine
+                      interactive
+                      defaultText={PRACTICE_CONFIG.email}
+                      richFallback={<>jonathan@<wbr />jonathanfarrtherapy.com</>}
+                    />
                   </a>
                 </p>
               </div>
-              <p className="text-xs text-[var(--devora-ink-muted)] border border-[var(--devora-border)] bg-[var(--devora-linen)] p-3.5 rounded-lg leading-relaxed">
-                <strong className="text-[var(--devora-ink)]">Note:</strong>{' '}
-                When texting or emailing me, be sure to leave out sensitive
-                information or clinical details. Standard texting and email
-                aren’t secure to HIPAA standards.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.contact.hipaa"
+                label="Contact · HIPAA Notice"
+                route="/v4/contact"
+                className="text-xs text-[var(--devora-ink-muted)] border border-[var(--devora-border)] bg-[var(--devora-linen)] p-3.5 rounded-lg leading-relaxed"
+                defaultText="Note: When texting or emailing me, be sure to leave out sensitive information or clinical details. Standard texting and email aren’t secure to HIPAA standards."
+                richFallback={
+                  <>
+                    <strong className="text-[var(--devora-ink)]">Note:</strong>{' '}
+                    When texting or emailing me, be sure to leave out sensitive
+                    information or clinical details. Standard texting and email
+                    aren’t secure to HIPAA standards.
+                  </>
+                }
+              />
             </div>
           </div>
 
@@ -383,16 +429,31 @@ export function ContactPage() {
             className="lg:col-span-7 ds-card border-[var(--devora-border)] bg-[var(--devora-white)] p-6 sm:p-10 space-y-6"
           >
             <div className="space-y-2">
-              <p className="devora-meta text-xs uppercase font-semibold text-[var(--devora-umber)]">
-                Non-Clinical Consultation Draft
-              </p>
-              <h2 className="devora-h3 text-[var(--devora-ink)]">
-                Send an Availability Note
-              </h2>
-              <p className="text-sm text-[var(--devora-ink-muted)]">
-                Prepare a brief scheduling message (kept local until you choose
-                to open your email app).
-              </p>
+              <EditableText
+                as="p"
+                id="v4.contact.form.eyebrow"
+                label="Contact Form · Eyebrow"
+                route="/v4/contact"
+                singleLine
+                className="devora-meta text-xs uppercase font-semibold text-[var(--devora-umber)]"
+                defaultText="Non-Clinical Consultation Draft"
+              />
+              <EditableText
+                as="h2"
+                id="v4.contact.form.heading"
+                label="Contact Form · Heading"
+                route="/v4/contact"
+                className="devora-h3 text-[var(--devora-ink)]"
+                defaultText="Send an Availability Note"
+              />
+              <EditableText
+                as="p"
+                id="v4.contact.form.intro"
+                label="Contact Form · Intro"
+                route="/v4/contact"
+                className="text-sm text-[var(--devora-ink-muted)]"
+                defaultText="Prepare a brief scheduling message (kept local until you choose to open your email app)."
+              />
             </div>
 
             <div
@@ -418,11 +479,9 @@ export function ContactPage() {
             >
               <div className="ds-field-group">
                 <label htmlFor="v4-contact-name" className="ds-field-label">
-                  Your Name
+                  <EditableText id="v4.contact.form.name.label" label="Form · Name Label" route="/v4/contact" singleLine interactive defaultText="Your Name" />
                 </label>
-                <span id="v4-name-hint" className="devora-field-hint">
-                  First name or initials are completely fine.
-                </span>
+                <EditableText id="v4.contact.form.name.hint" label="Form · Name Hint" route="/v4/contact" singleLine htmlId="v4-name-hint" className="devora-field-hint" defaultText="First name or initials are completely fine." />
                 <input
                   id="v4-contact-name"
                   name="name"
@@ -440,17 +499,15 @@ export function ContactPage() {
                   <span className="devora-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please enter your name or preferred initials.</span>
+                  <EditableText id="v4.contact.form.name.error" label="Form · Name Error" route="/v4/contact" singleLine defaultText="Please enter your name or preferred initials." />
                 </div>
               </div>
 
               <div className="ds-field-group">
                 <label htmlFor="v4-contact-email" className="ds-field-label">
-                  Email Address
+                  <EditableText id="v4.contact.form.email.label" label="Form · Email Label" route="/v4/contact" singleLine interactive defaultText="Email Address" />
                 </label>
-                <span id="v4-email-hint" className="devora-field-hint">
-                  Format: you@example.com
-                </span>
+                <EditableText id="v4.contact.form.email.hint" label="Form · Email Hint" route="/v4/contact" singleLine htmlId="v4-email-hint" className="devora-field-hint" defaultText="Format: you@example.com" />
                 <input
                   id="v4-contact-email"
                   name="email"
@@ -468,18 +525,16 @@ export function ContactPage() {
                   <span className="devora-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Enter an email address in the format you@example.com.</span>
+                  <EditableText id="v4.contact.form.email.error" label="Form · Email Error" route="/v4/contact" singleLine defaultText="Enter an email address in the format you@example.com." />
                 </div>
               </div>
 
               <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
                 <div className="ds-field-group">
                   <label htmlFor="v4-contact-topic" className="ds-field-label">
-                    What Brings You Here
+                    <EditableText id="v4.contact.form.topic.label" label="Form · Topic Label" route="/v4/contact" singleLine interactive defaultText="What Brings You Here" />
                   </label>
-                  <span id="v4-topic-hint" className="devora-field-hint">
-                    Choose the closest fit.
-                  </span>
+                  <EditableText id="v4.contact.form.topic.hint" label="Form · Topic Hint" route="/v4/contact" singleLine htmlId="v4-topic-hint" className="devora-field-hint" defaultText="Choose the closest fit." />
                   <select
                     id="v4-contact-topic"
                     name="topic"
@@ -514,17 +569,15 @@ export function ContactPage() {
                     <span className="devora-error-badge" role="img" aria-label="Error">
                       !
                     </span>
-                    <span>Please select a focus area from the list.</span>
+                    <EditableText id="v4.contact.form.topic.error" label="Form · Topic Error" route="/v4/contact" singleLine defaultText="Please select a focus area from the list." />
                   </div>
                 </div>
 
                 <div className="ds-field-group">
                   <label htmlFor="v4-contact-window" className="ds-field-label">
-                    Preferred Mon–Thu Window
+                    <EditableText id="v4.contact.form.window.label" label="Form · Window Label" route="/v4/contact" singleLine interactive defaultText="Preferred Mon–Thu Window" />
                   </label>
-                  <span id="v4-window-hint" className="devora-field-hint">
-                    Optional Eastern Time preference.
-                  </span>
+                  <EditableText id="v4.contact.form.window.hint" label="Form · Window Hint" route="/v4/contact" singleLine htmlId="v4-window-hint" className="devora-field-hint" defaultText="Optional Eastern Time preference." />
                   <input
                     id="v4-contact-window"
                     name="preferredWindow"
@@ -540,11 +593,9 @@ export function ContactPage() {
 
               <div className="ds-field-group">
                 <label htmlFor="v4-contact-message" className="ds-field-label">
-                  Brief Logistics Note (Optional)
+                  <EditableText id="v4.contact.form.message.label" label="Form · Message Label" route="/v4/contact" singleLine interactive defaultText="Brief Logistics Note (Optional)" />
                 </label>
-                <span id="v4-message-hint" className="devora-field-hint">
-                  Keep this high-level—avoid medical, diagnostic, or personal clinical details.
-                </span>
+                <EditableText id="v4.contact.form.message.hint" label="Form · Message Hint" route="/v4/contact" htmlId="v4-message-hint" className="devora-field-hint" defaultText="Keep this high-level—avoid medical, diagnostic, or personal clinical details." />
                 <textarea
                   id="v4-contact-message"
                   name="message"
@@ -567,25 +618,28 @@ export function ContactPage() {
                     checked={ackPrivacy}
                     onChange={(e) => setAckPrivacy(e.target.checked)}
                   />
-                  <span>
-                    I understand standard email is not HIPAA-encrypted and I have
-                    left out sensitive clinical details.
-                  </span>
+                  <EditableText
+                    id="v4.contact.form.ack.label"
+                    label="Form · Privacy Consent Label"
+                    route="/v4/contact"
+                    interactive
+                    defaultText="I understand standard email is not HIPAA-encrypted and I have left out sensitive clinical details."
+                  />
                 </label>
                 <div id="v4-ack-error" className="devora-error-msg">
                   <span className="devora-error-badge" role="img" aria-label="Error">
                     !
                   </span>
-                  <span>Please confirm you have omitted sensitive clinical details.</span>
+                  <EditableText id="v4.contact.form.ack.error" label="Form · Privacy Consent Error" route="/v4/contact" singleLine defaultText="Please confirm you have omitted sensitive clinical details." />
                 </div>
               </div>
 
               <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button type="submit" className="devora-btn-primary">
-                  <span>Prepare Email Inquiry</span>
+                  <EditableText id="v4.contact.form.submit" label="Form · Submit Button" route="/v4/contact" singleLine interactive defaultText="Prepare Email Inquiry" />
                 </button>
                 <button type="reset" className="devora-btn-outline-dark">
-                  <span>Clear</span>
+                  <EditableText id="v4.contact.form.reset" label="Form · Clear Button" route="/v4/contact" singleLine interactive defaultText="Clear" />
                 </button>
               </div>
             </form>
@@ -636,26 +690,38 @@ export function ContactPage() {
       <section className="devora-band-white ds-section">
         <div className="ds-container grid grid-cols-1 lg:grid-cols-12 ds-grid-gap items-center">
           <div data-scroll-reveal="" className="lg:col-span-6 space-y-4">
-            <DevoraLabel text="What Happens Next" />
-            <h2 className="devora-h2 text-[var(--devora-ink)]">
-              A 15-minute conversation, zero pressure.
-            </h2>
-            <p className="text-base text-[var(--devora-ink-muted)] leading-relaxed">
-              We’ll spend 15 minutes on video or phone talking candidly about
-              what’s bringing you in, answering any questions about fees,
-              superbills, or FAA documentation, and deciding together whether it
-              makes sense to schedule a first 55-minute session.
-            </p>
+            <DevoraLabel
+              text="What Happens Next"
+              copyId="v4.contact.next.eyebrow"
+              copyLabel="Contact Next · Eyebrow"
+              copyRoute="/v4/contact"
+            />
+            <EditableText
+              as="h2"
+              id="v4.contact.next.heading"
+              label="Contact Next · Heading"
+              route="/v4/contact"
+              className="devora-h2 text-[var(--devora-ink)]"
+              defaultText="A 15-minute conversation, zero pressure."
+            />
+            <EditableText
+              as="p"
+              id="v4.contact.next.body"
+              label="Contact Next · Body"
+              route="/v4/contact"
+              className="text-base text-[var(--devora-ink-muted)] leading-relaxed"
+              defaultText="We’ll spend 15 minutes on video or phone talking candidly about what’s bringing you in, answering any questions about fees, superbills, or FAA documentation, and deciding together whether it makes sense to schedule a first 55-minute session."
+            />
             <div className="flex flex-wrap gap-3 pt-2">
               <Link to="/v4/services" className="devora-btn-outline-dark">
-                <span>Fees &amp; OON Benefits</span>
+                <EditableText id="v4.contact.next.cta-services" label="Contact Next · Services CTA" route="/v4/contact" singleLine interactive defaultText="Fees & OON Benefits" />
                 <ArrowRight className="w-4 h-4 devora-icon-arrow-right" aria-hidden="true" />
               </Link>
               <Link
                 to="/v4/aviation-professionals"
                 className="devora-btn-outline-dark"
               >
-                <span>Aviation &amp; FAA FAQs</span>
+                <EditableText id="v4.contact.next.cta-aviation" label="Contact Next · Aviation CTA" route="/v4/contact" singleLine interactive defaultText="Aviation & FAA FAQs" />
               </Link>
             </div>
           </div>

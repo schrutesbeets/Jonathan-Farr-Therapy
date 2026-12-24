@@ -4,6 +4,15 @@ import { ArrowLeft, ArrowRight, ArrowUpRight } from 'lucide-react';
 import { BLOG_POSTS } from '../../v2/data/blogPosts';
 import { PRACTICE_CONFIG } from '../data/siteContent';
 import { AmbientLoopVideo } from '../../../components/AmbientLoopVideo';
+import { EditableText } from '../../../copy-editor/EditableText';
+
+function stripHtmlToText(html: string): string {
+  if (typeof DOMParser === 'undefined') {
+    return html.replace(/<[^>]+>/g, '');
+  }
+  const parsed = new DOMParser().parseFromString(`<span>${html}</span>`, 'text/html');
+  return parsed.body.textContent ?? '';
+}
 
 function domNodeToReact(node: ChildNode, key: string): ReactNode {
   if (node.nodeType === Node.TEXT_NODE) {
@@ -70,15 +79,26 @@ export function BlogPostPage() {
   if (!post) {
     return (
       <section className="devora-band-linen ds-section text-center space-y-6">
-        <h1 className="devora-h2 text-[var(--devora-ink)]">
-          Essay Not Found
-        </h1>
-        <p className="text-base text-[var(--devora-ink-muted)]">
-          That post couldn’t be located.
-        </p>
+        <EditableText
+          as="h1"
+          id="v4.blog.notfound.heading"
+          label="Blog Not Found · Heading"
+          route="/v4/blog"
+          singleLine
+          className="devora-h2 text-[var(--devora-ink)]"
+          defaultText="Essay Not Found"
+        />
+        <EditableText
+          as="p"
+          id="v4.blog.notfound.body"
+          label="Blog Not Found · Body"
+          route="/v4/blog"
+          className="text-base text-[var(--devora-ink-muted)]"
+          defaultText="That post couldn’t be located."
+        />
         <div>
           <Link to="/v4/blog" className="devora-btn-primary">
-            <span>Back to All Writing</span>
+            <EditableText id="v4.blog.notfound.cta" label="Blog Not Found · CTA" route="/v4/blog" singleLine interactive defaultText="Back to All Writing" />
           </Link>
         </div>
       </section>
@@ -86,6 +106,7 @@ export function BlogPostPage() {
   }
 
   const relatedPosts = BLOG_POSTS.filter((p) => p.slug !== post.slug);
+  const postRoute = `/v4/blog/${post.slug}`;
 
   return (
     <article className="overflow-x-clip">
@@ -97,7 +118,14 @@ export function BlogPostPage() {
               className="inline-flex items-center gap-2 devora-meta text-xs font-medium text-[var(--devora-umber)] hover:text-[var(--devora-ink)] underline underline-offset-4"
             >
               <ArrowLeft className="w-4 h-4" aria-hidden="true" />
-              <span>Back to All Writing</span>
+              <EditableText
+                id="v4.blogpost.back"
+                label="Blog Post · Back Link"
+                route={postRoute}
+                singleLine
+                interactive
+                defaultText="Back to All Writing"
+              />
             </Link>
           </div>
 
@@ -105,25 +133,52 @@ export function BlogPostPage() {
             data-blur-reveal=""
             className="flex flex-wrap items-center gap-3 devora-meta text-xs sm:text-sm text-[var(--devora-ink-muted)]"
           >
-            <span className="text-[var(--devora-umber)] font-medium">
-              {post.category}
-            </span>
+            <EditableText
+              id={`v4.blog.post.${post.slug}.category`}
+              label={`Blog (${post.slug}) · Category`}
+              route={postRoute}
+              singleLine
+              className="text-[var(--devora-umber)] font-medium"
+              defaultText={post.category}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.dateLabel}</span>
+            <EditableText
+              id={`v4.blog.post.${post.slug}.dateLabel`}
+              label={`Blog (${post.slug}) · Date`}
+              route={postRoute}
+              singleLine
+              defaultText={post.dateLabel}
+            />
             <span aria-hidden="true">·</span>
-            <span>{post.readTime}</span>
+            <EditableText
+              id={`v4.blog.post.${post.slug}.readTime`}
+              label={`Blog (${post.slug}) · Read Time`}
+              route={postRoute}
+              singleLine
+              defaultText={post.readTime}
+            />
           </div>
 
-          <h1 data-blur-reveal="" className="devora-h2 text-[var(--devora-ink)]">
-            {post.title}
-          </h1>
+          <EditableText
+            as="h1"
+            id={`v4.blog.post.${post.slug}.title`}
+            label={`Blog (${post.slug}) · Title`}
+            route={postRoute}
+            dataBlurReveal
+            className="devora-h2 text-[var(--devora-ink)]"
+            defaultText={post.title}
+          />
 
-          <p
-            data-blur-reveal=""
+          <EditableText
+            as="p"
+            id="v4.blogpost.byline"
+            label="Blog Post · Author Byline"
+            route={postRoute}
+            singleLine
+            dataBlurReveal
             className="devora-meta text-xs text-[var(--devora-ink-muted)]"
-          >
-            Written by Jonathan Farr, LMHC
-          </p>
+            defaultText="Written by Jonathan Farr, LMHC"
+          />
         </div>
       </header>
 
@@ -167,29 +222,44 @@ export function BlogPostPage() {
               }
               if (block.type === 'heading') {
                 return (
-                  <h2
+                  <EditableText
                     key={idx}
+                    as="h2"
+                    id={`v4.blog.post.${post.slug}.block.${idx}`}
+                    label={`Essay (${post.slug}) · Heading #${idx + 1}`}
+                    route={postRoute}
                     className="devora-h3 text-[var(--devora-ink)] pt-4"
-                  >
-                    {block.text}
-                  </h2>
+                    defaultText={block.text}
+                  />
                 );
               }
               if (block.type === 'list') {
                 return (
                   <ul key={idx} className="list-disc pl-6 space-y-2.5">
                     {block.items.map((item, i) => (
-                      <li key={i}>
-                        <RichInlineHtml html={item} />
-                      </li>
+                      <EditableText
+                        key={i}
+                        as="li"
+                        id={`v4.blog.post.${post.slug}.block.${idx}.item.${i}`}
+                        label={`Essay (${post.slug}) · List #${idx + 1} Item ${i + 1}`}
+                        route={postRoute}
+                        defaultText={stripHtmlToText(item)}
+                        richFallback={<RichInlineHtml html={item} />}
+                      />
                     ))}
                   </ul>
                 );
               }
               return (
-                <p key={idx}>
-                  <RichInlineHtml html={block.html} />
-                </p>
+                <EditableText
+                  key={idx}
+                  as="p"
+                  id={`v4.blog.post.${post.slug}.block.${idx}`}
+                  label={`Essay (${post.slug}) · Paragraph #${idx + 1}`}
+                  route={postRoute}
+                  defaultText={stripHtmlToText(block.html)}
+                  richFallback={<RichInlineHtml html={block.html} />}
+                />
               );
             })}
           </div>
@@ -204,16 +274,31 @@ export function BlogPostPage() {
             className="devora-gradient-card p-8 sm:p-10 flex flex-wrap items-center justify-between gap-6"
           >
             <div className="space-y-2 max-w-xl">
-              <p className="devora-meta text-xs uppercase text-white/80">
-                Work With Jonathan
-              </p>
-              <h2 className="devora-h3 text-white">
-                Ready to turn suffering into steady progress?
-              </h2>
-              <p className="text-sm sm:text-base text-white/85">
-                Schedule a free 15-minute intro consultation to see if we’re a
-                fit.
-              </p>
+              <EditableText
+                as="p"
+                id="v4.blogpost.cta.eyebrow"
+                label="Blog CTA Band · Eyebrow"
+                route={postRoute}
+                singleLine
+                className="devora-meta text-xs uppercase text-white/80"
+                defaultText="Work With Jonathan"
+              />
+              <EditableText
+                as="h2"
+                id="v4.blogpost.cta.heading"
+                label="Blog CTA Band · Heading"
+                route={postRoute}
+                className="devora-h3 text-white"
+                defaultText="Ready to turn suffering into steady progress?"
+              />
+              <EditableText
+                as="p"
+                id="v4.blogpost.cta.body"
+                label="Blog CTA Band · Body"
+                route={postRoute}
+                className="text-sm sm:text-base text-white/85"
+                defaultText="Schedule a free 15-minute intro consultation to see if we’re a fit."
+              />
             </div>
             <a
               href={PRACTICE_CONFIG.introCallUrl}
@@ -221,15 +306,28 @@ export function BlogPostPage() {
               rel="noopener noreferrer"
               className="devora-btn-white"
             >
-              <span>Schedule Free 15-Min Consult</span>
+              <EditableText
+                id="v4.blogpost.cta.button"
+                label="Blog CTA Band · Button"
+                route={postRoute}
+                singleLine
+                interactive
+                defaultText="Schedule Free 15-Min Consult"
+              />
               <ArrowUpRight className="w-4 h-4" aria-hidden="true" />
             </a>
           </div>
 
           <div className="space-y-4">
-            <p className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold">
-              More Writing &amp; Notes
-            </p>
+            <EditableText
+              as="p"
+              id="v4.blogpost.more.eyebrow"
+              label="More Writing · Eyebrow"
+              route={postRoute}
+              singleLine
+              className="devora-meta text-xs uppercase text-[var(--devora-umber)] font-semibold"
+              defaultText="More Writing & Notes"
+            />
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
               {relatedPosts.map((other) => (
                 <Link
@@ -239,12 +337,26 @@ export function BlogPostPage() {
                   className="group ds-card border-[var(--devora-border)] bg-[var(--devora-white)] p-5 flex items-center justify-between gap-4 no-underline text-[var(--devora-ink)] hover:border-[var(--devora-umber)] transition-colors"
                 >
                   <div className="space-y-1">
-                    <p className="text-xs text-[var(--devora-umber)] font-medium">
-                      {other.category}
-                    </p>
-                    <p className="devora-h5 text-[var(--devora-ink)]">
-                      {other.title}
-                    </p>
+                    <EditableText
+                      as="p"
+                      id={`v4.blog.post.${other.slug}.category`}
+                      label={`Blog (${other.slug}) · Category`}
+                      route={`/v4/blog/${other.slug}`}
+                      singleLine
+                      interactive
+                      className="text-xs text-[var(--devora-umber)] font-medium"
+                      defaultText={other.category}
+                    />
+                    <EditableText
+                      as="p"
+                      id={`v4.blog.post.${other.slug}.title`}
+                      label={`Blog (${other.slug}) · Title`}
+                      route={`/v4/blog/${other.slug}`}
+                      singleLine
+                      interactive
+                      className="devora-h5 text-[var(--devora-ink)]"
+                      defaultText={other.title}
+                    />
                   </div>
                   <ArrowRight
                     className="w-4 h-4 shrink-0 text-[var(--devora-umber)] devora-icon-arrow-right transition-transform group-hover:translate-x-1"

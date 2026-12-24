@@ -6,6 +6,8 @@
 @import "./variants/v3/v3.css";
 @import "./variants/v4/v4.css";
 @import "./variants/v5/v5.css";
+@import "./variants/v6/v6.css";
+@import "./copy-editor/copy-editor.css";
 @import "./design-system/panel.css";
 
 @layer base {

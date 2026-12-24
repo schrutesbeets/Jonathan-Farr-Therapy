@@ -12,7 +12,7 @@ import {
   type ReactNode,
 } from 'react';
 import { Pencil } from 'lucide-react';
-import { useV5Copy } from './V5CopyContext';
+import { useCopyEditor } from './context';
 
 export type EditableTag =
   | 'span'
@@ -21,10 +21,13 @@ export type EditableTag =
   | 'h2'
   | 'h3'
   | 'h4'
+  | 'h5'
   | 'dt'
   | 'dd'
   | 'div'
-  | 'li';
+  | 'li'
+  | 'blockquote'
+  | 'figcaption';
 
 export interface EditableTextProps {
   id: string;
@@ -39,6 +42,8 @@ export interface EditableTextProps {
   richFallback?: ReactNode;
   htmlId?: string;
   dataHeroEnter?: boolean;
+  dataScrollReveal?: boolean;
+  dataBlurReveal?: boolean;
 }
 
 function detectPlaintextOnlySupport(): boolean {
@@ -74,7 +79,7 @@ export function EditableText({
   id,
   defaultText,
   label,
-  route = '/v5',
+  route,
   as: Tag = 'span',
   className,
   style,
@@ -83,8 +88,11 @@ export function EditableText({
   richFallback,
   htmlId,
   dataHeroEnter = false,
+  dataScrollReveal = false,
+  dataBlurReveal = false,
 }: EditableTextProps) {
   const {
+    variantId,
     isEditMode,
     activeSession,
     registerNode,
@@ -95,15 +103,16 @@ export function EditableText({
     cancelActiveEdit,
     undo,
     redo,
-  } = useV5Copy();
+  } = useCopyEditor();
 
+  const resolvedRoute = route ?? `/${variantId}`;
   const instanceId = useId();
   const textRef = useRef<HTMLSpanElement>(null);
   const wasEditingRef = useRef(false);
 
   useEffect(() => {
-    registerNode({ id, label, route, defaultText });
-  }, [id, label, route, defaultText, registerNode]);
+    registerNode({ id, label, route: resolvedRoute, defaultText });
+  }, [id, label, resolvedRoute, defaultText, registerNode]);
 
   const value = getValue(id, defaultText);
   const modified = value !== defaultText;
@@ -146,7 +155,7 @@ export function EditableText({
       id,
       instanceId,
       label,
-      route,
+      route: resolvedRoute,
       original: defaultText,
       valueAtFocus: currentText,
       element: el,
@@ -251,19 +260,22 @@ export function EditableText({
   const handleBlur = (event: FocusEvent<HTMLSpanElement>) => {
     if (!isThisEditing) return;
     const related = event.relatedTarget as HTMLElement | null;
-    if (related?.closest?.('[data-v5-copy-toolbar]')) {
+    if (related?.closest?.('[data-copy-toolbar]')) {
       return;
     }
     const raw = event.currentTarget.textContent ?? '';
     const finalText = singleLine ? raw.replace(/[\r\n]+/g, ' ') : raw;
-    commitEdit(id, finalText, { id, label, route, defaultText }, instanceId);
+    commitEdit(id, finalText, { id, label, route: resolvedRoute, defaultText }, instanceId);
   };
 
-  const heroAttr = dataHeroEnter ? { 'data-hero-enter': '' } : {};
+  const motionAttrs: Record<string, string> = {};
+  if (dataHeroEnter) motionAttrs['data-hero-enter'] = '';
+  if (dataScrollReveal) motionAttrs['data-scroll-reveal'] = '';
+  if (dataBlurReveal) motionAttrs['data-blur-reveal'] = '';
 
   if (!isEditMode) {
     return (
-      <Tag id={htmlId} className={className} style={style} {...heroAttr}>
+      <Tag id={htmlId} className={className} style={style} {...motionAttrs}>
         {!modified && richFallback !== undefined ? richFallback : value}
       </Tag>
     );
@@ -274,7 +286,7 @@ export function EditableText({
       id={htmlId}
       className={className}
       style={style}
-      {...heroAttr}
+      {...motionAttrs}
       data-copy-id={id}
       data-copy-editable=""
       data-copy-modified={modified ? 'true' : undefined}
@@ -283,7 +295,7 @@ export function EditableText({
     >
       <span
         ref={textRef}
-        className="v5-copy-text"
+        className="copy-text"
         contentEditable={isThisEditing ? getEditableAttrValue() : undefined}
         suppressContentEditableWarning
         spellCheck={isThisEditing}
@@ -302,12 +314,12 @@ export function EditableText({
           tabIndex={0}
           aria-label={`Edit ${label}`}
           title={`Edit ${label}`}
-          className="v5-copy-pencil"
+          className="copy-pencil"
           onMouseDown={handlePencilMouseDown}
           onClick={handlePencilClick}
           onKeyDown={handlePencilKeyDown}
         >
-          <Pencil className="v5-copy-pencil-icon" aria-hidden="true" />
+          <Pencil className="copy-pencil-icon" aria-hidden="true" />
         </span>
       )}
     </Tag>

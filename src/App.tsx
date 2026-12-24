@@ -37,6 +37,15 @@ import { AviationPage as V5AviationPage } from './variants/v5/pages/AviationPage
 import { BlogPage as V5BlogPage } from './variants/v5/pages/BlogPage';
 import { BlogPostPage as V5BlogPostPage } from './variants/v5/pages/BlogPostPage';
 import { ContactPage as V5ContactPage } from './variants/v5/pages/ContactPage';
+import { V6Layout } from './variants/v6/V6Layout';
+import { HomePage as V6HomePage } from './variants/v6/pages/HomePage';
+import { AboutPage as V6AboutPage } from './variants/v6/pages/AboutPage';
+import { ServicesPage as V6ServicesPage } from './variants/v6/pages/ServicesPage';
+import { AviationPage as V6AviationPage } from './variants/v6/pages/AviationPage';
+import { SpecialtyPage as V6SpecialtyPage } from './variants/v6/pages/SpecialtyPage';
+import { BlogPage as V6BlogPage } from './variants/v6/pages/BlogPage';
+import { BlogPostPage as V6BlogPostPage } from './variants/v6/pages/BlogPostPage';
+import { ContactPage as V6ContactPage } from './variants/v6/pages/ContactPage';
 
 export default function App() {
   return (
@@ -94,6 +103,29 @@ export default function App() {
           <Route path="blog/:slug" element={<V5BlogPostPage />} />
           <Route path="contact" element={<V5ContactPage />} />
           <Route path="*" element={<V5HomePage />} />
+        </Route>
+
+        <Route path="/v6" element={<V6Layout />}>
+          <Route index element={<V6HomePage />} />
+          <Route path="about" element={<V6AboutPage />} />
+          <Route path="services" element={<V6ServicesPage />} />
+          <Route path="aviation-professionals" element={<V6AviationPage />} />
+          <Route
+            path="imposter-syndrome-therapy"
+            element={<V6SpecialtyPage specialtyId="imposter-syndrome" />}
+          />
+          <Route
+            path="performers-and-creatives"
+            element={<V6SpecialtyPage specialtyId="performers-creatives" />}
+          />
+          <Route
+            path="adult-children-of-narcissistic-parents"
+            element={<V6SpecialtyPage specialtyId="narcissistic-parents" />}
+          />
+          <Route path="blog" element={<V6BlogPage />} />
+          <Route path="blog/:slug" element={<V6BlogPostPage />} />
+          <Route path="contact" element={<V6ContactPage />} />
+          <Route path="*" element={<V6HomePage />} />
         </Route>
 
         <Route path="*" element={<Navigate to="/" replace />} />

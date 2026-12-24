@@ -12,7 +12,7 @@ import {
 } from 'lucide-react';
 import { PRACTICE_CONFIG, V5_MEDIA } from '../data/siteContent';
 import { V5MediaFigure } from '../components/V5MediaFigure';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 interface ContactDraft {
   name: string;

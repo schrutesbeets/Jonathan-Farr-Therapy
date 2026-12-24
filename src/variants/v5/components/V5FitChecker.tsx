@@ -1,7 +1,7 @@
 import { useState, type CSSProperties } from 'react';
 import { ArrowUpRight, CheckCircle2, RotateCcw, XCircle } from 'lucide-react';
 import { FIT_CRITERIA, PRACTICE_CONFIG } from '../data/siteContent';
-import { EditableText } from '../copy-editor/EditableText';
+import { EditableText } from '../../../copy-editor/EditableText';
 
 export function V5FitChecker() {
   const [checkedBest, setCheckedBest] = useState<Record<string, boolean>>({});

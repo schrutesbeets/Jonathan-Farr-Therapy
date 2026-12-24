@@ -9,7 +9,7 @@ import {
   Undo2,
   X,
 } from 'lucide-react';
-import { useV5Copy } from './V5CopyContext';
+import { useCopyEditor } from './context';
 
 function formatRevisionTime(iso: string): string {
   try {
@@ -27,7 +27,7 @@ function truncatePreview(text: string, max = 90): string {
   return `${flat.slice(0, max - 1)}…`;
 }
 
-export function V5InlineToolbar() {
+export function InlineCopyToolbar() {
   const {
     isEditMode,
     setEditMode,
@@ -38,7 +38,7 @@ export function V5InlineToolbar() {
     redo,
     revertToOriginal,
     restoreRevision,
-  } = useV5Copy();
+  } = useCopyEditor();
 
   const toolbarRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLDivElement>(null);
@@ -169,16 +169,16 @@ export function V5InlineToolbar() {
       <div
         ref={pillRef}
         {...({ popover: 'manual' } as Record<string, string>)}
-        className="v5-copy-mode-pill"
+        className="copy-mode-pill"
         role="status"
         aria-live="polite"
       >
         <Pencil className="w-3.5 h-3.5 shrink-0" aria-hidden="true" />
-        <span className="v5-copy-mode-label">Edit Mode</span>
-        <span className="v5-copy-mode-count">{modifiedCount} edited</span>
+        <span className="copy-mode-label">Edit Mode</span>
+        <span className="copy-mode-count">{modifiedCount} edited</span>
         <button
           type="button"
-          className="v5-copy-mode-exit"
+          className="copy-mode-exit"
           onClick={() => setEditMode(false)}
         >
           <X className="w-3 h-3" aria-hidden="true" />
@@ -191,8 +191,8 @@ export function V5InlineToolbar() {
         <div
           ref={toolbarRef}
           {...({ popover: 'manual' } as Record<string, string>)}
-          data-v5-copy-toolbar=""
-          className={`v5-copy-toolbar ${position?.isMobile ? 'is-mobile' : ''}`}
+          data-copy-toolbar=""
+          className={`copy-toolbar ${position?.isMobile ? 'is-mobile' : ''}`}
           style={
             position && !position.isMobile
               ? { top: `${position.top}px`, left: `${position.left}px` }
@@ -201,18 +201,18 @@ export function V5InlineToolbar() {
           role="toolbar"
           aria-label={`Editing controls for ${activeSession.label}`}
         >
-          <div className="v5-copy-toolbar-row">
-            <span className="v5-copy-toolbar-title" title={activeSession.label}>
+          <div className="copy-toolbar-row">
+            <span className="copy-toolbar-title" title={activeSession.label}>
               {activeSession.label}
               {currentLiveText !== activeSession.original && (
-                <span className="v5-copy-toolbar-dot" title="Modified from original" />
+                <span className="copy-toolbar-dot" title="Modified from original" />
               )}
             </span>
 
-            <div className="v5-copy-toolbar-actions">
+            <div className="copy-toolbar-actions">
               <button
                 type="button"
-                className="v5-copy-tb-btn"
+                className="copy-tb-btn"
                 disabled={!canUndo}
                 title="Undo (Cmd/Ctrl+Z)"
                 aria-label="Undo"
@@ -224,7 +224,7 @@ export function V5InlineToolbar() {
 
               <button
                 type="button"
-                className="v5-copy-tb-btn"
+                className="copy-tb-btn"
                 disabled={!canRedo}
                 title="Redo (Cmd/Ctrl+Shift+Z)"
                 aria-label="Redo"
@@ -236,7 +236,7 @@ export function V5InlineToolbar() {
 
               <button
                 type="button"
-                className="v5-copy-tb-btn"
+                className="copy-tb-btn"
                 disabled={!canRevert}
                 title="Revert to original copy"
                 onMouseDown={handlePreventMouseDown}
@@ -248,7 +248,7 @@ export function V5InlineToolbar() {
 
               <button
                 type="button"
-                className={`v5-copy-tb-btn ${historyOpen ? 'is-active' : ''}`}
+                className={`copy-tb-btn ${historyOpen ? 'is-active' : ''}`}
                 aria-expanded={historyOpen}
                 title="Revision history"
                 onMouseDown={handlePreventMouseDown}
@@ -256,13 +256,13 @@ export function V5InlineToolbar() {
               >
                 <History className="w-3.5 h-3.5" aria-hidden="true" />
                 {history.length > 1 && (
-                  <span className="v5-copy-tb-count">{history.length}</span>
+                  <span className="copy-tb-count">{history.length}</span>
                 )}
               </button>
 
               <button
                 type="button"
-                className="v5-copy-tb-btn is-done"
+                className="copy-tb-btn is-done"
                 title="Finish editing (blur saves history)"
                 onMouseDown={handlePreventMouseDown}
                 onClick={() => activeSession.element.blur()}
@@ -275,22 +275,22 @@ export function V5InlineToolbar() {
 
           {historyOpen && (
             <div
-              className={`v5-copy-history-popover ${position?.placeBelow ? 'is-below' : ''}`}
+              className={`copy-history-popover ${position?.placeBelow ? 'is-below' : ''}`}
             >
-              <div className="v5-copy-history-head">
+              <div className="copy-history-head">
                 <span>Element History</span>
-                <span className="v5-copy-history-hint">
+                <span className="copy-history-hint">
                   {history.length > 0 ? `${history.length} snapshot${history.length === 1 ? '' : 's'}` : 'Original only'}
                 </span>
               </div>
 
-              <div className="v5-copy-history-list">
+              <div className="copy-history-list">
                 {history.length === 0 ? (
-                  <div className="v5-copy-history-item is-current">
-                    <div className="v5-copy-history-meta">
-                      <span className="v5-copy-history-tag">Original</span>
+                  <div className="copy-history-item is-current">
+                    <div className="copy-history-meta">
+                      <span className="copy-history-tag">Original</span>
                     </div>
-                    <p className="v5-copy-history-preview">
+                    <p className="copy-history-preview">
                       {truncatePreview(activeSession.original)}
                     </p>
                   </div>
@@ -304,24 +304,24 @@ export function V5InlineToolbar() {
                       return (
                         <div
                           key={`${idx}-${rev.savedAt}`}
-                          className={`v5-copy-history-item ${isActive ? 'is-current' : ''}`}
+                          className={`copy-history-item ${isActive ? 'is-current' : ''}`}
                         >
-                          <div className="v5-copy-history-meta">
-                            <span className="v5-copy-history-tag">
+                          <div className="copy-history-meta">
+                            <span className="copy-history-tag">
                               {isOriginal ? 'Original' : `v${idx}`}
                               {isActive ? ' · Active' : ''}
                             </span>
-                            <span className="v5-copy-history-time">
+                            <span className="copy-history-time">
                               {formatRevisionTime(rev.savedAt)}
                             </span>
                           </div>
-                          <p className="v5-copy-history-preview">
+                          <p className="copy-history-preview">
                             {truncatePreview(rev.text)}
                           </p>
                           {!isActive && (
                             <button
                               type="button"
-                              className="v5-copy-history-restore"
+                              className="copy-history-restore"
                               onMouseDown={handlePreventMouseDown}
                               onClick={() => {
                                 restoreRevision(activeSession.id, idx);
